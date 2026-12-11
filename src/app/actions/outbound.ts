@@ -1,6 +1,6 @@
 "use server";
 
-import { createServerClientInstance } from "@/lib/supabase/server";
+import { createAdminServiceClient } from "@/lib/supabase/server";
 import { isServerAdminAuthenticated } from "@/app/actions/auth";
 import { sendOutboundColdEmail } from "@/lib/email/send-email";
 
@@ -17,6 +17,7 @@ export interface OutboundReviewItem {
   city?: string;
   county?: string;
   preferredLocale?: "en" | "es";
+  isLatinoMarket?: boolean;
   score: number;
   priorityTier: "tier_1_high" | "tier_2_medium" | "tier_3_low";
   status: "DISCOVERED" | "SCRAPED" | "READY_REVIEW" | "APPROVED" | "SENT" | "REPLIED" | "DISCARDED";
@@ -108,6 +109,7 @@ const INITIAL_TARGET_PROSPECTS: OutboundReviewItem[] = [
     city: "Tampa",
     county: "Hillsborough",
     preferredLocale: "es",
+    isLatinoMarket: true,
     score: 93,
     priorityTier: "tier_1_high",
     status: "READY_REVIEW",
@@ -442,6 +444,141 @@ const INITIAL_TARGET_PROSPECTS: OutboundReviewItem[] = [
       reasons: [],
     },
   },
+  {
+    id: "prospect-fl-loschapos",
+    domain: "loschapostacos.com",
+    url: "https://www.toasttab.com/los-chapos-tacos-lutz",
+    companyName: "Los Chapos Tacos",
+    contactName: "Gerente General / Dueño",
+    contactRole: "Dueño & Operador",
+    recipientEmail: "info@loschapostacos.com",
+    phone: "(813) 868-3056",
+    address: "24799 State Road 54, Lutz, FL 33559",
+    city: "Lutz / Wesley Chapel",
+    county: "Pasco",
+    preferredLocale: "es",
+    isLatinoMarket: true,
+    score: 96,
+    priorityTier: "tier_1_high",
+    status: "READY_REVIEW",
+    signals: {
+      hasToastPOS: true,
+      noSelfServiceKiosk: true,
+      highThirdPartyCommission: true,
+      techStack: ["Toast POS", "Toast Takeout"],
+      monthlyEstimatedLoss: 1650,
+    },
+    emailDraft: {
+      subject: "comisiones de Toast POS en Los Chapos Tacos",
+      body: "Hola, vi que operan con Toast POS en Los Chapos Tacos sobre la SR 54. Con las órdenes grandes de tacos y combos que despachan a diario, Toast se lleva más de $1,600 cada mes en tarifas por terminales y cargos de procesamiento. En Exo Advance creamos OrderPoint con 0% de comisiones por transacción y kioskos táctiles Samsung de 11\" para que los clientes pidan rápido sin hacer fila en la caja. Habla Fernando, ¿te gustaría que pase 10 minutos por el restaurante para mostrarte el kiosko funcionando?",
+      groundedSignal: "Toast POS Active + Alto Flujo de Tacos + Pasco Growth Corridor",
+      wordCount: 88,
+    },
+    drafts: {
+      es: {
+        subject: "comisiones de Toast POS en Los Chapos Tacos",
+        body: "Hola, vi que operan con Toast POS en Los Chapos Tacos sobre la SR 54. Con las órdenes grandes de tacos y combos que despachan a diario, Toast se lleva más de $1,600 cada mes en tarifas por terminales y cargos de procesamiento. En Exo Advance creamos OrderPoint con 0% de comisiones por transacción y kioskos táctiles Samsung de 11\" para que los clientes pidan rápido sin hacer fila en la caja. Habla Fernando, ¿te gustaría que pase 10 minutos por el restaurante para mostrarte el kiosko funcionando?",
+      },
+      en: {
+        subject: "toast processing surcharges at Los Chapos Tacos",
+        body: "Hi team at Los Chapos Tacos on SR 54. High taco volume and combo orders processed through Toast POS cost your business over $1,600 monthly in card processing deductions and terminal leases. OrderPoint delivers turnkey 11-inch Samsung self-service kiosks with 0% card transaction markups. This is Fernando from Exo Advance in Tampa Bay, could I drop by for a 10-minute counter demonstration this week?",
+      },
+    },
+    gateStatus: {
+      passed: true,
+      reasons: [],
+    },
+  },
+  {
+    id: "prospect-fl-guacnroll",
+    domain: "guacandrollfl.com",
+    url: "https://www.toasttab.com/guac-and-roll",
+    companyName: "Guac & Roll",
+    contactName: "Gerente General / Dueño",
+    contactRole: "Dueño & Chef Ejecutivo",
+    recipientEmail: "contact@guacandrollfl.com",
+    phone: "(786) 365-9156",
+    address: "29602 Wesley Chapel Blvd, Wesley Chapel, FL 33543",
+    city: "Wesley Chapel",
+    county: "Pasco",
+    preferredLocale: "es",
+    isLatinoMarket: true,
+    score: 94,
+    priorityTier: "tier_1_high",
+    status: "READY_REVIEW",
+    signals: {
+      hasToastPOS: true,
+      noSelfServiceKiosk: true,
+      highThirdPartyCommission: true,
+      techStack: ["Toast POS", "Cuban-Mexican Street Food"],
+      monthlyEstimatedLoss: 1280,
+    },
+    emailDraft: {
+      subject: "pedidos rápidos y ahorro en comisiones para Guac & Roll",
+      body: "Hola equipo de Guac & Roll en Wesley Chapel Blvd. Nos encanta su fusión cubano-mexicana con los bowls de puerco asado y tacos mestizos. Al operar con Toast POS en el mostrador, se van más de $1,200 al mes en comisiones porcentuales. Diseñamos OrderPoint con 0% de comisiones por transacción y kioskos Samsung para que los clientes vean las fotos de los combos y ordenen en 30 segundos. Habla Fernando de Exo Advance, ¿puedo pasar 10 minutos a mostrárselo sin compromiso?",
+      groundedSignal: "Toast POS Active + Cuban-Mexican Street Fusion + Counter Bottlenecks",
+      wordCount: 86,
+    },
+    drafts: {
+      es: {
+        subject: "pedidos rápidos y ahorro en comisiones para Guac & Roll",
+        body: "Hola equipo de Guac & Roll en Wesley Chapel Blvd. Nos encanta su fusión cubano-mexicana con los bowls de puerco asado y tacos mestizos. Al operar con Toast POS en el mostrador, se van más de $1,200 al mes en comisiones porcentuales. Diseñamos OrderPoint con 0% de comisiones por transacción y kioskos Samsung para que los clientes vean las fotos de los combos y ordenen en 30 segundos. Habla Fernando de Exo Advance, ¿puedo pasar 10 minutos a mostrárselo sin compromiso?",
+      },
+      en: {
+        subject: "kiosk ordering & card processing savings at Guac & Roll",
+        body: "Hi team at Guac & Roll on Wesley Chapel Blvd. Love the Cuban-Mexican street fusion concept. Processing high daily bowl and taco volume through Toast POS costs over $1,200 monthly in merchant fees. OrderPoint provides 11-inch Samsung counter kiosks with 0% transaction commissions. This is Fernando from Exo Advance, open to a quick 10-minute demo at your counter this week?",
+      },
+    },
+    gateStatus: {
+      passed: true,
+      reasons: [],
+    },
+  },
+  {
+    id: "prospect-fl-lolis",
+    domain: "lolistacos.com",
+    url: "https://www.toasttab.com/lolis-mexican-cravings-tampa",
+    companyName: "Loli's Mexican Cravings",
+    contactName: "Gerente General / Dueño",
+    contactRole: "Director de Operaciones",
+    recipientEmail: "contact@lolistacos.com",
+    phone: "(813) 243-1500",
+    address: "10011 W Hillsborough Ave, Tampa, FL 33615",
+    city: "Tampa",
+    county: "Hillsborough",
+    preferredLocale: "es",
+    isLatinoMarket: true,
+    score: 97,
+    priorityTier: "tier_1_high",
+    status: "READY_REVIEW",
+    signals: {
+      hasToastPOS: true,
+      noSelfServiceKiosk: true,
+      highThirdPartyCommission: true,
+      techStack: ["Toast POS", "High Check Taqueria"],
+      monthlyEstimatedLoss: 1850,
+    },
+    emailDraft: {
+      subject: "cero comisiones y autoservicio para Loli's Mexican Cravings",
+      body: "Hola equipo de Loli's en W Hillsborough Ave. Con las filas enormes para ordenar tacos de birria, sopes y quesadillas en hora pico, la caja se satura y Toast descuenta más de $1,800 al mes en cargos por transacción. En Exo Advance implementamos kioskos táctiles Samsung de 11\" con 0% comisiones bancarias para que los clientes ordenen solos y la comida salga más rápido a cocina. Habla Fernando de aquí de Tampa, ¿podemos pasar 10 minutos a mostrarles el kiosko en mostrador?",
+      groundedSignal: "Toast POS Active + Peak Taco Line Bottlenecks + High-Volume Taqueria",
+      wordCount: 88,
+    },
+    drafts: {
+      es: {
+        subject: "cero comisiones y autoservicio para Loli's Mexican Cravings",
+        body: "Hola equipo de Loli's en W Hillsborough Ave. Con las filas enormes para ordenar tacos de birria, sopes y quesadillas en hora pico, la caja se satura y Toast descuenta más de $1,800 al mes en cargos por transacción. En Exo Advance implementamos kioskos táctiles Samsung de 11\" con 0% comisiones bancarias para que los clientes ordenen solos y la comida salga más rápido a cocina. Habla Fernando de aquí de Tampa, ¿podemos pasar 10 minutos a mostrarles el kiosko en mostrador?",
+      },
+      en: {
+        subject: "0% processing & self-service kiosks for Loli's Mexican Cravings",
+        body: "Hi team at Loli's on W Hillsborough Ave in Tampa. Peak lunch and dinner rushes create long register lines for birria tacos and sopes, while Toast POS deducts over $1,800 monthly in transaction processing. OrderPoint installs high-speed 11-inch Samsung self-service kiosks with 0% transaction commissions. This is Fernando from Exo Advance in Tampa, could I stop by for a 10-minute counter demonstration this week?",
+      },
+    },
+    gateStatus: {
+      passed: true,
+      reasons: [],
+    },
+  },
 ];
 
 /**
@@ -458,19 +595,19 @@ export async function fetchOutboundProspects(): Promise<{
       return { success: false, prospects: [], error: "Unauthorized access." };
     }
 
-    const supabase = await createServerClientInstance();
+    const supabase = createAdminServiceClient();
     const { data: dbProspects, error } = await supabase
-      .from("prospects" as never)
-      .select("*, email_logs(*)" as never)
-      .order("score" as never, { ascending: false });
+      .from("brain_prospects")
+      .select("*, brain_email_logs(*)")
+      .order("score", { ascending: false });
 
-    if (error || !dbProspects || (dbProspects as unknown[]).length === 0) {
+    if (error || !dbProspects || dbProspects.length === 0) {
       // Return curated Florida target prospects
       return { success: true, prospects: INITIAL_TARGET_PROSPECTS };
     }
 
     const formatted: OutboundReviewItem[] = (dbProspects as any[]).map((p) => {
-      const latestEmail = p.email_logs && p.email_logs.length > 0 ? p.email_logs[0] : null;
+      const latestEmail = p.brain_email_logs && p.brain_email_logs.length > 0 ? p.brain_email_logs[0] : null;
       return {
         id: p.id,
         domain: p.domain,
@@ -537,22 +674,22 @@ export async function approveAndSendOutboundEmail(
 
     // 2. Persist update in Supabase if table exists
     try {
-      const supabase = await createServerClientInstance();
+      const supabase = createAdminServiceClient();
       await supabase
-        .from("prospects" as never)
-        .update({ status: "SENT" } as never)
-        .eq("id" as never, prospectId as never);
+        .from("brain_prospects")
+        .update({ status: "SENT" })
+        .eq("id", prospectId);
 
       await supabase
-        .from("email_logs" as never)
+        .from("brain_email_logs")
         .update({
           status: "SENT",
           final_subject: finalSubject.trim(),
           final_body: finalBody.trim(),
           message_id: dispatchRes.id || null,
           sent_at: new Date().toISOString(),
-        } as never)
-        .eq("prospect_id" as never, prospectId as never);
+        })
+        .eq("prospect_id", prospectId);
     } catch {
       // Ignored if local or table not yet migrated
     }

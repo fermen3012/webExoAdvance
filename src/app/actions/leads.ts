@@ -1,15 +1,15 @@
 "use server";
 
 import { headers } from "next/headers";
-import { createServerClientInstance } from "@/lib/supabase/server";
+import { createServerClientInstance, createAdminServiceClient } from "@/lib/supabase/server";
 import { processLeadWithAI } from "@/lib/ai/agent";
 import { sendLeadNotificationSMS } from "@/lib/sms/send-sms";
 import { Database } from "@/lib/supabase/types";
 import { checkRateLimit } from "@/lib/security/rate-limiter";
 import { isServerAdminAuthenticated } from "@/app/actions/auth";
 
-export type LeadRow = Database["public"]["Tables"]["leads"]["Row"];
-export type InteractionRow = Database["public"]["Tables"]["interactions"]["Row"];
+export type LeadRow = Database["public"]["Tables"]["brain_leads"]["Row"];
+export type InteractionRow = Database["public"]["Tables"]["brain_interactions"]["Row"];
 
 export interface LeadWithInteractions extends LeadRow {
   interactions: InteractionRow[];
@@ -110,7 +110,7 @@ export async function submitLead(prevState: LeadSubmissionState | null, formData
     };
 
     const { data: insertedLead, error } = await supabase
-      .from("leads")
+      .from("brain_leads")
       .insert(payload)
       .select("id")
       .single();
@@ -143,7 +143,7 @@ export async function submitLead(prevState: LeadSubmissionState | null, formData
 
     if (insertedLead?.id) {
       // 5. Create initial interaction record for the customer's message
-      const { error: intErr } = await supabase.from("interactions").insert({
+      const { error: intErr } = await supabase.from("brain_interactions").insert({
         lead_id: insertedLead.id,
         type: "website_inquiry",
         content: message,
@@ -210,11 +210,11 @@ export async function fetchCRMLeads(): Promise<{ success: boolean; leads: LeadWi
       return { success: false, leads: [], error: "Unauthorized access. Admin authentication required." };
     }
 
-    const supabase = await createServerClientInstance();
+    const supabase = createAdminServiceClient();
 
     const { data: leads, error } = await supabase
-      .from("leads")
-      .select("*, interactions(*)")
+      .from("brain_leads")
+      .select("*, interactions:brain_interactions(*)")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -244,16 +244,16 @@ export async function updateLeadStatusAction(leadId: string, status: string) {
     const isAuthed = await isServerAdminAuthenticated();
     if (!isAuthed) return { success: false, error: "Unauthorized access." };
 
-    const supabase = await createServerClientInstance();
+    const supabase = createAdminServiceClient();
     const { error } = await supabase
-      .from("leads")
+      .from("brain_leads")
       .update({ status })
       .eq("id", leadId);
 
     if (error) return { success: false, error: error.message };
 
     // Record interaction of status update
-    await supabase.from("interactions").insert({
+    await supabase.from("brain_interactions").insert({
       lead_id: leadId,
       type: "status_change",
       content: `Lead status updated to: ${status}`,
@@ -275,8 +275,8 @@ export async function addLeadNoteAction(leadId: string, content: string) {
 
     if (!content.trim()) return { success: false, error: "Note content cannot be empty" };
 
-    const supabase = await createServerClientInstance();
-    const { error } = await supabase.from("interactions").insert({
+    const supabase = createAdminServiceClient();
+    const { error } = await supabase.from("brain_interactions").insert({
       lead_id: leadId,
       type: "note",
       content: content.trim(),
@@ -297,9 +297,9 @@ export async function triggerAIReplyAction(leadId: string) {
     const isAuthed = await isServerAdminAuthenticated();
     if (!isAuthed) return { success: false, error: "Unauthorized access." };
 
-    const supabase = await createServerClientInstance();
+    const supabase = createAdminServiceClient();
     const { data: lead, error } = await supabase
-      .from("leads")
+      .from("brain_leads")
       .select("*")
       .eq("id", leadId)
       .single();

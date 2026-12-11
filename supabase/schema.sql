@@ -254,4 +254,193 @@ CREATE POLICY "Allow service_role full access to email_logs" ON public.email_log
 DROP POLICY IF EXISTS "Allow service_role full access to signal_observations" ON public.signal_observations;
 CREATE POLICY "Allow service_role full access to signal_observations" ON public.signal_observations FOR ALL TO service_role USING (true) WITH CHECK (true);
 
+-- 5. UNIFIED SHARED PROJECT SCHEMA (ExoadvanceSite: web_* & brain_*)
+CREATE TABLE IF NOT EXISTS public.web_sites (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  site_slug TEXT UNIQUE NOT NULL,
+  site_name TEXT NOT NULL,
+  client_name TEXT,
+  domain TEXT,
+  notify_email TEXT,
+  notify_phone TEXT,
+  is_active BOOLEAN NOT NULL DEFAULT true,
+  cors_origins TEXT[] NOT NULL DEFAULT '{}'::text[],
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_leads (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  full_name TEXT NOT NULL,
+  company TEXT,
+  email TEXT NOT NULL,
+  phone TEXT,
+  service TEXT NOT NULL,
+  message TEXT NOT NULL,
+  source TEXT NOT NULL DEFAULT 'website_contact',
+  status TEXT NOT NULL DEFAULT 'new',
+  notes TEXT
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_interactions (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  lead_id UUID REFERENCES public.brain_leads(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  type TEXT NOT NULL DEFAULT 'note',
+  content TEXT NOT NULL,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+  sentiment TEXT,
+  ai_score NUMERIC
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_merchant_integrations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  restaurant_id UUID NOT NULL,
+  provider TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'active',
+  encrypted_credentials TEXT NOT NULL,
+  merchant_account_id TEXT,
+  settings JSONB NOT NULL DEFAULT '{"auto_inject": true, "print_ticket": true, "fallback_to_kds": true}'::jsonb,
+  last_synced_at TIMESTAMPTZ,
+  last_error TEXT,
+  CONSTRAINT unique_brain_merchant_provider UNIQUE (restaurant_id, provider)
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_campaigns (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  name TEXT NOT NULL,
+  description TEXT,
+  status TEXT NOT NULL DEFAULT 'ACTIVE',
+  niche_config JSONB NOT NULL DEFAULT '{}'::jsonb,
+  inclusion_criteria JSONB NOT NULL DEFAULT '{}'::jsonb,
+  exclusion_criteria JSONB NOT NULL DEFAULT '{}'::jsonb,
+  send_params JSONB NOT NULL DEFAULT '{"daily_limit": 50, "send_window": "09:00-17:00", "min_score": 75}'::jsonb
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_prospects (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  campaign_id UUID REFERENCES public.brain_campaigns(id) ON DELETE SET NULL,
+  domain TEXT NOT NULL,
+  url TEXT NOT NULL,
+  company_name TEXT,
+  contact_name TEXT,
+  role TEXT,
+  email TEXT,
+  email_status TEXT NOT NULL DEFAULT 'unknown',
+  score INTEGER NOT NULL DEFAULT 0,
+  priority_tier TEXT NOT NULL DEFAULT 'tier_3_low',
+  status TEXT NOT NULL DEFAULT 'READY_REVIEW',
+  signals JSONB NOT NULL DEFAULT '{}'::jsonb,
+  scrape_metadata JSONB NOT NULL DEFAULT '{}'::jsonb,
+  personalization_notes TEXT
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_email_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  prospect_id UUID NOT NULL REFERENCES public.brain_prospects(id) ON DELETE CASCADE,
+  campaign_id UUID REFERENCES public.brain_campaigns(id) ON DELETE SET NULL,
+  step_number INTEGER NOT NULL DEFAULT 1,
+  status TEXT NOT NULL DEFAULT 'READY_REVIEW',
+  draft_subject TEXT NOT NULL,
+  draft_body TEXT NOT NULL,
+  final_subject TEXT,
+  final_body TEXT,
+  sender_email TEXT DEFAULT 'contact@exoadvancellc.com',
+  recipient_email TEXT NOT NULL,
+  message_id TEXT,
+  gate_check_result JSONB NOT NULL DEFAULT '{"passed": true, "reasons": []}'::jsonb,
+  sent_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_signal_observations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  prospect_id UUID NOT NULL REFERENCES public.brain_prospects(id) ON DELETE CASCADE,
+  company_domain TEXT NOT NULL,
+  collector TEXT NOT NULL,
+  signal_code TEXT NOT NULL,
+  category TEXT NOT NULL,
+  value_num NUMERIC,
+  value_text TEXT,
+  confidence NUMERIC NOT NULL DEFAULT 1.0
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_projects (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  slug TEXT UNIQUE NOT NULL,
+  name TEXT NOT NULL,
+  description TEXT,
+  category TEXT NOT NULL DEFAULT 'saas_product',
+  status TEXT NOT NULL DEFAULT 'active',
+  health_status TEXT NOT NULL DEFAULT 'healthy',
+  production_url TEXT,
+  webhook_secret_hint TEXT,
+  monthly_revenue_cents BIGINT NOT NULL DEFAULT 0,
+  monthly_cost_cents BIGINT NOT NULL DEFAULT 0,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_clients (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  lead_id UUID REFERENCES public.brain_leads(id) ON DELETE SET NULL,
+  project_id UUID REFERENCES public.brain_projects(id) ON DELETE SET NULL,
+  company_name TEXT NOT NULL,
+  contact_name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT,
+  city TEXT,
+  status TEXT NOT NULL DEFAULT 'active',
+  plan_name TEXT,
+  mrr_cents BIGINT NOT NULL DEFAULT 0,
+  billing_cycle TEXT NOT NULL DEFAULT 'monthly',
+  next_billing_date DATE,
+  notes TEXT,
+  metadata JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+
+CREATE TABLE IF NOT EXISTS public.brain_reminders (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  project_id UUID REFERENCES public.brain_projects(id) ON DELETE SET NULL,
+  client_id UUID REFERENCES public.brain_clients(id) ON DELETE SET NULL,
+  lead_id UUID REFERENCES public.brain_leads(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  description TEXT,
+  category TEXT NOT NULL DEFAULT 'follow_up',
+  priority TEXT NOT NULL DEFAULT 'normal',
+  due_at TIMESTAMPTZ NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  notify_channel TEXT NOT NULL DEFAULT 'sms',
+  notified_at TIMESTAMPTZ,
+  completed_at TIMESTAMPTZ
+);
+
+ALTER TABLE public.web_sites ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_leads ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_interactions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_merchant_integrations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_campaigns ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_prospects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_email_logs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_signal_observations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_projects ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_clients ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.brain_reminders ENABLE ROW LEVEL SECURITY;
+
+
 

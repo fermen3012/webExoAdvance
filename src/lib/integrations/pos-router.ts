@@ -7,7 +7,7 @@ import {
 } from "./types";
 import { StandaloneAdapter } from "./adapters/standalone-adapter";
 import { decryptCredentials } from "../security/encryption";
-import { createServerClientInstance } from "../supabase/server";
+import { createAdminServiceClient } from "../supabase/server";
 
 export class POSBridgeRouter {
   private static adapters: Map<POSProvider, IPOSAdapter> = new Map([
@@ -28,12 +28,12 @@ export class POSBridgeRouter {
     restaurantId: string
   ): Promise<{ provider: POSProvider; credentials: POSCredentials; settings: Record<string, unknown> } | null> {
     try {
-      const supabase = await createServerClientInstance();
+      const supabase = createAdminServiceClient();
       const { data, error } = await supabase
-        .from("merchant_integrations" as never)
-        .select("provider, encrypted_credentials, settings, status" as never)
-        .eq("restaurant_id" as never, restaurantId as never)
-        .eq("status" as never, "active" as never)
+        .from("brain_merchant_integrations")
+        .select("provider, encrypted_credentials, settings, status")
+        .eq("restaurant_id", restaurantId)
+        .eq("status", "active")
         .maybeSingle();
 
       if (error || !data) {

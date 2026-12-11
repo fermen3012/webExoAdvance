@@ -40,6 +40,7 @@ export function OutboundProspectsTab() {
   const [selectedTier, setSelectedTier] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [selectedCounty, setSelectedCounty] = useState<string>("all");
+  const [selectedMarketSegment, setSelectedMarketSegment] = useState<"all" | "latino" | "general">("all");
 
   // Local SEO Audit Modal State
   const [isAuditModalOpen, setIsAuditModalOpen] = useState(false);
@@ -173,12 +174,17 @@ export function OutboundProspectsTab() {
     const matchesTier = selectedTier === "all" || p.priorityTier === selectedTier;
     const matchesStatus = selectedStatus === "all" || p.status === selectedStatus;
     const matchesCounty = selectedCounty === "all" || (p.county && p.county.toLowerCase() === selectedCounty.toLowerCase());
+    const matchesMarket =
+      selectedMarketSegment === "all" ||
+      (selectedMarketSegment === "latino" && p.isLatinoMarket) ||
+      (selectedMarketSegment === "general" && !p.isLatinoMarket);
 
-    return matchesSearch && matchesTier && matchesStatus && matchesCounty;
+    return matchesSearch && matchesTier && matchesStatus && matchesCounty && matchesMarket;
   });
 
   // Metrics
   const totalCount = prospects.length;
+  const latinoCount = prospects.filter((p) => p.isLatinoMarket).length;
   const readyReviewCount = prospects.filter((p) => p.status === "READY_REVIEW").length;
   const sentCount = prospects.filter((p) => p.status === "SENT").length;
   const avgScore =
@@ -249,6 +255,17 @@ export function OutboundProspectsTab() {
             <option value="Hillsborough">Hillsborough (Tampa)</option>
             <option value="Pinellas">Pinellas (St. Pete / Clearwater)</option>
             <option value="Pasco">Pasco (Wesley Chapel / New Port Richey)</option>
+          </select>
+
+          {/* Market Segment Filter (Latino vs General) */}
+          <select
+            value={selectedMarketSegment}
+            onChange={(e) => setSelectedMarketSegment(e.target.value as "all" | "latino" | "general")}
+            className="bg-[#0A0F1A] border border-amber-500/40 rounded-xl px-3 py-2 text-xs text-amber-300 font-mono focus:outline-none focus:border-amber-400 w-full sm:w-auto"
+          >
+            <option value="all">🌐 Todos los Mercados ({totalCount})</option>
+            <option value="latino">🌮 Clientes Latinos ({latinoCount})</option>
+            <option value="general">🇺🇸 Mercado General ({totalCount - latinoCount})</option>
           </select>
 
           {/* Priority Tier Filter */}
@@ -349,6 +366,12 @@ export function OutboundProspectsTab() {
                   >
                     Score {item.score}
                   </span>
+
+                  {item.isLatinoMarket && (
+                    <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-950/60 text-amber-300 border border-amber-500/40 uppercase tracking-wider">
+                      🌮 Mercado Latino
+                    </span>
+                  )}
 
                   {item.status === "SENT" && (
                     <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-950/60 text-emerald-300 border border-emerald-500/40 uppercase">

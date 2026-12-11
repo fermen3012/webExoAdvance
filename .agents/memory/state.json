@@ -1,7 +1,7 @@
 {
   "project": "website-exoadvance",
   "domain": "Plataforma website exoadvance",
-  "updated_at": "2026-11-11T09:55:41.563Z",
+  "updated_at": "2026-12-10T21:35:00.000Z",
   "active_version": "1.2.0",
   "milestones": [
     {
@@ -99,11 +99,24 @@
       "description": "Ampliación de Prospección en New Port Richey (Pasco County) con 9 Prospectos Verificados, Soporte Multilingüe Automático y Búsqueda por Ciudad",
       "status": "COMPLETED",
       "verification": "3 nuevos prospectos reales de New Port Richey en Supabase leads y outbound.ts, selector de 1 clic en auditoría, conmutador bilingüe EN/ES automático y QA Gate PASS"
+    },
+    {
+      "id": "M17",
+      "description": "EXO BRAIN Fase 1: Cimientos Multi-Proyecto (projects, clients, reminders), Cron de Briefing Matutino SMS y Pestaña EXO BRAIN Hub en /admin",
+      "status": "COMPLETED",
+      "verification": "Migración SQL 20261209_exo_brain_phase1.sql, tipos Supabase actualizados, Server Actions brain.ts, endpoint /api/cron/reminders + vercel.json, componente ExoBrainHubTab integrado en CRMDashboard y QA Gate PASS"
+    },
+    {
+      "id": "M18",
+      "description": "Migración Unificada al Proyecto Pro Compartido ExoadvanceSite (rkncnrtzoyagjshujory): Aislamiento exo_*/web_*/brain_*, traslado de 12 leads + 4 interacciones, Hub Multi-Sitio web_leads y EXO BRAIN",
+      "status": "COMPLETED",
+      "verification": "Migración SQL aplicada vía supabase_mcp en rkncnrtzoyagjshujory (12 brain_leads, 4 brain_interactions, 3 brain_projects, 1 web_sites), tipos generados, createAdminServiceClient defensivo, API /api/web-leads, UI Client Web Leads y QA Gate PASS"
     }
   ],
   "in_progress": [],
   "priorities": [
-    "Monitorear respuestas de prospectos en Tampa Bay y conversiones de llamadas directas"
+    "Copiar SUPABASE_SERVICE_ROLE_KEY, NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY de ExoadvanceSite (rkncnrtzoyagjshujory) a Vercel Environment Variables y .env.local",
+    "Iniciar EXO BRAIN Fase 2: Atención al Cliente Omnicanal (Support Desk + Tickets + Alertas P0)"
   ],
   "decisions": [
     {

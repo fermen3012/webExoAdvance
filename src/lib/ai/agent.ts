@@ -1,5 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
-import { Database } from "@/lib/supabase/types";
+import { createAdminServiceClient } from "@/lib/supabase/server";
 import {
   sendLeadEmailToClient,
   sendAdminNewLeadNotification,
@@ -16,17 +15,6 @@ export interface AIAnalysisResult {
   sentiment: "Urgent" | "High Interest" | "Standard Inquiry" | "Exploring";
   intentSummary: string;
   recommendedResponse: string;
-}
-
-function getSupabaseBackendClient() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder-project.supabase.co";
-  const supabaseKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    "placeholder-key";
-
-  return createClient<Database>(supabaseUrl, supabaseKey);
 }
 
 /**
@@ -114,10 +102,10 @@ Return a valid JSON object with the exact keys:
     }
 
     // Direct Supabase Client (No cookies() dependency so it runs cleanly in background/standalone context)
-    const supabase = getSupabaseBackendClient();
+    const supabase = createAdminServiceClient();
 
-    // Insert AI response into interactions table
-    const { error: aiIntErr } = await supabase.from("interactions").insert({
+    // Insert AI response into brain_interactions table
+    const { error: aiIntErr } = await supabase.from("brain_interactions").insert({
       lead_id: leadId,
       type: "ai_response",
       content: aiResult.recommendedResponse,
@@ -162,7 +150,7 @@ Return a valid JSON object with the exact keys:
 
     // Update lead status & notes with AI insights
     await supabase
-      .from("leads")
+      .from("brain_leads")
       .update({
         status: "ai_processed",
         notes: `[AI Analysis] Score: ${aiResult.aiScore}/100 | Sentiment: ${aiResult.sentiment} | Intent: ${aiResult.intentSummary}`,
@@ -435,10 +423,10 @@ Return a valid JSON object with keys:
       aiResponseText = generateConversationalFallback(params);
     }
 
-    const supabase = getSupabaseBackendClient();
+    const supabase = createAdminServiceClient();
 
-    // 1. Record Karen's AI follow-up in interactions
-    await supabase.from("interactions").insert({
+    // 1. Record Karen's AI follow-up in brain_interactions
+    await supabase.from("brain_interactions").insert({
       lead_id: params.leadId,
       type: "ai_response",
       content: aiResponseText,
@@ -472,7 +460,7 @@ Return a valid JSON object with keys:
 
     // 4. Update lead status in Supabase
     await supabase
-      .from("leads")
+      .from("brain_leads")
       .update({
         status: "active_conversation",
         notes: `[Active Conversation] Client replied: "${params.clientReply.substring(0, 100)}" | Karen responded.`,

@@ -5,7 +5,8 @@ import { fetchCRMLeads, LeadWithInteractions } from "@/app/actions/leads";
 import { LeadDetailModal } from "./lead-detail-modal";
 import { ServicesCatalogTab } from "./services-catalog-tab";
 import { OutboundProspectsTab } from "./outbound-prospects-tab";
-import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap } from "lucide-react";
+import { ExoBrainHubTab } from "./exo-brain-hub-tab";
+import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain } from "lucide-react";
 import { useAdminAuth } from "./admin-auth-guard";
 
 interface CRMDashboardProps {
@@ -16,7 +17,7 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
   const { onLogout: contextOnLogout } = useAdminAuth();
   const handleLogout = propOnLogout || contextOnLogout;
 
-  const [activeTab, setActiveTab] = useState<"leads" | "services" | "outbound">("leads");
+  const [activeTab, setActiveTab] = useState<"brain" | "leads" | "services" | "outbound">("leads");
   const [leads, setLeads] = useState<LeadWithInteractions[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -110,10 +111,25 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
         </div>
 
         {/* CRM Main Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-white/10 pb-1">
+        <div className="flex items-center gap-2 border-b border-white/10 pb-2 overflow-x-auto">
+          <button
+            onClick={() => setActiveTab("brain")}
+            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border shrink-0 ${
+              activeTab === "brain"
+                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
+                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
+            }`}
+          >
+            <Brain className={`w-4 h-4 ${activeTab === "brain" ? "text-[#00E5FF]" : "text-slate-400"}`} />
+            <span>EXO BRAIN Hub</span>
+            <span className="text-[9px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded uppercase">
+              OS
+            </span>
+          </button>
+
           <button
             onClick={() => setActiveTab("leads")}
-            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border ${
+            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border shrink-0 ${
               activeTab === "leads"
                 ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
                 : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
@@ -457,6 +473,11 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
           )}
         </div>
         </>
+        )}
+
+        {/* Tab 0: EXO BRAIN Company OS Hub */}
+        {activeTab === "brain" && (
+          <ExoBrainHubTab leads={leads} onLeadPromoted={loadLeads} />
         )}
 
         {/* Tab 2: Services & Products Catalog */}

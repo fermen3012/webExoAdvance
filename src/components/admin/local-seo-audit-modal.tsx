@@ -27,6 +27,7 @@ export interface ScoutedRestaurantPreset {
   county: string;
   pos: string;
   cuisine: string;
+  isLatinoMarket?: boolean;
 }
 
 export const PRESET_SCOUTED_RESTAURANTS: ScoutedRestaurantPreset[] = [
@@ -43,6 +44,7 @@ export const PRESET_SCOUTED_RESTAURANTS: ScoutedRestaurantPreset[] = [
     county: "Hillsborough",
     pos: "Toast POS",
     cuisine: "Parrillada Latina / Asador",
+    isLatinoMarket: true,
   },
   {
     companyName: "ROAM Steakhouse & Bar",
@@ -92,6 +94,30 @@ export const PRESET_SCOUTED_RESTAURANTS: ScoutedRestaurantPreset[] = [
     county: "Pasco",
     pos: "Clover POS",
     cuisine: "Restaurante Familiar Tradicional",
+  },
+  {
+    companyName: "Los Chapos Tacos",
+    city: "Lutz, FL",
+    county: "Pasco",
+    pos: "Toast POS",
+    cuisine: "Taquería Mexicana Callejera",
+    isLatinoMarket: true,
+  },
+  {
+    companyName: "Guac & Roll",
+    city: "Wesley Chapel, FL",
+    county: "Pasco",
+    pos: "Toast POS",
+    cuisine: "Fusión Cubano-Mexicana",
+    isLatinoMarket: true,
+  },
+  {
+    companyName: "Loli's Mexican Cravings",
+    city: "Tampa, FL",
+    county: "Hillsborough",
+    pos: "Toast POS",
+    cuisine: "Taquería Tradicional & Birria",
+    isLatinoMarket: true,
   },
 ];
 
@@ -244,7 +270,7 @@ export function LocalSEOAuditModal({
           >
             {PRESET_SCOUTED_RESTAURANTS.map((p) => (
               <option key={p.companyName} value={p.companyName}>
-                {p.companyName} ({p.city}) — {p.pos}
+                {p.isLatinoMarket ? "🌮 " : ""}{p.companyName} ({p.city}) — {p.pos}
               </option>
             ))}
             <option value="custom">✍️ Ingresar otro restaurante manualmente...</option>

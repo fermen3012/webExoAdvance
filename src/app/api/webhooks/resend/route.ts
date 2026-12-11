@@ -1,21 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-import { createClient } from "@supabase/supabase-js";
-import { Database } from "@/lib/supabase/types";
+import { createAdminServiceClient } from "@/lib/supabase/server";
 import { processLeadReplyWithAI, processLeadWithAI } from "@/lib/ai/agent";
 import { sendLeadNotificationSMS } from "@/lib/sms/send-sms";
 import { extractCleanEmailReply } from "@/lib/utils";
-
-function getSupabaseBackendClient() {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder-project.supabase.co";
-  const supabaseKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    "placeholder-key";
-
-  return createClient<Database>(supabaseUrl, supabaseKey);
-}
 
 /**
  * Resend Inbound Webhook Endpoint
@@ -81,11 +69,11 @@ export async function POST(req: NextRequest) {
 
     console.log(`[EXO_WEBHOOK_CLIENT_REPLY] From: ${senderEmail} | Subject: ${subject} | Content: "${cleanReply}"`);
 
-    const supabase = getSupabaseBackendClient();
+    const supabase = createAdminServiceClient();
 
     // 1. Look up existing lead by sender email
     const { data: existingLead, error: leadLookupErr } = await supabase
-      .from("leads")
+      .from("brain_leads")
       .select("*")
       .ilike("email", senderEmail)
       .order("created_at", { ascending: false })
@@ -97,8 +85,8 @@ export async function POST(req: NextRequest) {
     }
 
     if (existingLead) {
-      // 2a. Existing Lead: Record client's new message in interactions
-      const { error: intErr } = await supabase.from("interactions").insert({
+      // 2a. Existing Lead: Record client's new message in brain_interactions
+      const { error: intErr } = await supabase.from("brain_interactions").insert({
         lead_id: existingLead.id,
         type: "client_reply",
         content: cleanReply,
@@ -115,7 +103,7 @@ export async function POST(req: NextRequest) {
 
       // Fetch recent interaction history to feed the AI full conversational context
       const { data: pastInteractions } = await supabase
-        .from("interactions")
+        .from("brain_interactions")
         .select("type, content")
         .eq("lead_id", existingLead.id)
         .order("created_at", { ascending: true })
@@ -147,7 +135,7 @@ export async function POST(req: NextRequest) {
       const clientName = (emailDetails.data.from || senderEmail).split("@")[0].replace(/[._-]/g, " ");
 
       const { data: newLead, error: insertLeadErr } = await supabase
-        .from("leads")
+        .from("brain_leads")
         .insert({
           full_name: clientName,
           email: senderEmail,
@@ -165,7 +153,7 @@ export async function POST(req: NextRequest) {
       }
 
       // Record first interaction
-      await supabase.from("interactions").insert({
+      await supabase.from("brain_interactions").insert({
         lead_id: newLead.id,
         type: "website_inquiry",
         content: cleanReply,
