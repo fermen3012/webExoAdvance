@@ -111,6 +111,12 @@
       "description": "Migración Unificada al Proyecto Pro Compartido ExoadvanceSite (rkncnrtzoyagjshujory): Aislamiento exo_*/web_*/brain_*, traslado de 12 leads + 4 interacciones, Hub Multi-Sitio web_leads y EXO BRAIN",
       "status": "COMPLETED",
       "verification": "Migración SQL aplicada vía supabase_mcp en rkncnrtzoyagjshujory (12 brain_leads, 4 brain_interactions, 3 brain_projects, 1 web_sites), tipos generados, createAdminServiceClient defensivo, API /api/web-leads, UI Client Web Leads y QA Gate PASS"
+    },
+    {
+      "id": "M19",
+      "description": "Radar de Prospección Local en Vivo (Local Radar) por ciudad, dirección o GPS con botón Actualizar y guardado 1-clic en CRM",
+      "status": "COMPLETED",
+      "verification": "Server Actions local-scout.ts (Nominatim + Overpass con espejo de respaldo), componente LocalRadarTab integrado en CRMDashboard con filtros de teléfono/sin web/latinos y QA Gate PASS"
     }
   ],
   "in_progress": [],

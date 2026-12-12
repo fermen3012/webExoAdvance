@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { LeadWithInteractions, updateLeadStatusAction, addLeadNoteAction, triggerAIReplyAction } from "@/app/actions/leads";
-import { X, Sparkles, MessageSquare, Clock, Building, Mail, Phone, Send, RefreshCw } from "lucide-react";
+import { ArrowLeft, Sparkles, MessageSquare, Clock, Building, Mail, Phone, Send, RefreshCw } from "lucide-react";
 
 interface LeadDetailModalProps {
   lead: LeadWithInteractions | null;
@@ -73,12 +73,20 @@ export function LeadDetailModal({ lead, onClose, onRefresh }: LeadDetailModalPro
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-in fade-in duration-200">
-      <div className="relative w-full max-w-4xl bg-[#0A0F1A] border border-[#00E5FF]/30 rounded-2xl sm:rounded-[32px] shadow-[0_25px_60px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh]">
+    <div className="w-full animate-in fade-in duration-200 space-y-4">
+      <div className="w-full bg-[#0A0F1A] border border-[#00E5FF]/30 rounded-2xl sm:rounded-3xl shadow-[0_12px_40px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col">
         
         {/* Header Bar */}
-        <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-white/10 bg-[#1E3A8A]/30 flex items-center justify-between shrink-0">
+        <div className="px-4 sm:px-8 py-4 sm:py-5 border-b border-white/10 bg-[#1E3A8A]/30 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 flex items-center gap-1.5 text-xs font-mono font-bold text-slate-200 hover:text-white transition-all cursor-pointer shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4 text-[#00E5FF]" />
+              <span>Volver</span>
+            </button>
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/40 flex items-center justify-center text-[#00E5FF] shrink-0">
               <Building className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
@@ -91,17 +99,10 @@ export function LeadDetailModal({ lead, onClose, onRefresh }: LeadDetailModalPro
               </p>
             </div>
           </div>
-
-          <button
-            onClick={onClose}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-all cursor-pointer shrink-0"
-          >
-            <X className="w-4 h-4 sm:w-5 sm:h-5" />
-          </button>
         </div>
 
-        {/* Scrollable Body */}
-        <div className="p-4 sm:p-8 space-y-6 sm:space-y-8 overflow-y-auto font-sans">
+        {/* Full-Page Body */}
+        <div className="p-4 sm:p-8 space-y-6 sm:space-y-8 font-sans">
           {feedback && (
             <div className="p-3 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/40 text-[#00E5FF] font-mono text-xs flex items-center justify-between">
               <span>{feedback}</span>

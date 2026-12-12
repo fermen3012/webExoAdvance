@@ -31,6 +31,7 @@ import {
   MapPin,
   Phone,
   Navigation,
+  ArrowLeft,
 } from "lucide-react";
 
 export function OutboundProspectsTab() {
@@ -192,6 +193,9 @@ export function OutboundProspectsTab() {
 
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in duration-300">
+      {/* Main Outbound List (hidden when viewing Audit or Email Review full-page) */}
+      {!isAuditModalOpen && !reviewingItem && (
+        <>
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-[#070B14] p-4 sm:p-5 rounded-2xl border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
@@ -524,31 +528,37 @@ export function OutboundProspectsTab() {
           ))}
         </div>
       )}
+        </>
+      )}
 
-      {/* HUMAN-IN-THE-LOOP REVIEW & EDIT MODAL */}
-      {reviewingItem && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-[#070B14] border border-[#00E5FF]/40 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-[0_0_50px_rgba(0,229,255,0.15)] relative max-h-[90vh] overflow-y-auto">
-            {/* Modal Header */}
-            <div className="flex items-start justify-between pb-4 border-b border-white/10">
-              <div>
-                <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#00E5FF] uppercase font-bold tracking-widest mb-1">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>HUMAN-IN-THE-LOOP QUALITY GATE</span>
+      {/* HUMAN-IN-THE-LOOP REVIEW & EDIT FULL VIEW */}
+      {reviewingItem && !isAuditModalOpen && (
+        <div className="w-full animate-in fade-in duration-200">
+          <div className="bg-[#070B14] border border-[#00E5FF]/40 rounded-2xl sm:rounded-3xl w-full p-5 sm:p-8 shadow-[0_12px_40px_rgba(0,229,255,0.12)] relative">
+            {/* Full View Header */}
+            <div className="flex flex-wrap items-start justify-between pb-4 border-b border-white/10 gap-3">
+              <div className="space-y-2">
+                <button
+                  type="button"
+                  onClick={closeReviewModal}
+                  className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-200 hover:text-white transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4 text-[#00E5FF]" />
+                  <span>Volver a Prospectos</span>
+                </button>
+                <div>
+                  <div className="inline-flex items-center gap-2 text-[10px] font-mono text-[#00E5FF] uppercase font-bold tracking-widest mb-1">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>HUMAN-IN-THE-LOOP QUALITY GATE</span>
+                  </div>
+                  <h3 className="text-xl font-black text-white font-sans">
+                    {reviewingItem.companyName}
+                  </h3>
+                  <p className="text-xs text-[#64748B] font-mono mt-0.5">
+                    Recipient: <span className="text-slate-300 font-bold">{reviewingItem.contactName}</span> ({reviewingItem.recipientEmail})
+                  </p>
                 </div>
-                <h3 className="text-xl font-black text-white font-sans">
-                  {reviewingItem.companyName}
-                </h3>
-                <p className="text-xs text-[#64748B] font-mono mt-0.5">
-                  Recipient: <span className="text-slate-300 font-bold">{reviewingItem.contactName}</span> ({reviewingItem.recipientEmail})
-                </p>
               </div>
-              <button
-                onClick={closeReviewModal}
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
             </div>
 
             {/* Notification messages */}

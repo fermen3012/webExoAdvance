@@ -6,7 +6,8 @@ import { LeadDetailModal } from "./lead-detail-modal";
 import { ServicesCatalogTab } from "./services-catalog-tab";
 import { OutboundProspectsTab } from "./outbound-prospects-tab";
 import { ExoBrainHubTab } from "./exo-brain-hub-tab";
-import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain } from "lucide-react";
+import { LocalRadarTab } from "./local-radar-tab";
+import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain, Compass } from "lucide-react";
 import { useAdminAuth } from "./admin-auth-guard";
 
 interface CRMDashboardProps {
@@ -17,7 +18,7 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
   const { onLogout: contextOnLogout } = useAdminAuth();
   const handleLogout = propOnLogout || contextOnLogout;
 
-  const [activeTab, setActiveTab] = useState<"brain" | "leads" | "services" | "outbound">("leads");
+  const [activeTab, setActiveTab] = useState<"brain" | "leads" | "radar" | "services" | "outbound">("leads");
   const [leads, setLeads] = useState<LeadWithInteractions[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -140,6 +141,21 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
           </button>
 
           <button
+            onClick={() => setActiveTab("radar")}
+            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border shrink-0 ${
+              activeTab === "radar"
+                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
+                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
+            }`}
+          >
+            <Compass className={`w-4 h-4 ${activeTab === "radar" ? "text-[#00E5FF]" : "text-slate-400"}`} />
+            <span>Local Radar</span>
+            <span className="text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-1.5 py-0.5 rounded uppercase">
+              LIVE
+            </span>
+          </button>
+
+          <button
             onClick={() => setActiveTab("services")}
             className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border ${
               activeTab === "services"
@@ -167,8 +183,14 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
           </button>
         </div>
 
-        {/* Tab 1: Leads View */}
-        {activeTab === "leads" && (
+        {/* Tab 1: Leads View (Normal full view or inline Lead Detail view) */}
+        {activeTab === "leads" && selectedLead ? (
+          <LeadDetailModal
+            lead={selectedLead}
+            onClose={() => setSelectedLead(null)}
+            onRefresh={loadLeads}
+          />
+        ) : activeTab === "leads" && (
           <>
             {/* Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -480,6 +502,11 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
           <ExoBrainHubTab leads={leads} onLeadPromoted={loadLeads} />
         )}
 
+        {/* Tab 1.5: Live Local Prospect Radar */}
+        {activeTab === "radar" && (
+          <LocalRadarTab onLeadSaved={loadLeads} />
+        )}
+
         {/* Tab 2: Services & Products Catalog */}
         {activeTab === "services" && (
           <ServicesCatalogTab />
@@ -491,15 +518,6 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
         )}
 
       </div>
-
-      {/* Lead Detail Modal */}
-      {selectedLead && (
-        <LeadDetailModal
-          lead={selectedLead}
-          onClose={() => setSelectedLead(null)}
-          onRefresh={loadLeads}
-        />
-      )}
     </div>
   );
 }

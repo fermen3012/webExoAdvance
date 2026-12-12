@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   Copy,
   Check,
-  X,
+  ArrowLeft,
   AlertTriangle,
   TrendingDown,
   DollarSign,
@@ -216,28 +216,32 @@ export function LocalSEOAuditModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-4 animate-in fade-in duration-200">
-      <div className="bg-[#070B14] border border-[#00E5FF]/40 rounded-2xl sm:rounded-3xl max-w-3xl w-full p-4 sm:p-8 shadow-[0_0_50px_rgba(0,229,255,0.2)] relative max-h-[94vh] overflow-y-auto text-white">
+    <div className="w-full animate-in fade-in duration-200">
+      <div className="bg-[#070B14] border border-[#00E5FF]/40 rounded-2xl sm:rounded-3xl w-full p-4 sm:p-8 shadow-[0_12px_40px_rgba(0,229,255,0.12)] relative text-white">
         {/* Header */}
-        <div className="flex items-start justify-between pb-3 sm:pb-4 border-b border-white/10 gap-3">
-          <div>
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-[10px] font-mono text-[#00E5FF] uppercase font-bold tracking-widest mb-1">
-              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-              <span>LEAD MAGNET // AUDITORÍA GOOGLE MAPS</span>
+        <div className="flex flex-wrap items-start justify-between pb-4 border-b border-white/10 gap-3">
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 inline-flex items-center gap-1.5 text-xs font-mono font-bold text-slate-200 hover:text-white transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4 text-[#00E5FF]" />
+              <span>Volver a Prospectos</span>
+            </button>
+            <div>
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 text-[9px] sm:text-[10px] font-mono text-[#00E5FF] uppercase font-bold tracking-widest mb-1">
+                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span>LEAD MAGNET // AUDITORÍA GOOGLE MAPS</span>
+              </div>
+              <h3 className="text-lg sm:text-2xl font-black font-sans leading-tight">
+                Diagnóstico Express de Google Maps &amp; Local SEO
+              </h3>
+              <p className="text-[11px] sm:text-xs text-[#64748B] mt-1">
+                Crea un reporte de 1 página para captar la atención de dueños de restaurantes y ofrecer OrderPoint.
+              </p>
             </div>
-            <h3 className="text-lg sm:text-2xl font-black font-sans leading-tight">
-              Diagnóstico Express de Google Maps &amp; Local SEO
-            </h3>
-            <p className="text-[11px] sm:text-xs text-[#64748B] mt-1">
-              Crea un reporte de 1 página para captar la atención de dueños de restaurantes y ofrecer OrderPoint.
-            </p>
           </div>
-          <button
-            onClick={onClose}
-            className="p-1.5 sm:p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition-colors shrink-0"
-          >
-            <X className="w-5 h-5" />
-          </button>
         </div>
 
         {/* 1-Click Prospect Preset Selector */}
