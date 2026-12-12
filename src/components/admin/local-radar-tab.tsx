@@ -204,6 +204,7 @@ export function LocalRadarTab({ onLeadSaved }: LocalRadarTabProps) {
               className="w-full bg-[#0A0F1A] border border-white/15 rounded-xl px-3 py-2.5 text-xs text-slate-200 focus:outline-none focus:border-[#00E5FF]"
             >
               <option value="all_food">🍽️ Todos (Restaurantes y Cafés)</option>
+              <option value="latino_restaurants">🌮 Restaurantes Latinos / Hispanos</option>
               <option value="fast_food_qsr">🍔 Comida Rápida &amp; Taquerías (TV)</option>
               <option value="cafes_bakeries">☕ Cafeterías, Panaderías &amp; Postres</option>
               <option value="service_businesses">🏪 Barberías, Car Wash &amp; Negocios</option>
@@ -235,7 +236,7 @@ export function LocalRadarTab({ onLeadSaved }: LocalRadarTabProps) {
           </div>
         </form>
 
-        {/* Quick Florida City Chips */}
+        {/* Quick Florida City Chips + 1-Click Latino Search */}
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <span className="text-[10px] font-mono text-slate-500 uppercase">Zonas rápidas:</span>
           {QUICK_CITIES.map((city) => (
@@ -255,6 +256,21 @@ export function LocalRadarTab({ onLeadSaved }: LocalRadarTabProps) {
               {city}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              setCategory("latino_restaurants");
+              setOnlyLatino(false);
+              runSearch(query, radiusMiles, "latino_restaurants");
+            }}
+            className={`px-3 py-1 rounded-lg text-[11px] font-mono font-bold transition-colors cursor-pointer border ${
+              category === "latino_restaurants"
+                ? "bg-amber-500/20 border-amber-400 text-amber-300"
+                : "bg-amber-950/30 border-amber-500/40 text-amber-300 hover:bg-amber-500/20"
+            }`}
+          >
+            🌮 Buscar Restaurantes Latinos Aquí
+          </button>
         </div>
       </div>
 
