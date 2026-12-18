@@ -41,6 +41,8 @@ Governs visual originality, native application ergonomics, motion choreography, 
   - Animated UI elements must be interruptible (re-targeting cleanly mid-flight instead of restarting keyframes from zero).
   - Staggered entrances for cards and lists: `30ms–50ms` delay per item (`translateY(8px) -> 0`).
 
-## 4. Visual Freeze on Approved Production Screens
+## 4. Visual Freeze on Approved Production Screens & Impeccable Integration
 - When editing an existing project with an established design system, preserve and clone its validated tokens while applying native-grade motion and spacing discipline to new modules.
 - Maintain WCAG 2.1 AA contrast ratios and minimum `44x44px` touch targets on mobile viewports.
+- **Global `impeccable` Companion (`~/.gemini/config/skills/impeccable`):** For SaaS UI creation, UX critiques (`critique`), technical a11y/perf audits (`audit`), or anti-slop polish (`polish`, `detect`), load the global `impeccable` skill alongside this skill while keeping Exo Advance GPU-only `transform`/`opacity` constraints intact.
+- **Global `emilkowalski-skills` Plugin (`~/.gemini/config/plugins/emilkowalski-skills`):** Reinforce motion, gestures, mobile-native details, and polish by loading `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `mobile-native`, `interrupt-ui`, `break-ui`, or `fix-layout-shift` as needed.

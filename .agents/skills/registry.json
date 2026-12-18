@@ -223,6 +223,60 @@
       "path": ".agents/skills/red-team-breaker/SKILL.md"
     },
     {
+      "id": "brand-vector-craft",
+      "role": "Brand Identity, SVG Vector Craft & Logo Systems Specialist",
+      "triggers": [
+        "logo",
+        "logos",
+        "svg",
+        "vector",
+        "vectorizar",
+        "vectorize",
+        "branding",
+        "marca",
+        "brand",
+        "isotipo",
+        "imagotipo",
+        "wordmark",
+        "monogram",
+        "favicon",
+        "icono",
+        "icon",
+        "ilustracion",
+        "illustration",
+        "figma",
+        "canva",
+        "svgo"
+      ],
+      "path": ".agents/skills/brand-vector-craft/SKILL.md"
+    },
+    {
+      "id": "web-brand-architect",
+      "role": "Commercial Web Architect & Editorial Brand Experience Specialist",
+      "triggers": [
+        "web design",
+        "diseno web",
+        "sitio web",
+        "website",
+        "webpage",
+        "pagina web",
+        "landing",
+        "corporate site",
+        "editorial",
+        "hero",
+        "portafolio",
+        "portfolio",
+        "showcase",
+        "logo cloud",
+        "trust strip",
+        "agencia",
+        "agency",
+        "mobbin",
+        "bento"
+      ],
+      "path": ".agents/skills/web-brand-architect/SKILL.md"
+    },
+    {
       "id": "seo-growth-specialist",
       "role": "Head of SEO & Commercial Acquisition Specialist",
       "triggers": [

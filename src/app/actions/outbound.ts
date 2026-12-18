@@ -714,10 +714,10 @@ export async function regenerateOutboundAngle(
   if (angle === "savings_toast") {
     return {
       success: true,
-      subject: isEs ? "ahorro en comisiones vs Toast" : "cutting Toast processing markups",
+      subject: isEs ? "menú digital dinámico en TV y pedidos más rápidos" : "dynamic TV menu boards & faster ordering",
       body: isEs
-        ? `Hola ${prospect.contactName}, vi que ${prospect.companyName} procesa con sistemas cerrados tipo Toast o Clover. En locales de alto volumen eso suele representar más de $1,400 al mes en comisiones extras. OrderPoint ofrece software plano a $99/mes y 0% comisión por tarjeta. ¿Te gustaría ver los números exactos en una llamada de 5 minutos?`
-        : `Hi ${prospect.contactName}, noticed ${prospect.companyName} operates on a traditional locked POS like Toast. Usually that ties up $1,200 to $1,800 monthly in card processing take-rates and proprietary terminal rentals. OrderPoint operates on flat 0% commission with open Samsung hardware. Open to seeing the exact side-by-side numbers on a 5-minute call?`,
+        ? `Hola ${prospect.contactName}, vimos ${prospect.companyName} y queremos mostrarte cómo acelerar tus pedidos sin cambiar tu caja actual. Con OrderPoint (kiosko de autoservicio y app para meseras) + Menú Digital Dinámico en pantallas TV controladas desde el celular, eliminas filas y cambias precios en segundos. ¿Podemos mostrarte una demo de 5 minutos?`
+        : `Hi ${prospect.contactName}, we noticed ${prospect.companyName} and wanted to share a quick way to speed up ordering without changing your current checkout system. With OrderPoint (self-service kiosk & waitstaff ordering tool) + Dynamic TV Digital Menu Boards updated from an app, you cut lines and update prices in seconds. Open to a quick 5-minute demo?`,
     };
   }
 

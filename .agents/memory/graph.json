@@ -44,10 +44,10 @@
       "directory": "src/app",
       "sample_files": [
         "src/app/actions/auth.ts",
+        "src/app/actions/brain.ts",
         "src/app/actions/leads.ts",
-        "src/app/actions/local-seo.ts",
-        "src/app/actions/outbound.ts",
-        "src/app/admin/leads/page.tsx"
+        "src/app/actions/local-scout.ts",
+        "src/app/actions/local-seo.ts"
       ]
     },
     {
@@ -58,9 +58,9 @@
       "sample_files": [
         "src/components/admin/admin-auth-guard.tsx",
         "src/components/admin/crm-dashboard.tsx",
+        "src/components/admin/exo-brain-hub-tab.tsx",
         "src/components/admin/lead-detail-modal.tsx",
-        "src/components/admin/local-seo-audit-modal.tsx",
-        "src/components/admin/outbound-prospects-tab.tsx"
+        "src/components/admin/local-radar-tab.tsx"
       ]
     },
     {
@@ -84,6 +84,6 @@
       "relation": "imports_and_uses"
     }
   ],
-  "last_synced": "2026-11-11T09:55:42.006Z",
-  "last_upgraded": "2026-11-11T09:55:41.558Z"
+  "last_synced": "2026-12-18T11:36:39.654Z",
+  "last_upgraded": "2026-12-18T11:36:39.054Z"
 }

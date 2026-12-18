@@ -56,3 +56,11 @@ service-account*.json
 .agents.backup*
 .agents/memory/backup_*.json
 supabase/.temp/
+
+
+.env.vault
+*.p12
+*.pfx
+id_ed25519*
+.agents/.secret-vault.json
+.agents/.secret-session*

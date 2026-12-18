@@ -1,7 +1,7 @@
 {
   "project": "website-exoadvance",
   "domain": "Plataforma website exoadvance",
-  "updated_at": "2026-12-10T21:35:00.000Z",
+  "updated_at": "2026-12-18T11:36:39.061Z",
   "active_version": "1.2.0",
   "milestones": [
     {
@@ -117,6 +117,12 @@
       "description": "Radar de Prospección Local en Vivo (Local Radar) por ciudad, dirección o GPS con botón Actualizar y guardado 1-clic en CRM",
       "status": "COMPLETED",
       "verification": "Server Actions local-scout.ts (Nominatim + Overpass con espejo de respaldo), componente LocalRadarTab integrado en CRMDashboard con filtros de teléfono/sin web/latinos y QA Gate PASS"
+    },
+    {
+      "id": "M20",
+      "description": "Reposicionamiento a Landing Page Comercial de 5 Servicios, Botón Flotante WhatsApp (727-307-2089) y Corrección de Verdad de Producto en IA Karen Mendoza",
+      "status": "COMPLETED",
+      "verification": "HomePage mobile-first con 5 servicios reales (OrderPoint Kiosko/Meseras sin POS, Menú Digital Dinámico TV+App, ExoKronos, Landing Pages, LLC Florida), WhatsAppFloat global, orderpoint-knowledge.ts/agent.ts/products-data.ts corregidos sin tocar /orderpoint y QA Gate PASS"
     }
   ],
   "in_progress": [],

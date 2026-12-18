@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { AntigravityBackground } from "@/components/ui/antigravity-background";
 import { PageTransition } from "@/components/layout/page-transition";
+import { WhatsAppFloat } from "@/components/ui/whatsapp-float";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,22 +26,20 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Exo Advance LLC | Custom SaaS, Restaurant OS & Business Intelligence",
+    default: "Exo Advance LLC | OrderPoint, Digital Menus, ExoKronos, Landing Pages & Florida LLCs",
     template: "%s | Exo Advance LLC",
   },
   description:
-    "Empower your business with Exo Advance. Custom software development, Exo Server restaurant kiosk POS, and real-time executive BI dashboards. Simplify all your operations in a single control panel.",
+    "Grow your business in Florida with Exo Advance LLC: OrderPoint self-service restaurant kiosks & waitstaff ordering tool, dynamic TV digital menu boards, ExoKronos employee time tracking, high-converting landing pages, and Florida LLC formation.",
   keywords: [
-    "Exo Advance",
-    "Restaurant POS Kiosk Software",
-    "Exo Server Restaurant OS",
-    "Custom SaaS Development",
-    "Executive Business Intelligence Dashboards",
-    "Self-Service Kiosks POS",
-    "Power BI Executive Dashboards",
-    "Custom Web Applications",
-    "AI Lead Automation Software",
-    "Florida Custom Software Company",
+    "Exo Advance LLC",
+    "OrderPoint Restaurant Kiosk",
+    "Waitstaff Ordering App",
+    "Dynamic Digital Menu Boards",
+    "ExoKronos Employee Time Tracking",
+    "Landing Page Design Florida",
+    "Florida LLC Formation",
+    "Tampa Bay Business Solutions",
   ],
   metadataBase: new URL("https://www.exoadvancellc.com"),
   authors: [{ name: "Exo Advance LLC" }],
@@ -49,16 +48,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://www.exoadvancellc.com",
-    title: "Exo Advance LLC | Tailored Solutions for Your Business, Your Way",
+    title: "Exo Advance LLC | Smart Tools & Launch Services for Growing Businesses",
     description:
-      "All your operations in a single control panel. Custom SaaS, Restaurant POS kiosks, and executive business intelligence dashboards engineered for growth.",
+      "OrderPoint restaurant kiosk & waitstaff tool, Dynamic Digital Menu Boards, ExoKronos time tracking, High-Converting Landing Pages, and Florida LLC Formation.",
     siteName: "Exo Advance LLC",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Exo Advance LLC | Tailored Solutions for Your Business, Your Way",
+    title: "Exo Advance LLC | Smart Tools & Launch Services for Growing Businesses",
     description:
-      "All your operations in a single control panel. Custom SaaS, Restaurant POS kiosks, and executive business intelligence dashboards engineered for growth.",
+      "OrderPoint restaurant kiosk & waitstaff tool, Dynamic Digital Menu Boards, ExoKronos time tracking, High-Converting Landing Pages, and Florida LLC Formation.",
   },
   robots: {
     index: true,
@@ -71,42 +70,17 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://exoadvance.com/#organization",
+      "@id": "https://www.exoadvancellc.com/#organization",
       "name": "Exo Advance LLC",
-      "url": "https://exoadvance.com",
-      "logo": "https://exoadvance.com/logo.png",
+      "url": "https://www.exoadvancellc.com",
+      "logo": "https://www.exoadvancellc.com/logo.png",
       "description":
-        "Custom software development and modern web applications company. Our essence is to empower your business with unified operations and intelligent SaaS solutions.",
+        "Florida technology and business launch company offering OrderPoint self-service restaurant kiosks & waitstaff ordering tools, dynamic digital menu boards, ExoKronos employee time tracking, high-converting landing pages, and Florida LLC formation.",
       "contactPoint": {
         "@type": "ContactPoint",
-        "contactType": "Sales and Demos",
-        "email": "contact@exoadvance.com"
-      }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Exo Server Restaurant OS",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web, Cloud, POS Handhelds, Kiosks",
-      "description":
-        "Industrial-grade operating system for modern restaurants featuring self-service touchscreen kiosks, digital QR ordering, and real-time Kitchen Display Systems (KDS).",
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
-      }
-    },
-    {
-      "@type": "SoftwareApplication",
-      "name": "Exo Business Intelligence & Data Warehouse",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web, Cloud, Desktop",
-      "description":
-        "Executive business intelligence dashboards and real-time KPI data warehousing for C-Suite leadership.",
-      "offers": {
-        "@type": "Offer",
-        "priceCurrency": "USD",
-        "availability": "https://schema.org/InStock"
+        "contactType": "Sales & WhatsApp",
+        "telephone": "+1-727-307-2089",
+        "email": "contact@exoadvancellc.com"
       }
     }
   ]
@@ -135,6 +109,7 @@ export default function RootLayout({
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
+        <WhatsAppFloat />
       </body>
     </html>
   );

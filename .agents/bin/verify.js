@@ -15,7 +15,8 @@ const results = {
   cloudCostGuard: { name: 'Escudo Anti-Facturas Cloud & Patrones N+1', pass: false, details: '' },
   skeletonSync: { name: 'Sincronización del Esqueleto AST', pass: false, details: '' },
   i18nGuard: { name: 'Gobernanza English-First & Paridad Bilingüe i18n (Regla 10)', pass: false, details: '' },
-  adversarialPbtGuard: { name: 'Blindaje Adversarial & Invariantes PBT (Regla 11)', pass: false, details: '' }
+  adversarialPbtGuard: { name: 'Blindaje Adversarial & Invariantes PBT (Regla 11)', pass: false, details: '' },
+  svgAssetGuard: { name: 'Auditoría Vectorial & Seguridad SVG (Brand Craft)', pass: false, details: '' }
 };
 
 // 1. Verificación de Integridad de Memoria
@@ -25,7 +26,8 @@ function checkMemory() {
     path.join(MEMORY_DIR, 'graph.json'),
     path.join(MEMORY_DIR, 'state.json'),
     path.join(MEMORY_DIR, 'antidotes.json'),
-    path.join(SKILLS_DIR, 'registry.json')
+    path.join(SKILLS_DIR, 'registry.json'),
+    path.join(AGENTS_DIR, 'hooks.json')
   ];
 
   for (const file of requiredFiles) {
@@ -42,7 +44,7 @@ function checkMemory() {
   }
 
   results.memoryIntegrity.pass = true;
-  results.memoryIntegrity.details = '5 archivos de memoria (incluyendo antidotes.json) y registro validados.';
+  results.memoryIntegrity.details = '5 archivos de memoria, registro y hooks.json (PreToolUse/SessionStart/Stop) validados.';
 }
 
 // 2. Auditoría InfoSec y Prevención de Fuga de Secretos
@@ -390,6 +392,70 @@ function checkAdversarialPbt() {
   results.adversarialPbtGuard.details = 'Sin módulos financieros/pagos pendientes de PBT. Scope en orden.';
 }
 
+// 8. Auditoría Vectorial & Seguridad SVG (XSS + Integridad Vectorial)
+function checkSvgAssets() {
+  const ignoreDirs = new Set(['node_modules', '.git', '.agents', '.next', 'dist', 'build', '.vercel']);
+  const svgFiles = [];
+
+  function collectSvg(dir) {
+    if (!fs.existsSync(dir)) return;
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    for (const ent of entries) {
+      if (ent.isSymbolicLink && ent.isSymbolicLink()) continue;
+      if (ent.isDirectory()) {
+        if (!ignoreDirs.has(ent.name) && !ent.name.startsWith('.agents.backup') && !ent.name.startsWith('.')) {
+          collectSvg(path.join(dir, ent.name));
+        }
+      } else if (ent.isFile() && ent.name.toLowerCase().endsWith('.svg')) {
+        svgFiles.push(path.join(dir, ent.name));
+      }
+    }
+  }
+
+  collectSvg(PROJECT_ROOT);
+
+  if (svgFiles.length === 0) {
+    results.svgAssetGuard.pass = true;
+    results.svgAssetGuard.details = 'Sin archivos .svg en el proyecto; alcance vectorial limpio.';
+    return;
+  }
+
+  const warnings = [];
+  for (const file of svgFiles) {
+    const rel = path.relative(PROJECT_ROOT, file).replace(/\\/g, '/');
+    try {
+      const stat = fs.statSync(file);
+      const content = fs.readFileSync(file, 'utf8');
+
+      if (!/<svg\b/i.test(content)) {
+        results.svgAssetGuard.details = `Archivo SVG malformado (sin nodo raíz <svg>): ${rel}`;
+        return;
+      }
+
+      if (/<script\b/i.test(content) || /javascript\s*:/i.test(content) || /\son[a-z]+\s*=/i.test(content)) {
+        results.svgAssetGuard.details = `Riesgo XSS detectado en vector ${rel} (<script>, javascript: o evento inline on*=).`;
+        return;
+      }
+
+      if (/<image\b[^>]*data:image\/(png|jpeg|jpg|webp|gif)/i.test(content)) {
+        results.svgAssetGuard.details = `Raster embebido detectado en ${rel}: usa trazados vectoriales puros en lugar de PNG/JPEG base64 dentro de .svg.`;
+        return;
+      }
+
+      if (!/\bviewBox\s*=/i.test(content)) {
+        warnings.push(`${rel} (sin viewBox)`);
+      } else if (stat.size > 150 * 1024) {
+        warnings.push(`${rel} (${Math.round(stat.size / 1024)} KB, considerar SVGO)`);
+      }
+    } catch (e) {}
+  }
+
+  results.svgAssetGuard.pass = true;
+  results.svgAssetGuard.details = warnings.length > 0
+    ? `${svgFiles.length} archivo(s) .svg seguros; sugerencia de optimización: ${warnings.slice(0, 3).join(', ')}.`
+    : `${svgFiles.length} archivo(s) .svg auditados (viewBox válido, vectores puros y cero XSS).`;
+}
+
 function main() {
   console.log('\n======================================================');
   console.log('🛡️ Verificador de Invariantes & QA Gate (AGENTS.md)');
@@ -403,6 +469,7 @@ function main() {
   checkSkeleton();
   checkEnglishFirstAndI18n();
   checkAdversarialPbt();
+  checkSvgAssets();
 
   let allPassed = true;
 

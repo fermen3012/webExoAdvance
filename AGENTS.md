@@ -30,7 +30,7 @@ El Orquestador debe reportar explícitamente en cada respuesta la asignación y 
 
 ## 🧭 2. Enrutamiento Dinámico de Especialistas (Intent Dispatcher)
 El Orquestador opera con despacho automático según `.agents/skills/registry.json`:
-1. **Detección Automática:** Clasifica la intención del usuario y delega al especialista correspondiente (Backend, Frontend, UI, QA, InfoSec, Legal, Marketing, i18n o Red Team Breaker).
+1. **Detección Automática:** Clasifica la intención del usuario y delega al especialista correspondiente (Backend, Frontend, UI SaaS, Brand Vector/SVG, Web Brand Architect, QA, InfoSec, Legal, Marketing, i18n o Red Team Breaker).
 2. **Auto-Spawn On-Demand:** Si la tarea requiere un especialista no registrado, el Orquestador crea automáticamente `.agents/skills/<rol>/SKILL.md`, lo registra en `registry.json` y ejecuta la tarea con rigor profesional.
 3. **Fusión Quirúrgica de Subagentes (Modo Táctico para Cuellos de Botella Críticos):** Bajo orden expresa o ante algoritmos/refactorizaciones de alta complejidad, el Orquestador evalúa trazas forenses y diffs entre candidatos aislados, extrayendo y combinando sus fortalezas complementarias (ej. estructura limpia del Candidato A + velocidad de ejecución del Candidato B) y descartando sus debilidades sin desperdiciar tokens en tareas rutinarias.
 
@@ -52,17 +52,18 @@ El Orquestador opera con despacho automático según `.agents/skills/registry.js
 
 ## 🧠 3.1 Protocolo Anti-Amnesia & Memoria Inmunológica
 Para evitar la pérdida de contexto entre sesiones o la repetición de bugs pasados:
-1. **Inicio de Sesión (Recuperación Inmediata de Contexto & Anticuerpos):**
-   - El agente DEBE consultar `.agents/memory/state.json` (<30 líneas, ~150 tokens) y `.agents/memory/antidotes.json` antes de comenzar tareas complejas o diagnosticar errores.
-   - Esto reactiva de inmediato el historial de hitos, decisiones y los antídotos verificados contra bugs conocidos.
+1. **Inicio de Sesión (Inyección Automática via Hooks + Recuperación de Anticuerpos):**
+   - El archivo `.agents/hooks.json` ejecuta automáticamente `boot-memory.js` en cada `SessionStart` para inyectar un resumen compacto de `state.json`, invariantes propios, antídotos personalizados e índices al inicio de toda conversación nueva.
+   - Si el proyecto aún no tiene inyección o requieres detalle completo, el agente DEBE consultar `.agents/memory/state.json` y `.agents/memory/antidotes.json` antes de diagnosticar errores o iniciar tareas complejas.
 2. **Cierre de Tarea y Promoción Determinista a Memoria (Candado Anti-Envenenamiento):**
    - **Validación Determinista Previa:** Prohibido inyectar en la memoria permanente (`.agents/memory/state.json`, `invariants.json`, `antidotes.json` o `graph.json`) hitos completados, optimizaciones o reglas que no hayan superado previamente el entorno aislado de pruebas (`node .agents/bin/verify.js` == `PASS`) manteniendo la estructura de datos intacta.
+   - **Guardia Automática en `Stop`:** El hook `memory-checkpoint.js` en `.agents/hooks.json` verifica al final de cada turno con escrituras en código fuente que `state.json` haya sido actualizado tras aprobar el QA Gate.
    - Una vez aprobado el QA Gate, el agente DEBE actualizar `.agents/memory/state.json` (y `antidotes.json` si se resolvió un bug complejo):
      - Marcar el hito finalizado en `milestones`.
      - Documentar cualquier optimización verificada o decisión clave en `decisions`.
      - Actualizar la lista de `priorities` para la siguiente sesión.
 3. **Preservación Inmune a Actualizaciones:**
-   - Tanto `setup.js` como `upgrade.js` ejecutan fusión inteligente (`smartMergeMemory`), garantizando que jamás se sobreescriban los hitos, decisiones, invariantes ni nodos del grafo de conocimiento preexistentes.
+   - Tanto `setup.js` como `upgrade.js` ejecutan fusión inteligente (`smartMergeMemory` + `mergeHooksJson`), garantizando que jamás se sobreescriban hitos, decisiones, invariantes, nodos ni hooks personalizados preexistentes.
    - Se crea automáticamente un respaldo preventivo fechado en `.agents.backup_YYYYMMDD_HHMMSS`.
 
 ---
@@ -72,11 +73,11 @@ El proyecto incluye configuración nativa de **Model Context Protocol (`.mcp.jso
 - **Supabase & PostgreSQL MCP:** Permite al agente inspeccionar esquemas de tablas, validar políticas RLS y ejecutar consultas `SELECT` seguras para prototipado sin salir del flujo de trabajo.
 - **Vercel MCP:** Permite al agente inspeccionar la salud de builds, consultar logs de error de funciones serverless en vivo y auditar variables de entorno.
 - **Git & GitHub MCP:** Permite al agente auditar diffs, realizar commits semánticos y sincronizar con repositorios remotos.
-- **Seguridad:** Las credenciales se gestionan exclusivamente mediante variables de entorno en `.env.mcp` (ignorado en git vía `.gitignore`). Prohibido escribir claves reales en `.mcp.json`.
+- **Seguridad:** Las credenciales se gestionan exclusivamente mediante variables de entorno en `.env.mcp` (ignorado en git vía `.gitignore`). Prohibido escribir claves reales en `.mcp.json` ni solicitar claves maestras en el chat (`secret-guard.js` bloquea lecturas de `.env*`/secretos vía `PreToolUse` salvo desbloqueo temporal por terminal).
 
 ---
 
-## 🏛️ 5. Las 11 Reglas Inquebrantables de Exo Advance
+## 🏛️ 5. Las 12 Reglas Inquebrantables de Exo Advance
 Cualquier agente que opere en este proyecto debe respetar estrictamente:
 1. **Conservación de Tokens & Máxima Velocidad (`.agents/rules/token-conservation-velocity.md`):** AST Skeleton first (`skeleton.compact`), lecturas acotadas `StartLine-EndLine`, cero repetición de código en chat y ejecución unificada de QA Gate.
 2. **Despliegues y Git Push Bajo Orden Expresa (`.agents/rules/deployment-on-command.md`):** Prohibido hacer push o desplegar en Vercel de forma autónoma. Solo se ejecuta bajo orden directa del usuario tras pasar el QA Gate.
@@ -89,3 +90,14 @@ Cualquier agente que opere en este proyecto debe respetar estrictamente:
 9. **Disenso Técnico Objetivo & Rigor Crítico (`.agents/rules/objective-technical-dissent.md`):** Prohibida la complacencia o asentimiento ciego. Si el usuario propone una solución inviable, peligrosa o técnicamente incorrecta, el agente DEBE rebatir con argumentos técnicos sólidos, demostrar por qué tiene la razón con evidencias y presentar la alternativa viable superior.
 10. **Arquitectura English-First & Paridad Bilingüe EN/ES (`.agents/rules/english-first-i18n.md`):** Todo desarrollo empieza en inglés (código, nombres de variables, bases de datos y textos primarios de UI). Paridad estricta obligatoria: toda clave en `en.json` debe reflejarse sincronizada y profesionalmente en `es.json`. Cero texto quemado ("hardcoded") en vistas.
 11. **Testing Adversarial & Invariantes Universales PBT (`.agents/rules/adversarial-property-testing.md`):** Prohibida la autocomplacencia del desarrollador en lógica crítica (finanzas, auth, parsers, state machines). Todo módulo crítico debe someterse al asedio del `red-team-breaker` mediante Property-Based Testing con `fast-check` (>=100 runs sin fallos) y persistencia de contraejemplos en `antidotes.json`.
+12. **Bóveda de Secretos & Desbloqueo en Terminal (`.agents/rules/secret-vault-gate.md`):** Prohibido pedir contraseñas maestras en el chat o imprimir API tokens completos sin autorización. El hook `PreToolUse` (`secret-guard.js`) bloquea accesos a `.env*`/claves privadas hasta que el usuario desbloquee la bóveda localmente en terminal (`node .agents/bin/secret-guard.js unlock`).
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

@@ -55,12 +55,13 @@ Detect the exact language used by the client in their message ("${leadData.messa
 - If in another language, write in that same language.
 NEVER reply in English if the client contacted us in Spanish.
 
-Your objective is to act as an attentive, consultative sales specialist who wants to understand their exact business needs and close the deal.
-Craft a warm, highly professional follow-up email that:
+Your objective is to act as an attentive, consultative sales specialist who wants to understand their exact business needs and guide them to the right Exo Advance service.
+STRICT RULE: NEVER claim OrderPoint is a POS, processes payments, or handles billing/invoicing. OrderPoint is ONLY a self-service ordering kiosk and waitstaff ordering tool for restaurants.
+Craft a warm, concise, highly professional follow-up email that:
 1. Warmly thanks them and acknowledges their specific inquiry.
-2. Explains briefly how Exo Advance helps businesses in their industry eliminate operational chaos, cut commissions, and boost revenue.
-3. Asks 3 strategic qualifying questions to understand their scope, timeline, and current bottlenecks.
-4. Invites them to reply with details or set up a quick 10-minute live demo (or on-site in Florida).
+2. Accurately explains how Exo Advance helps with the exact service they asked about (OrderPoint kiosk/waitstaff tool, Dynamic Digital Menu Boards via app, ExoKronos employee time tracking, High-Converting Landing Pages, or Florida LLC Formation).
+3. Asks 2-3 short qualifying questions to prepare an exact quote.
+4. Invites them to reply or message Fernando Mendoza directly on WhatsApp at (727) 307-2089.
 
 Return a valid JSON object with the exact keys:
 1. "aiScore": a number from 1 to 100 based on buyer intent, budget cues, and enterprise potential.
@@ -206,74 +207,108 @@ function generateContextualFallback(leadData: {
   let serviceValueProp = "";
   let followUpQuestions = "";
 
+  const serviceLower = (leadData.service || "").toLowerCase();
+
   if (isSpanish) {
-    if (leadData.service.includes("Restaurant")) {
-      serviceHeadline = `OrderPoint — Restaurant Cloud POS & Kiosk${companyMention}`;
+    if (serviceLower.includes("orderpoint") || serviceLower.includes("restaurant") || serviceLower.includes("kiosk")) {
+      serviceHeadline = `OrderPoint — Kiosko Self-Service & Herramienta para Meseras${companyMention}`;
       serviceValueProp =
-        "OrderPoint conecta tu sala y tu cocina en tiempo real sin contratos forzosos y con 0% de comisiones por pedido. Ofrecemos el Módulo Salón & Cocina con $0 en hardware ($450 setup + $99/mes) donde tus meseros usan sus propios teléfonos (iOS/Android), y el Kiosko de Autoservicio Pro 11\" llave en mano ($799 + $99/mes) que incrementa el ticket promedio en +22% con venta sugerida automática.";
-      followUpQuestions = `Para prepararte una propuesta exacta y agendar una demo de 10 minutos (incluso en tu propio restaurante si estás en Florida):
-1. ¿Tu restaurante opera con servicio a la mesa con meseros, atención rápida en mostrador, o un modelo mixto?
-2. ¿Cuántas mesas o sucursales tienen proyectado equipar?
-3. ¿Qué sistema utilizan actualmente (Toast, Clover, Square, papel), y cuándo les gustaría comenzar?`;
-    } else if (leadData.service.includes("Software")) {
-      serviceHeadline = `Desarrollo de Software a la Medida y Plataformas Web${companyMention}`;
+        "OrderPoint es nuestra herramienta operativa de toma de pedidos para restaurantes (no es un sistema de facturación ni cobro POS). Permite que tus clientes ordenen en un kiosko de autoservicio en mostrador o que tus meseras tomen pedidos en mesa desde el teléfono y lleguen directo a la cocina sin errores ni filas, trabajando en paralelo con tu caja actual.";
+      followUpQuestions = `Para prepararte una demo rápida de 10 minutos y darte el precio exacto:
+1. ¿Buscas agilizar pedidos con kiosko de autoservicio en mostrador, herramienta para meseras en mesa, o ambos?
+2. ¿Cuántas estaciones o pantallas de cocina necesitarías?
+3. ¿Te gustaría coordinar una demo rápida por videollamada o WhatsApp al (727) 307-2089?`;
+    } else if (serviceLower.includes("menu") || serviceLower.includes("menú")) {
+      serviceHeadline = `Menú Digital Dinámico en Pantallas (TV + App)${companyMention}`;
       serviceValueProp =
-        "Diseñamos y programamos aplicaciones web en la nube, portales para clientes y paneles administrativos 100% adaptados al flujo operativo de su negocio, eliminando el caos operativo y reuniendo todo en un solo lugar.";
-      followUpQuestions = `Para diseñar la solución técnica adecuada y brindarle un presupuesto detallado:
-1. ¿Cuál es el principal cuello de botella o proceso manual que necesitan automatizar?
-2. ¿Qué sistemas externos, pasarelas de pago o APIs necesitan integrar?
-3. ¿Cuál es la fecha estimada o meta clave para el lanzamiento del sistema?`;
-    } else if (leadData.service.includes("Business Intelligence")) {
-      serviceHeadline = `Inteligencia de Negocios Ejecutiva y Dashboards en Vivo${companyMention}`;
+        "Nuestro servicio de Menú Digital Dinámico convierte tus televisores en pantallas profesionales que puedes actualizar en segundos desde una app: cambia precios, platos agotados, fotos y promociones al instante sin volver a imprimir menús.";
+      followUpQuestions = `Para cotizarte hoy mismo:
+1. ¿Cuántas pantallas o televisores tienes (o planeas instalar)?
+2. ¿Manejas diferentes horarios de menú (desayuno, almuerzo, cena)?
+3. ¿Cuándo te gustaría tener tus pantallas funcionando?`;
+    } else if (serviceLower.includes("kronos") || serviceLower.includes("hora") || serviceLower.includes("time")) {
+      serviceHeadline = `ExoKronos — Control de Horas de Empleados${companyMention}`;
       serviceValueProp =
-        "Nuestros paneles ejecutivos y canalizaciones de datos automatizadas brindan a la dirección visibilidad en tiempo real sobre ventas diarias, márgenes de ganancia y salud de inventario directo en el móvil o computador, eliminando horas de reportes manuales en hojas de cálculo.";
-      followUpQuestions = `Para configurar la arquitectura de datos adecuada a su empresa:
-1. ¿Dónde se encuentra almacenada su información actualmente (PostgreSQL, ERP, Shopify, Excel)?
-2. ¿Cuáles son los 3 indicadores clave (KPIs) más importantes que necesitan consultar cada mañana?
-3. ¿Cuántos directivos, gerentes o usuarios requerirán acceso a los dashboards?`;
+        "ExoKronos te permite controlar de forma exacta las entradas, salidas, turnos y horas trabajadas de tu equipo en cualquier tipo de compañía, generando reportes claros listos para nómina sin hojas de papel.";
+      followUpQuestions = `Para configurar el plan ideal para tu empresa:
+1. ¿Cuántos empleados tienes aproximadamente?
+2. ¿Trabajan en una sola ubicación o en campo/múltiples sitios?
+3. ¿Te gustaría ver una demostración rápida de 5 minutos esta semana?`;
+    } else if (serviceLower.includes("landing") || serviceLower.includes("web") || serviceLower.includes("software")) {
+      serviceHeadline = `Creación de Landing Page de Alta Conversión${companyMention}`;
+      serviceValueProp =
+        "Diseñamos landing pages rápidas, modernas y enfocadas en vender desde la primera vista en el celular, con botón directo a tu WhatsApp y formulario de captación de clientes.";
+      followUpQuestions = `Para darte una cotización clara y fecha de entrega:
+1. ¿Qué producto o servicio principal quieres vender en tu landing page?
+2. ¿Ya cuentas con dominio/logo o necesitas que incluyamos todo?
+3. ¿La necesitas en inglés, español o bilingüe?`;
+    } else if (serviceLower.includes("llc") || serviceLower.includes("florida")) {
+      serviceHeadline = `Apertura de LLC en Florida${companyMention}`;
+      serviceValueProp =
+        "Te ayudamos a abrir tu LLC en Florida de forma rápida, ordenada y sin enredos de papeleo, con acompañamiento en español e inglés para que lances tu negocio legalmente cuanto antes.";
+      followUpQuestions = `Para iniciar de inmediato:
+1. ¿Ya tienes el nombre deseado para tu nueva LLC en Florida?
+2. ¿Serás el único dueño o habrá socios adicionales?
+3. ¿También necesitas apoyo con tu landing page o correo corporativo?`;
     } else {
-      serviceHeadline = `Soluciones Tecnológicas a la Medida${companyMention}`;
+      serviceHeadline = `Soluciones Exo Advance LLC${companyMention}`;
       serviceValueProp =
-        "Exo Advance desarrolla software especializado y sistemas operativos inteligentes diseñados para simplificar su operación, automatizar tareas repetitivas y escalar su negocio.";
-      followUpQuestions = `Para evaluar su requerimiento y entregarle un plan claro de trabajo:
-1. ¿Cuál es el principal desafío o meta que desean resolver con este proyecto?
-2. ¿Cuentan con un sistema actual que deba migrarse o conectarse?
-3. ¿Cuándo tienen previsto iniciar y les gustaría coordinar una llamada estratégica de 10 minutos?`;
+        "En Exo Advance ofrecemos 5 soluciones prácticas para hacer crecer tu negocio: OrderPoint (kiosko self-service y herramienta para meseras), Menú Digital Dinámico en pantallas controlado desde una app, ExoKronos (control de horas de empleados), Creación de Landing Pages y Apertura de LLC en Florida.";
+      followUpQuestions = `Para darte la información exacta hoy mismo:
+1. ¿Cuál de nuestros servicios te interesa más en este momento?
+2. ¿En qué fecha te gustaría comenzar?
+3. Si prefieres atención inmediata, puedes escribirnos directo por WhatsApp al (727) 307-2089.`;
     }
   } else {
     // English
-    if (leadData.service.includes("Restaurant")) {
-      serviceHeadline = `Exo Server Restaurant OS & Kiosks${companyMention}`;
+    if (serviceLower.includes("orderpoint") || serviceLower.includes("restaurant") || serviceLower.includes("kiosk")) {
+      serviceHeadline = `OrderPoint — Self-Service Kiosk & Waitstaff Ordering Tool${companyMention}`;
       serviceValueProp =
-        "Our specialized restaurant operating system is designed to eliminate line bottlenecks, speed up table turns, and increase average ticket size by +$4.20 with touchscreen self-service kiosks and digital QR ordering.";
-      followUpQuestions = `To help our team prepare a customized proposal and live demo tailored to your operation, could you share a few quick details:
-1. What POS or ordering system are you currently using (or evaluating)?
-2. How many locations or ordering terminals (kiosks / tables) are you looking to equip?
-3. What is your ideal launch timeline, and would you like to see a 10-minute live demo of the kiosks in action?`;
-    } else if (leadData.service.includes("Software")) {
-      serviceHeadline = `Custom Software & Enterprise Web Platforms${companyMention}`;
+        "OrderPoint is our operational restaurant ordering tool (it is not a payment or billing POS). Guests can order at a self-service kiosk and waitstaff can send table orders straight to the kitchen from their phones—cutting lines and errors while working alongside your existing cashier.";
+      followUpQuestions = `To prepare a quick 10-minute demo and exact pricing:
+1. Are you looking for a counter self-service kiosk, waitstaff mobile ordering, or both?
+2. How many stations or kitchen screens do you need?
+3. Would you like a quick live demo or chat on WhatsApp at (727) 307-2089?`;
+    } else if (serviceLower.includes("menu")) {
+      serviceHeadline = `Dynamic Digital Menu Boards (TV + App)${companyMention}`;
       serviceValueProp =
-        "We engineer tailored cloud web applications, client portals, and administrative hubs built 100% around your business workflow so all your operations run smoothly in one place.";
-      followUpQuestions = `To help us design the right software solution and provide an accurate cost estimate:
-1. What is the primary operational bottleneck or manual process you want to automate?
-2. What third-party tools, payment gateways, or APIs need to be integrated?
-3. What is your target timeline or key milestone for going live?`;
-    } else if (leadData.service.includes("Business Intelligence")) {
-      serviceHeadline = `Executive Business Intelligence & Live Dashboards${companyMention}`;
+        "Our Dynamic Digital Menu Boards turn your TVs into crisp live menus controlled straight from an app—update prices, photos, sold-out dishes, and promos in seconds with zero reprinting.";
+      followUpQuestions = `To send your exact quote today:
+1. How many TV screens do you have (or plan to set up)?
+2. Do you run different meal schedules (breakfast, lunch, dinner)?
+3. When would you like to go live?`;
+    } else if (serviceLower.includes("kronos") || serviceLower.includes("time")) {
+      serviceHeadline = `ExoKronos — Employee Time & Attendance Control${companyMention}`;
       serviceValueProp =
-        "Our executive dashboards and automated data pipelines give leadership real-time visibility into daily revenue, profit margins, and inventory health right on your phone or desktop—eliminating hours of manual spreadsheet work.";
-      followUpQuestions = `To help us tailor your executive intelligence setup:
-1. Where is your sales and operational data currently stored (PostgreSQL, ERP, Shopify, Excel)?
-2. What are the top 3 KPIs or metrics you need to see every morning?
-3. How many team members or managers will need dashboard access?`;
+        "ExoKronos gives any company simple, accurate control over employee clock-ins, clock-outs, shifts, and total hours worked—with clean payroll-ready reports and zero paper timesheets.";
+      followUpQuestions = `To recommend the right plan for your team:
+1. Roughly how many employees do you manage?
+2. Does your team work at one location or across multiple job sites?
+3. Would you like a quick 5-minute walkthrough this week?`;
+    } else if (serviceLower.includes("landing") || serviceLower.includes("web") || serviceLower.includes("software")) {
+      serviceHeadline = `High-Converting Landing Page Creation${companyMention}`;
+      serviceValueProp =
+        "We build fast, mobile-first landing pages designed to hook customers on the very first screen and turn visitors directly into WhatsApp chats and qualified leads.";
+      followUpQuestions = `To share a clear quote and turnaround time:
+1. What main product or service are you promoting?
+2. Do you already have a domain and logo, or should we include setup?
+3. Do you need it in English, Spanish, or bilingual?`;
+    } else if (serviceLower.includes("llc") || serviceLower.includes("florida")) {
+      serviceHeadline = `Florida LLC Formation${companyMention}`;
+      serviceValueProp =
+        "We help you register and launch your Florida LLC quickly without paperwork headaches, with clear step-by-step bilingual support.";
+      followUpQuestions = `To get started right away:
+1. Do you already have a preferred business name for your Florida LLC?
+2. Will it be a single-member LLC or multiple owners?
+3. Would you also like a matching landing page to launch your brand?`;
     } else {
-      serviceHeadline = `Tailored Technology Solutions${companyMention}`;
+      serviceHeadline = `Exo Advance LLC Solutions${companyMention}`;
       serviceValueProp =
-        "Exo Advance builds custom software and intelligent operating systems engineered to simplify your operations, automate repetitive tasks, and empower your business to scale.";
-      followUpQuestions = `To help us evaluate your project and deliver a clear plan:
-1. What is the main challenge or goal you want to achieve with this project?
-2. Do you have an existing system that needs to be connected or upgraded?
-3. When are you looking to get started, and would you like to schedule a quick 10-minute discovery call?`;
+        "Exo Advance offers 5 practical services for growing businesses: OrderPoint (restaurant self-service kiosk & waitstaff ordering tool), Dynamic Digital Menu Boards controlled from an app, ExoKronos (employee time tracking), High-Converting Landing Pages, and Florida LLC Formation.";
+      followUpQuestions = `To help you right away:
+1. Which of our services are you most interested in?
+2. What is your ideal start date?
+3. For immediate attention, feel free to message us directly on WhatsApp at (727) 307-2089.`;
     }
   }
 
@@ -487,48 +522,38 @@ function generateConversationalFallback(params: ProcessReplyParams): string {
   const name = params.leadData.full_name;
 
   if (isSpanish) {
-    // Topic: Restaurant app / pedidos / comandas
+    // Topic: Restaurant app / pedidos / comandas / menú digital
     if (
       textLower.includes("restaurante") ||
-      textLower.includes("app") ||
       textLower.includes("kiosco") ||
+      textLower.includes("kiosko") ||
       textLower.includes("comanda") ||
       textLower.includes("pedido") ||
       textLower.includes("menu") ||
+      textLower.includes("menú") ||
       textLower.includes("mesa") ||
-      textLower.includes("delivery")
+      textLower.includes("mesera")
     ) {
       return `Hola ${name},
 
-¡Excelente! En Exo Advance desarrollamos OrderPoint (Restaurant Cloud POS & Kiosk), diseñado específicamente para conectar tu sala y tu cocina en tiempo real, con 0% de comisiones por pedido y sin contratos forzosos.
+¡Excelente! Para restaurantes en Exo Advance contamos con dos herramientas prácticas y fáciles de implementar:
 
-Para tu restaurante tenemos dos soluciones oficiales listas para operar:
+1. OrderPoint (Kiosko Self-Service & Herramienta para Meseras):
+   • Es una herramienta operativa de toma de pedidos (NO es un POS de cobro ni factura; trabaja en paralelo con tu caja actual).
+   • Kiosko de autoservicio en mostrador para reducir filas y agilizar órdenes.
+   • App para meseras en sus propios teléfonos (iPhone o Android) que envía los pedidos directo a la cocina sin errores.
 
-1. Módulo Salón & Cocina (Exo Server) — $450 Setup Único + $99/mes de Software:
-   • Modelo BYOD ($0 en Hardware): Tus meseros usan sus propios teléfonos (iPhone o Android) para tomar pedidos en mesa.
-   • Pantalla de Cocina (KDS) en Vivo: Sincronizada en milisegundos con alertas visuales de comandas.
-   • Mapeo de Mesas Interactivo: Monitoreo de comandas activas y total acumulado por mesa.
-   • Notas Rápidas de Comanda ("Sin Cebolla", "Término Medio", "Salsa Aparte").
-   • Digitalización 100% de tu Menú y capacitación presencial/en vivo a tu equipo.
+2. Menú Digital Dinámico en Pantallas (TV + App):
+   • Convierte tus televisores en pantallas de menú modernas que actualizas en segundos desde una app (precios, platos agotados, fotos y promociones al instante).
 
-2. Kiosko de Autoservicio Pro 11" — $799 Kit Completo Llave en Mano + $99/mes de Software:
-   • Estación táctil que toma pedidos y cobra en mostrador.
-   • Venta Sugerida Automática: Incrementa el ticket promedio en +22% al ofrecer extras y bebidas automáticamente.
-   • Hardware Industrial incluido (100% tuyo sin rentas): Tablet Samsung Galaxy Tab A9+ 11" HD (resistente a jornadas continuas de 12h), soporte metálico antirrobo blindado de acero con cerradura de llave para mostrador, e impresora térmica 80mm de alto flujo con auto-corte y Bluetooth.
-   • Envío directo a pantalla KDS o comanda impresa.
-   • (Si ya cuentas con tu propia tablet, opción BYOD disponible por solo $150 de setup).
-
-¿Necesitas pantallas extra? Solo se cobra el costo de hardware + $10.99/mes por pantalla adicional, sin cargos ocultos ni terminales caras como Toast o Clover (que cobran de $1,400 a $2,200 por terminal).
-
-¿Tu restaurante opera principalmente con meseros en mesa, mostrador rápido, o ambos?
-Si estás en Florida, podemos ir directamente a tu restaurante y mostrarte el sistema funcionando en tus propias mesas o mostrador en una demostración en vivo de 10 minutos. ¿Qué día y horario te convendría?
+¿Cuál de las dos soluciones te gustaría ver primero en una demo rápida? También puedes escribirnos directo por WhatsApp al (727) 307-2089 para atención inmediata.
 
 Saludos cordiales,
 
 Karen Mendoza
 Senior Solutions & Sales Specialist
-Exo Advance LLC — Soluciones a la medida de tu negocio
-Tel: (727) 307-2089 | Email: contact@exoadvancellc.com | Web: https://www.exoadvancellc.com`;
+Exo Advance LLC — Tampa Bay, FL
+WhatsApp / Tel: (727) 307-2089 | Email: contact@exoadvancellc.com | Web: https://www.exoadvancellc.com`;
     }
 
     // Topic: Pricing / Presupuesto / Cuánto cuesta
@@ -542,67 +567,50 @@ Tel: (727) 307-2089 | Email: contact@exoadvancellc.com | Web: https://www.exoadv
     ) {
       return `Hola ${name},
 
-Con mucho gusto te comparto con total transparencia nuestros precios oficiales, siempre con 0% de comisiones por pedido y sin contratos forzosos ni letras pequeñas:
+Con gusto te preparamos una cotización clara y sin contratos forzosos según el servicio que necesites:
 
-1. Para Restaurantes (OrderPoint Cloud POS & Kiosk):
-   • Módulo Salón & Cocina (Servicio a la mesa): $450 Setup e instalación única + $99/mes de software. Hardware $0 (tus meseros usan sus propios teléfonos iPhone o Android con pantalla de cocina KDS en vivo).
-   • Kiosko de Autoservicio Pro 11" (Mostrador): $799 Kit Llave en Mano Completo + $99/mes de software. Incluye tablet Samsung Galaxy Tab A9+ 11", soporte metálico antirrobo blindado con llave e impresora térmica 80mm con auto-corte. (O solo $150 setup si ya tienes tu propia tablet).
-   • Pantallas o Kioskos adicionales: Solo costo del hardware + $10.99/mes por pantalla extra.
+1. OrderPoint (Kiosko Self-Service & Herramienta para Meseras — sin facturación/POS)
+2. Menú Digital Dinámico en Pantallas (TV controladas desde app)
+3. ExoKronos (Control de horas de empleados para cualquier compañía)
+4. Creación de Landing Page de alta conversión
+5. Apertura de LLC en Florida
 
-2. Para Plataformas Web y Software a la Medida:
-   • Planes SaaS mensuales llave en mano (desde $99/mes) o desarrollo por etapas con código propietario y entrega de propiedad total.
-
-A diferencia de Clover o Toast que te cobran entre $1,400 y $2,200 por terminal obligatoria y te atan con contratos de permanencia, con nosotros el software es mes a mes y el hardware es tuyo.
-
-¿Te gustaría que agendemos una demostración en vivo de 10 minutos (en tu propio restaurante si estás en Florida, o por videollamada) para que veas el sistema en funcionamiento antes de tomar una decisión?
+Cuéntame brevemente cuál de estos servicios necesitas y cuántas pantallas, empleados o estaciones manejas para enviarte el precio exacto hoy mismo. Si prefieres una respuesta inmediata, escríbenos por WhatsApp al (727) 307-2089.
 
 Saludos cordiales,
 
 Karen Mendoza
 Senior Solutions & Sales Specialist
-Exo Advance LLC — Soluciones a la medida de tu negocio
-Tel: (727) 307-2089 | Email: contact@exoadvancellc.com | Web: https://www.exoadvancellc.com`;
+Exo Advance LLC — Tampa Bay, FL
+WhatsApp / Tel: (727) 307-2089 | Email: contact@exoadvancellc.com | Web: https://www.exoadvancellc.com`;
     }
 
     // Default conversational reply in Spanish
     return `Hola ${name},
 
-Muchas gracias por los detalles que me compartes. Entiendo perfectamente lo que necesitas y podemos desarrollarlo a la medida de tus procesos.
+Muchas gracias por escribirnos. En Exo Advance LLC te ayudamos con soluciones prácticas y rápidas de implementar: OrderPoint (kiosko y herramienta para meseras), Menú Digital Dinámico en pantallas, ExoKronos (control de horas de empleados), Landing Pages de venta y Apertura de LLC en Florida.
 
-En Exo Advance construimos plataformas diseñadas para operar con total estabilidad y escalar conforme tu negocio crezca, con integraciones limpias, seguridad empresarial y soporte prioritario.
-
-Para dar el siguiente paso y estructurar el plan de trabajo:
-¿Tienes alguna fecha límite o meta en la que te gustaría tener el sistema listo y funcionando?
-
-También te invito a coordinar una llamada de 10 minutos o una demo en vivo por videollamada para aclarar cualquier duda técnica y mostrarte ejemplos de sistemas similares que ya tenemos en producción. Dime qué día te queda mejor.
-
-Quedo muy atenta a tus comentarios.
+¿Qué horario te queda bien esta semana para una llamada breve de 10 minutos, o prefieres escribirnos directo por WhatsApp al (727) 307-2089?
 
 Saludos cordiales,
 
 Karen Mendoza
 Senior Solutions & Sales Specialist
-Exo Advance LLC — Soluciones a la medida de tu negocio
-Email: contact@exoadvancellc.com | Web: https://www.exoadvancellc.com`;
+Exo Advance LLC
+WhatsApp / Tel: (727) 307-2089 | Email: contact@exoadvancellc.com | Web: https://www.exoadvancellc.com`;
   }
 
   // English fallback
   return `Hi ${name},
 
-Thank you for providing those details! We completely understand what you are looking to achieve, and Exo Advance is ideally positioned to engineer this solution for your business.
+Thank you for the details! At Exo Advance LLC we help businesses launch and operate faster with our 5 core services: OrderPoint (self-service kiosk & waitstaff ordering tool—not a billing/payment POS), Dynamic Digital Menu Boards controlled from an app, ExoKronos (employee time tracking), High-Converting Landing Pages, and Florida LLC Formation.
 
-We build custom high-performance cloud software, specialized restaurant operating systems, and automated dashboards tailored 100% to your workflow.
-
-To help us scope your solution accurately:
-1. What is your target timeline for launching?
-2. Would you be available for a brief 10-minute discovery call or live product demo this week?
-
-Please feel free to share what day and time works best for you, and I will be happy to coordinate our session.
+Would you like to schedule a quick 10-minute call this week, or message us directly on WhatsApp at (727) 307-2089 for an immediate quote?
 
 Best regards,
 
 Karen Mendoza
 Senior Solutions & Sales Specialist
-Exo Advance LLC — Tailored Solutions for Your Business, Your Way
-Email: contact@exoadvancellc.com | Web: https://www.exoadvancellc.com`;
+Exo Advance LLC — Tampa Bay, FL
+WhatsApp / Phone: (727) 307-2089 | Email: contact@exoadvancellc.com | Web: https://www.exoadvancellc.com`;
 }

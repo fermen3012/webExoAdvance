@@ -17,7 +17,7 @@ Establishes mandatory defensive engineering standards to protect Exo Advance pla
 
 ## 2. Zero-Trust Secrets Management
 - **Zero Secrets in Client Bundles:** Never expose service role keys, database connection strings, or private API credentials in client-accessible code or environment variables (`NEXT_PUBLIC_*`).
-- **Environment Isolation:** Ensure `.env*` files are strictly excluded via `.gitignore`. Verify runtime credentials via isolated server context.
+- **Environment Isolation & Secret Vault Gate (`PreToolUse`):** Ensure `.env*` and `.agents/.secret-vault.json` are excluded via `.gitignore`. Sensitive secret reads are gated deterministically by `.agents/bin/secret-guard.js` (`scrypt` hash + terminal-only `unlock`). Never ask for or echo master passwords/raw API tokens in chat responses.
 
 ## 3. Defense-in-Depth & Edge Validation
 - **Schema Validation at the Boundary:** Validate and parse 100% of incoming payloads at the API boundary using schema validators (e.g., Zod, Valibot) before triggering business logic.

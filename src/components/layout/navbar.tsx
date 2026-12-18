@@ -7,13 +7,10 @@ import { ExoLogo } from "@/components/ui/exo-logo";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const navItems = [
-  { label: "OrderPoint POS", href: "/orderpoint", badge: "HOT" },
-  { label: "Services", href: "/services" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "Exo Server", href: "/restaurant-technology" },
-  { label: "Business Intelligence", href: "/business-intelligence" },
-  { label: "Software Development", href: "/software-development" },
-  { label: "Contact", href: "/contact" },
+  { label: "Services", href: "/#services" },
+  { label: "OrderPoint", href: "/orderpoint", badge: "KIOSK" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {

@@ -5,11 +5,11 @@ import { submitLead, LeadSubmissionState } from "@/app/actions/leads";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 const serviceOptions = [
-  "OrderPoint POS & Kiosk",
-  "Restaurant Technology",
-  "Software Development",
-  "Business Intelligence",
-  "Custom Software",
+  "OrderPoint (Kiosk & Waitstaff Tool)",
+  "Dynamic Digital Menu Boards",
+  "ExoKronos (Employee Time Control)",
+  "High-Converting Landing Page",
+  "Florida LLC Formation",
   "Other",
 ];
 

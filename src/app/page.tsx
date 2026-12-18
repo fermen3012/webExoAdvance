@@ -1,283 +1,350 @@
 import React from "react";
 import Link from "next/link";
-import { ExoskeletonGraphic } from "@/components/ui/exoskeleton-graphic";
-import { ExoSpringTransition } from "@/components/ui/exo-spring-transition";
 import { ContactForm } from "@/components/sections/contact-form";
-import { SpotlightCard } from "@/components/ui/spotlight-card";
-import { TechMarquee } from "@/components/ui/tech-marquee";
-import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { InteractiveBentoSuite } from "@/components/ui/interactive-bento-suite";
-import { ModernParallaxShowcase } from "@/components/ui/modern-parallax-showcase";
 import {
-  Code2,
-  BarChart3,
-  Utensils,
+  MessageCircle,
   ArrowRight,
-  ShieldCheck,
-  Zap,
-  TrendingUp,
-  Layers,
+  MonitorPlay,
+  Clock,
+  Globe,
+  FileCheck2,
+  TabletSmartphone,
   CheckCircle2,
-  ChevronRight,
-  Cpu,
-  Sparkles,
-  Bot,
-  Activity,
+  Phone,
+  Zap,
+  ShieldCheck,
 } from "lucide-react";
+
+const WHATSAPP_BASE = "https://wa.me/17273072089";
+
+function buildWhatsAppUrl(serviceName?: string) {
+  const msg = serviceName
+    ? `Hi Fernando! I'm interested in ${serviceName} from Exo Advance LLC.`
+    : "Hi Fernando! I'd like a quick quote from Exo Advance LLC.";
+  return `${WHATSAPP_BASE}?text=${encodeURIComponent(msg)}`;
+}
+
+const CORE_SERVICES = [
+  {
+    id: "orderpoint",
+    number: "01",
+    name: "OrderPoint",
+    subtitle: "Self-Service Kiosk & Waitstaff Tool",
+    icon: TabletSmartphone,
+    accentClass: "text-[#00E5FF] border-[#00E5FF]/30 bg-[#00E5FF]/10",
+    description:
+      "Fast ordering tool for restaurants. Customers order at a self-service kiosk and waitstaff take table orders directly to the kitchen—zero lines, zero mistakes.",
+    note: "Ordering & kitchen tool only — works alongside your current cashier (no billing or card processing).",
+    bullets: [
+      "Touchscreen self-service counter kiosk",
+      "Waitstaff mobile ordering (iPhone / Android)",
+      "Direct kitchen ticket & screen routing",
+    ],
+    detailHref: "/orderpoint",
+    detailLabel: "See OrderPoint",
+  },
+  {
+    id: "digital-menu",
+    number: "02",
+    name: "Dynamic Digital Menu Boards",
+    subtitle: "TV Screens Controlled From an App",
+    icon: MonitorPlay,
+    accentClass: "text-emerald-400 border-emerald-400/30 bg-emerald-400/10",
+    description:
+      "Turn any TV into a modern, dynamic menu board. Change prices, dishes, photos, and daily specials in seconds straight from your phone or computer.",
+    note: "Update 1 screen or 10 screens live without ever reprinting a menu.",
+    bullets: [
+      "Instant price & item updates from an app",
+      "Auto-switch Breakfast, Lunch & Dinner menus",
+      "Synced QR menu for customer phones",
+    ],
+  },
+  {
+    id: "exokronos",
+    number: "03",
+    name: "ExoKronos",
+    subtitle: "Employee Time Control for Any Company",
+    icon: Clock,
+    accentClass: "text-amber-400 border-amber-400/30 bg-amber-400/10",
+    description:
+      "Track employee hours accurately for any business—restaurants, crews, offices, or warehouses. Know who clocked in, total shift hours, and overtime in real time.",
+    note: "Eliminate paper timesheets and payroll guesswork in minutes.",
+    bullets: [
+      "Simple clock-in / clock-out from phone or tablet",
+      "Live attendance & overtime tracking",
+      "Clean payroll-ready hours reports",
+    ],
+  },
+  {
+    id: "landing-pages",
+    number: "04",
+    name: "High-Converting Landing Pages",
+    subtitle: "Sales-First Websites Built for Mobile",
+    icon: Globe,
+    accentClass: "text-sky-400 border-sky-400/30 bg-sky-400/10",
+    description:
+      "Fast, modern landing pages crafted to grab attention on the first mobile screen and turn visitors directly into WhatsApp messages and booked clients.",
+    note: "No bloated websites—just clean design built to sell.",
+    bullets: [
+      "Mobile-first hook & fast loading speed",
+      "Direct WhatsApp & lead capture form",
+      "Bilingual EN / ES ready + Google SEO",
+    ],
+  },
+  {
+    id: "florida-llc",
+    number: "05",
+    name: "Florida LLC Formation",
+    subtitle: "Launch Your Business Legally in Florida",
+    icon: FileCheck2,
+    accentClass: "text-teal-400 border-teal-400/30 bg-teal-400/10",
+    description:
+      "Open your LLC in Florida fast and without paperwork stress. We handle the state registration process and guide you step-by-step in English or Spanish.",
+    note: "Ideal for entrepreneurs ready to open a business bank account and start selling.",
+    bullets: [
+      "Official Florida LLC registration filing",
+      "Step-by-step EIN & launch guidance",
+      "Personal bilingual support in Florida",
+    ],
+  },
+];
 
 export default function HomePage() {
   return (
     <div className="relative min-h-screen text-white selection:bg-[#00E5FF] selection:text-black">
-      {/* ================= ACTO 1: THE KINETIC HERO (ESTILO FRAMER) ================= */}
-      <section className="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden border-b border-[#00E5FF]/10">
-        {/* Background Grid & Lighting Effects */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#1E3A8A]/25 rounded-full blur-[140px] pointer-events-none animate-glow-pulse" />
-        <div className="absolute top-1/3 right-10 w-[350px] h-[350px] bg-[#00E5FF]/10 rounded-full blur-[120px] pointer-events-none" />
+      {/* ================= HERO: MOBILE-FIRST INSTANT HOOK ================= */}
+      <section className="relative pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 border-b border-white/10 overflow-hidden">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1E3A8A]/40 border border-[#00E5FF]/35 text-[#00E5FF] text-[11px] font-mono font-bold tracking-wider uppercase mb-5">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span>FLORIDA BUSINESS &amp; RESTAURANT SOLUTIONS</span>
+          </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left">
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1E3A8A]/40 border border-[#00E5FF]/30 text-[#00E5FF] text-xs font-mono font-semibold tracking-wider mb-6 shadow-[0_0_20px_rgba(0,229,255,0.2)]">
-                <span className="w-2 h-2 rounded-full bg-[#00E5FF] animate-pulse" />
-                EXO ADVANCE // CUSTOM SAAS & CLOUD PLATFORMS
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08] max-w-4xl mx-auto">
+            Smart tools to sell more, work faster, and{" "}
+            <span className="text-[#00E5FF]">launch your business.</span>
+          </h1>
+
+          <p className="mt-4 sm:mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Restaurant kiosks &amp; dynamic TV menus, employee hour tracking, high-converting landing pages, and Florida LLC formation—all under one local team.
+          </p>
+
+          {/* Immediate Mobile-First CTAs */}
+          <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md sm:max-w-none mx-auto">
+            <a
+              href={buildWhatsAppUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-7 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#05110B] font-sans font-extrabold text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-[0_10px_30px_rgba(16,185,129,0.35)] transition-transform duration-150 hover:scale-[1.02] active:scale-95"
+            >
+              <MessageCircle className="w-5 h-5 fill-current" />
+              <span>Chat on WhatsApp Now</span>
+            </a>
+
+            <Link
+              href="#services"
+              className="w-full sm:w-auto px-7 py-4 rounded-xl bg-[#1E3A8A]/60 hover:bg-[#1E3A8A] text-white font-mono text-xs font-bold uppercase tracking-wider border border-[#00E5FF]/50 flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>See Our 5 Services</span>
+              <ArrowRight className="w-4 h-4 text-[#00E5FF]" />
+            </Link>
+          </div>
+
+          {/* Compact Trust Strip */}
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-xs font-mono text-slate-400">
+            <span className="inline-flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5 text-[#00E5FF]" />
+              Fast Setup
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              Local Florida Team (EN / ES)
+            </span>
+            <a
+              href="tel:+17273072089"
+              className="inline-flex items-center gap-1.5 text-white hover:text-[#00E5FF] transition-colors font-bold"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#00E5FF]" />
+              (727) 307-2089
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= OUR 5 CORE SERVICES ================= */}
+      <section id="services" className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00E5FF]">
+            5 SOLUTIONS • ONE PARTNER
+          </span>
+          <h2 className="mt-2 text-2xl sm:text-4xl font-black tracking-tight text-white">
+            Choose what your business needs today
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {CORE_SERVICES.map((service) => {
+            const Icon = service.icon;
+            return (
+              <div
+                key={service.id}
+                className="rounded-2xl bg-[#070B14] border border-white/10 hover:border-[#00E5FF]/40 p-6 flex flex-col justify-between gap-5 transition-colors shadow-[0_10px_30px_rgba(0,0,0,0.4)]"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div
+                      className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${service.accentClass}`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-mono font-bold text-slate-500">
+                      {service.number}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-black text-white tracking-tight">
+                      {service.name}
+                    </h3>
+                    <p className="text-xs font-mono text-[#00E5FF] mt-0.5">
+                      {service.subtitle}
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-slate-300 leading-relaxed">
+                    {service.description}
+                  </p>
+
+                  <p className="text-xs text-slate-400 bg-white/[0.03] border border-white/10 rounded-xl px-3 py-2">
+                    {service.note}
+                  </p>
+
+                  <ul className="space-y-2 pt-1">
+                    {service.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-2 text-xs text-slate-200">
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-4 border-t border-white/10 flex items-center gap-2.5">
+                  <a
+                    href={buildWhatsAppUrl(service.name)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+
+                  {service.detailHref ? (
+                    <Link
+                      href={service.detailHref}
+                      className="py-2.5 px-4 rounded-xl bg-[#1E3A8A]/60 hover:bg-[#1E3A8A] border border-[#00E5FF]/50 text-white text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
+                    >
+                      <span>{service.detailLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#00E5FF]" />
+                    </Link>
+                  ) : (
+                    <Link
+                      href="#contact"
+                      className="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1 transition-colors"
+                    >
+                      <span>Quote</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  )}
+                </div>
               </div>
+            );
+          })}
 
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.05] font-sans">
-                Tailored solutions for your business,{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-[#00E5FF]">
-                  your way.
-                </span>
-              </h1>
-
-              <p className="mt-6 text-lg sm:text-xl text-[#94A3B8] leading-relaxed max-w-2xl font-normal">
-                <strong className="text-white font-bold">Exo Advance</strong> is a custom software and modern web development company. Our essence is to empower your business: run your sales, inventory, and operations from a single control panel. Improve productivity, eliminate manual bottlenecks, and gain a decisive competitive advantage.
+          {/* 6th Grid Card: Direct Custom Bundle CTA */}
+          <div className="rounded-2xl bg-[#0B162C] border border-[#00E5FF]/35 p-6 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#00E5FF]/15 text-[#00E5FF] border border-[#00E5FF]/30">
+                NEED MORE THAN ONE?
+              </span>
+              <h3 className="text-2xl font-black text-white leading-tight">
+                Bundle &amp; launch faster with direct support.
+              </h3>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Opening a restaurant or new company in Florida? Combine your LLC, Landing Page, Digital Menu, OrderPoint, or ExoKronos in one simple plan.
               </p>
-
-              {/* Shimmer CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/services#demos"
-                  className="px-7 py-4 rounded-xl bg-[#1E3A8A] hover:bg-[#1E3A8A]/90 text-white font-mono text-xs tracking-wider font-bold uppercase border border-[#00E5FF] transition-all shadow-[0_0_25px_rgba(0,229,255,0.25)] hover:shadow-[0_0_35px_rgba(0,229,255,0.45)] hover:scale-[1.02] active:scale-95 flex items-center gap-2 group cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 text-[#00E5FF] animate-pulse" />
-                  <span>EXPLORE LIVE DEMOS</span>
-                  <ArrowRight className="w-4 h-4 text-[#00E5FF] group-hover:translate-x-1.5 transition-transform" />
-                </Link>
-
-                <Link
-                  href="/contact"
-                  className="px-7 py-4 rounded-xl bg-[#0F172A]/80 hover:bg-[#0F172A] text-slate-200 hover:text-white font-mono text-xs tracking-wider font-semibold uppercase border border-white/10 hover:border-white/30 transition-all flex items-center gap-2 hover:scale-[1.02] active:scale-95 cursor-pointer"
-                >
-                  <span>TALK TO AN EXPERT</span>
-                  <ChevronRight className="w-4 h-4 text-slate-400" />
-                </Link>
-              </div>
-
-              {/* Core Feature Tags with Spotlight Touch */}
-              <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-3 gap-6 w-full max-w-lg">
-                <div>
-                  <p className="text-xs font-mono text-[#00E5FF] font-semibold">ONE CONTROL PANEL</p>
-                  <p className="text-xs text-[#64748B] mt-0.5">Zero chaos</p>
-                </div>
-                <div>
-                  <p className="text-xs font-mono text-[#00E5FF] font-semibold">LIVE DEMOS</p>
-                  <p className="text-xs text-[#64748B] mt-0.5">Test instantly</p>
-                </div>
-                <div>
-                  <p className="text-xs font-mono text-[#00E5FF] font-semibold">AUTOMATION</p>
-                  <p className="text-xs text-[#64748B] mt-0.5">Built to scale</p>
-                </div>
-              </div>
             </div>
 
-            {/* Right Visual Column (Exoskeleton Kinetic Graphic) */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <ExoskeletonGraphic />
+            <div className="space-y-2.5">
+              <a
+                href={buildWhatsAppUrl("a Custom Business Bundle")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#05110B] font-sans font-extrabold text-sm flex items-center justify-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 fill-current" />
+                <span>Message Fernando Directly</span>
+              </a>
+              <p className="text-center text-[11px] font-mono text-slate-400">
+                Direct line: (727) 307-2089
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ================= ACTO 2: LIVE TECH MARQUEE (FRAMER STYLE) ================= */}
-      <TechMarquee />
-
-      {/* ================= ACTO 3: METRIC COUNTERS (ANIMATED IMPACT) ================= */}
-      <section className="py-16 relative bg-[#0A0F1A] border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            <SpotlightCard className="p-6 text-center">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B] block mb-1">
-                Order Speed Acceleration
-              </span>
-              <div className="text-3xl sm:text-5xl font-black text-[#00E5FF] font-sans tracking-tight">
-                <AnimatedCounter to={45} prefix="-" suffix="%" />
-              </div>
-              <p className="text-[11px] font-mono text-slate-400 mt-2">
-                Faster checkout with touch kiosks & QR menus
+      {/* ================= COMPACT 3-STEP HOW IT WORKS ================= */}
+      <section
+        id="how-it-works"
+        className="py-14 sm:py-16 border-y border-white/10 bg-[#070B14]/70"
+      >
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-5 rounded-2xl bg-[#0A0F1A] border border-white/10">
+              <span className="text-xs font-mono font-bold text-[#00E5FF]">STEP 01</span>
+              <h3 className="text-base font-bold text-white mt-1.5">Message or Request a Quote</h3>
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Tell us which service you need on WhatsApp or via the form below—no long sales calls.
               </p>
-            </SpotlightCard>
-
-            <SpotlightCard className="p-6 text-center">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B] block mb-1">
-                Average Ticket Upsell
-              </span>
-              <div className="text-3xl sm:text-5xl font-black text-emerald-400 font-sans tracking-tight">
-                <AnimatedCounter to={4.2} prefix="+$" decimals={2} />
-              </div>
-              <p className="text-[11px] font-mono text-slate-400 mt-2">
-                Automated recommendations per order
-              </p>
-            </SpotlightCard>
-
-            <SpotlightCard className="p-6 text-center">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B] block mb-1">
-                System Reliability
-              </span>
-              <div className="text-3xl sm:text-5xl font-black text-purple-400 font-sans tracking-tight">
-                <AnimatedCounter to={99.99} suffix="%" decimals={2} />
-              </div>
-              <p className="text-[11px] font-mono text-slate-400 mt-2">
-                Zero crashes during peak sales rush
-              </p>
-            </SpotlightCard>
-
-            <SpotlightCard className="p-6 text-center">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#64748B] block mb-1">
-                Lead Response Time
-              </span>
-              <div className="text-3xl sm:text-5xl font-black text-white font-sans tracking-tight">
-                <AnimatedCounter to={5} prefix="<" suffix="s" />
-              </div>
-              <p className="text-[11px] font-mono text-slate-400 mt-2">
-                Instant 24/7 AI qualification & quotes
-              </p>
-            </SpotlightCard>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= ACTO 4: INTERACTIVE BENTO GRID SUITE (ESTILO FRAMER) ================= */}
-      <section className="py-24 sm:py-32 relative bg-[#070B14] border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1E3A8A]/50 border border-[#00E5FF]/40 text-[#00E5FF] font-mono text-xs font-bold uppercase tracking-wider mb-4">
-              <Layers className="w-3.5 h-3.5" />
-              <span>PRODUCT-LED SUITE // LIVE APPS</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-sans">
-              SaaS Platforms Engineered to <span className="text-[#00E5FF]">Grow Your Bottom Line</span>
-            </h2>
-            <p className="text-base text-[#94A3B8] mt-4 leading-relaxed font-normal">
-              Pick your platform, explore interactive features, and see how our systems put you miles ahead of the competition.
-            </p>
-          </div>
-
-          {/* Bento Grid Interactivo con Spotlight */}
-          <InteractiveBentoSuite />
-        </div>
-      </section>
-
-      {/* ================= ACTO 4.5: MODERN PARALLAX SHOWCASE (FRAMER DEPTH) ================= */}
-      <ModernParallaxShowcase />
-
-      {/* ================= ACTO 5: OPERATIONS & UNIFIED COMMAND ================= */}
-      <section className="py-24 relative bg-[#0A0F1A] border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-xs font-mono font-bold text-[#00E5FF] tracking-[0.3em] uppercase mb-3">
-              THE POWER OF SIMPLICITY
-            </h2>
-            <h3 className="text-3xl sm:text-5xl font-black text-white tracking-tight font-sans uppercase">
-              ALL YOUR OPERATIONS IN A SINGLE CONTROL PANEL
-            </h3>
-            <div className="w-16 h-1 bg-[#00E5FF] mx-auto my-6 shadow-[0_0_10px_#00E5FF]" />
-            <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed">
-              Simplify your operations with Exo Advance. Stop juggling 10 different tools. Automate routine tasks so you can focus 100% on expanding your business.
-            </p>
-          </div>
-
-          {/* Three Visual Pillars with Spotlight */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <SpotlightCard className="p-8">
-              <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/40 border border-[#00E5FF]/40 flex items-center justify-center text-[#00E5FF] mb-6 shadow-[0_0_15px_rgba(0,229,255,0.2)]">
-                <Code2 className="w-6 h-6" />
-              </div>
-              <p className="text-xs font-mono font-semibold text-[#00E5FF] tracking-widest uppercase">
-                TAILORED SOLUTIONS
+            <div className="p-5 rounded-2xl bg-[#0A0F1A] border border-white/10">
+              <span className="text-xs font-mono font-bold text-[#00E5FF]">STEP 02</span>
+              <h3 className="text-base font-bold text-white mt-1.5">Fast Turnkey Setup</h3>
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                We configure your kiosk, TV menu, ExoKronos workspace, landing page, or Florida LLC for you.
               </p>
-              <h4 className="text-2xl font-black text-white mt-1 mb-2 font-sans">
-                CUSTOM SOFTWARE
-              </h4>
-              <span className="inline-block px-3 py-1 rounded bg-[#00E5FF]/10 text-[#00E5FF] font-mono text-xs font-bold tracking-wider uppercase mb-4">
-                YOUR WAY
-              </span>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
-                Ditch messy spreadsheets. Get a high-speed web application tailored 100% to your team&apos;s workflow, clients, and growth goals.
+            </div>
+            <div className="p-5 rounded-2xl bg-[#0A0F1A] border border-white/10">
+              <span className="text-xs font-mono font-bold text-[#00E5FF]">STEP 03</span>
+              <h3 className="text-base font-bold text-white mt-1.5">Go Live with Real Support</h3>
+              <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                Start operating smoothly with direct bilingual support whenever your team needs help.
               </p>
-            </SpotlightCard>
-
-            <SpotlightCard className="p-8">
-              <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/40 border border-[#00E5FF]/40 flex items-center justify-center text-[#00E5FF] mb-6 shadow-[0_0_15px_rgba(0,229,255,0.2)]">
-                <BarChart3 className="w-6 h-6" />
-              </div>
-              <p className="text-xs font-mono font-semibold text-[#00E5FF] tracking-widest uppercase">
-                CENTRALIZED COMMAND
-              </p>
-              <h4 className="text-2xl font-black text-white mt-1 mb-2 font-sans">
-                SINGLE CONTROL PANEL
-              </h4>
-              <span className="inline-block px-3 py-1 rounded bg-[#00E5FF]/10 text-[#00E5FF] font-mono text-xs font-bold tracking-wider uppercase mb-4">
-                SIMPLIFY
-              </span>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
-                Live revenue, margin, and stock dashboards on your phone or desktop. Eliminate blind spots and make decisions based on real-time facts.
-              </p>
-            </SpotlightCard>
-
-            <SpotlightCard className="p-8">
-              <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/40 border border-[#00E5FF]/40 flex items-center justify-center text-[#00E5FF] mb-6 shadow-[0_0_15px_rgba(0,229,255,0.2)]">
-                <Utensils className="w-6 h-6" />
-              </div>
-              <p className="text-xs font-mono font-semibold text-[#00E5FF] tracking-widest uppercase">
-                EMPOWER YOUR GROWTH
-              </p>
-              <h4 className="text-2xl font-black text-white mt-1 mb-2 font-sans">
-                EXO ADVANCE SUITE
-              </h4>
-              <span className="inline-block px-3 py-1 rounded bg-[#00E5FF]/10 text-[#00E5FF] font-mono text-xs font-bold tracking-wider uppercase mb-4">
-                PRODUCTIVITY
-              </span>
-              <p className="text-sm text-[#94A3B8] leading-relaxed">
-                Cut dining wait times, eliminate kitchen order mistakes, and let routine tasks run on autopilot so your business expands faster.
-              </p>
-            </SpotlightCard>
-          </div>
-
-          {/* Dynamic React Spring Transition Workload */}
-          <div className="mt-16 max-w-3xl mx-auto">
-            <ExoSpringTransition />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= ACTO 6: FINAL CTA & CONTACT FORM ================= */}
-      <section className="py-28 relative bg-[#070B14] overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-4xl sm:text-6xl font-black text-white tracking-tight font-sans uppercase leading-tight">
-              READY TO RUN YOUR BUSINESS<br />
-              <span className="text-[#00E5FF]">ON AUTOPILOT?</span>
-            </h2>
-            <p className="text-lg text-slate-300 font-mono mt-6">
-              Stop wasting hours on manual tasks. Test our live demos or tell us what you need.
-            </p>
-          </div>
-
-          {/* Contact Lead Form */}
-          <ContactForm />
+      {/* ================= DIRECT QUOTE / LEAD FORM ================= */}
+      <section id="contact" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div className="text-center mb-8 sm:mb-10">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#00E5FF]">
+            GET STARTED TODAY
+          </span>
+          <h2 className="mt-2 text-2xl sm:text-4xl font-black text-white">
+            Request your fast quote
+          </h2>
+          <p className="mt-2 text-sm text-slate-400">
+            Prefer instant chat? Tap the green WhatsApp button or call{" "}
+            <a href="tel:+17273072089" className="text-[#00E5FF] font-semibold hover:underline">
+              (727) 307-2089
+            </a>
+            .
+          </p>
         </div>
+
+        <ContactForm />
       </section>
     </div>
   );

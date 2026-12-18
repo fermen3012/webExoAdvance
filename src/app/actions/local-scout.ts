@@ -252,7 +252,7 @@ function computeOpportunity(
   if (["fast_food", "food_court", "bakery", "cafe", "ice_cream"].includes(amenityOrShop)) {
     return { tag: "Mostrador Rápido — Ideal Pantallas TV & Kiosko", score: clampedScore };
   }
-  return { tag: "Candidato Menú Digital TV & POS 0% Comisión", score: clampedScore };
+  return { tag: "Candidato Menú Digital TV & OrderPoint (Kiosko/Meseras)", score: clampedScore };
 }
 
 /**
@@ -650,7 +650,7 @@ export async function saveScoutedProspectToCRM(
       company: prospect.name,
       email: resolvedEmail,
       phone: prospect.phone,
-      service: "Digital Menu Boards & OrderPoint POS",
+      service: "Dynamic Digital Menu Boards & OrderPoint",
       message: `Prospecto detectado por Local Radar (${prospect.distanceMiles} mi). ${prospect.opportunityTag}. Dirección: ${prospect.address}. ${prospect.website ? `Web: ${prospect.website}` : "Sin sitio web listado."}`,
       source: prospect.isLatinoHint ? "local_radar_latino" : "local_radar_scout",
       status: "new",
