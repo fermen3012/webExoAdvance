@@ -7,7 +7,8 @@ import { ServicesCatalogTab } from "./services-catalog-tab";
 import { OutboundProspectsTab } from "./outbound-prospects-tab";
 import { ExoBrainHubTab } from "./exo-brain-hub-tab";
 import { LocalRadarTab } from "./local-radar-tab";
-import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain, Compass } from "lucide-react";
+import { DocumentsTab } from "./documents-tab";
+import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain, Compass, FileText } from "lucide-react";
 import { useAdminAuth } from "./admin-auth-guard";
 
 interface CRMDashboardProps {
@@ -18,7 +19,7 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
   const { onLogout: contextOnLogout } = useAdminAuth();
   const handleLogout = propOnLogout || contextOnLogout;
 
-  const [activeTab, setActiveTab] = useState<"brain" | "leads" | "radar" | "services" | "outbound">("leads");
+  const [activeTab, setActiveTab] = useState<"brain" | "leads" | "radar" | "documents" | "services" | "outbound">("leads");
   const [leads, setLeads] = useState<LeadWithInteractions[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -152,6 +153,21 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
             <span>Local Radar</span>
             <span className="text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-1.5 py-0.5 rounded uppercase">
               LIVE
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab("documents")}
+            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border shrink-0 ${
+              activeTab === "documents"
+                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
+                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
+            }`}
+          >
+            <FileText className={`w-4 h-4 ${activeTab === "documents" ? "text-[#00E5FF]" : "text-slate-400"}`} />
+            <span>Quotes &amp; Invoices</span>
+            <span className="text-[9px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded uppercase">
+              PDF
             </span>
           </button>
 
@@ -505,6 +521,11 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
         {/* Tab 1.5: Live Local Prospect Radar */}
         {activeTab === "radar" && (
           <LocalRadarTab onLeadSaved={loadLeads} />
+        )}
+
+        {/* Tab 1.8: Quotes & Invoices PDF Generator */}
+        {activeTab === "documents" && (
+          <DocumentsTab />
         )}
 
         {/* Tab 2: Services & Products Catalog */}

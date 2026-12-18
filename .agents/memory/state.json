@@ -123,6 +123,12 @@
       "description": "Reposicionamiento a Landing Page Comercial de 5 Servicios, Botón Flotante WhatsApp (727-307-2089) y Corrección de Verdad de Producto en IA Karen Mendoza",
       "status": "COMPLETED",
       "verification": "HomePage mobile-first con 5 servicios reales (OrderPoint Kiosko/Meseras sin POS, Menú Digital Dinámico TV+App, ExoKronos, Landing Pages, LLC Florida), WhatsAppFloat global, orderpoint-knowledge.ts/agent.ts/products-data.ts corregidos sin tocar /orderpoint y QA Gate PASS"
+    },
+    {
+      "id": "M21",
+      "description": "Sistema de Cotizaciones y Facturas (brain_documents) con Formulario Multi-Servicio, Conversión 1-Clic a Factura y Generador PDF Ejecutivo",
+      "status": "COMPLETED",
+      "verification": "Tabla brain_documents en ExoadvanceSite (EST #EXO-2026-016 precargada), Server Actions documents.ts, DocumentsTab + DocumentPdfPreview fieles al diseño de referencia en vista completa sin modales y QA Gate PASS"
     }
   ],
   "in_progress": [],

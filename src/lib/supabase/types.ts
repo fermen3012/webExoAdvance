@@ -130,6 +130,127 @@ export type Database = {
           },
         ]
       }
+      brain_documents: {
+        Row: {
+          banner_badge: string | null
+          banner_subtitle: string | null
+          banner_title: string | null
+          client_email: string | null
+          client_id: string | null
+          client_name: string
+          client_phone: string | null
+          commercial_terms: NonNullable<Json>
+          created_at: string
+          currency: string
+          delivery_model: string | null
+          doc_number: string
+          doc_type: string
+          due_date: string | null
+          id: string
+          issue_date: string
+          items: NonNullable<Json>
+          lead_id: string | null
+          notes_highlight_body: string | null
+          notes_highlight_title: string | null
+          project_title: string | null
+          recurring_note: string | null
+          rep_email: string
+          rep_location: string
+          rep_name: string
+          rep_phone: string
+          status: string
+          subtotal_cents: number
+          tax_cents: number
+          total_cents: number
+          updated_at: string
+          validity_days: number
+        }
+        ComputedFields: never
+        Insert: {
+          banner_badge?: string | null
+          banner_subtitle?: string | null
+          banner_title?: string | null
+          client_email?: string | null
+          client_id?: string | null
+          client_name: string
+          client_phone?: string | null
+          commercial_terms?: NonNullable<Json>
+          created_at?: string
+          currency?: string
+          delivery_model?: string | null
+          doc_number: string
+          doc_type?: string
+          due_date?: string | null
+          id?: string
+          issue_date?: string
+          items?: NonNullable<Json>
+          lead_id?: string | null
+          notes_highlight_body?: string | null
+          notes_highlight_title?: string | null
+          project_title?: string | null
+          recurring_note?: string | null
+          rep_email?: string
+          rep_location?: string
+          rep_name?: string
+          rep_phone?: string
+          status?: string
+          subtotal_cents?: number
+          tax_cents?: number
+          total_cents?: number
+          updated_at?: string
+          validity_days?: number
+        }
+        Update: {
+          banner_badge?: string | null
+          banner_subtitle?: string | null
+          banner_title?: string | null
+          client_email?: string | null
+          client_id?: string | null
+          client_name?: string
+          client_phone?: string | null
+          commercial_terms?: NonNullable<Json>
+          created_at?: string
+          currency?: string
+          delivery_model?: string | null
+          doc_number?: string
+          doc_type?: string
+          due_date?: string | null
+          id?: string
+          issue_date?: string
+          items?: NonNullable<Json>
+          lead_id?: string | null
+          notes_highlight_body?: string | null
+          notes_highlight_title?: string | null
+          project_title?: string | null
+          recurring_note?: string | null
+          rep_email?: string
+          rep_location?: string
+          rep_name?: string
+          rep_phone?: string
+          status?: string
+          subtotal_cents?: number
+          tax_cents?: number
+          total_cents?: number
+          updated_at?: string
+          validity_days?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "brain_documents_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "brain_clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "brain_documents_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "brain_leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       brain_email_logs: {
         Row: {
           campaign_id: string | null
@@ -573,6 +694,77 @@ export type Database = {
             columns: ["prospect_id"]
             isOneToOne: false
             referencedRelation: "brain_prospects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      exo_legal_acceptances: {
+        Row: {
+          accepted_at: string
+          accepted_locale: string
+          consent_method: string
+          document_sha256: string
+          document_type: string
+          document_version: string
+          id: string
+          invitation_id: string | null
+          ip_address: string | null
+          tenant_id: string
+          user_agent: string | null
+          user_email: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          accepted_locale: string
+          consent_method?: string
+          document_sha256: string
+          document_type?: string
+          document_version: string
+          id?: string
+          invitation_id?: string | null
+          ip_address?: string | null
+          tenant_id: string
+          user_agent?: string | null
+          user_email: string
+          user_id: string
+        }
+        Update: {
+          accepted_at?: string
+          accepted_locale?: string
+          consent_method?: string
+          document_sha256?: string
+          document_type?: string
+          document_version?: string
+          id?: string
+          invitation_id?: string | null
+          ip_address?: string | null
+          tenant_id?: string
+          user_agent?: string | null
+          user_email?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exo_legal_acceptances_invitation_id_fkey"
+            columns: ["invitation_id"]
+            isOneToOne: false
+            referencedRelation: "exo_owner_invitations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exo_legal_acceptances_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "exo_tenants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exo_legal_acceptances_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "exo_user_profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -1132,6 +1324,8 @@ export type Database = {
           slug: string
           timezone: string
           updated_at: string
+          virtual_rotation_sec: number
+          virtual_screens: number
         }
         ComputedFields: never
         Insert: {
@@ -1152,6 +1346,8 @@ export type Database = {
           slug: string
           timezone?: string
           updated_at?: string
+          virtual_rotation_sec?: number
+          virtual_screens?: number
         }
         Update: {
           brand_accent_hex?: string
@@ -1171,6 +1367,8 @@ export type Database = {
           slug?: string
           timezone?: string
           updated_at?: string
+          virtual_rotation_sec?: number
+          virtual_screens?: number
         }
         Relationships: []
       }
@@ -1202,6 +1400,68 @@ export type Database = {
           is_active?: boolean
           system_role?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      web_analytics_access: {
+        Row: {
+          key_hash: string
+          site_slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          key_hash: string
+          site_slug: string
+          updated_at?: string
+        }
+        Update: {
+          key_hash?: string
+          site_slug?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      web_analytics_events: {
+        Row: {
+          created_at: string
+          device_type: string | null
+          event_type: string
+          id: string
+          item_name: string | null
+          locale: string | null
+          path: string
+          referrer_host: string | null
+          session_hash: string | null
+          site_slug: string
+          source_location: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          device_type?: string | null
+          event_type: string
+          id?: string
+          item_name?: string | null
+          locale?: string | null
+          path: string
+          referrer_host?: string | null
+          session_hash?: string | null
+          site_slug: string
+          source_location?: string | null
+        }
+        Update: {
+          created_at?: string
+          device_type?: string | null
+          event_type?: string
+          id?: string
+          item_name?: string | null
+          locale?: string | null
+          path?: string
+          referrer_host?: string | null
+          session_hash?: string | null
+          site_slug?: string
+          source_location?: string | null
         }
         Relationships: []
       }
@@ -1342,6 +1602,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      get_web_analytics_summary: {
+        Args: { p_access_key?: string; p_days?: number; p_site_slug: string }
+        Returns: Json
       }
       record_exo_qr_scan: {
         Args: { p_code: string }
