@@ -1,0 +1,27 @@
+{
+  "id": "/admin/leads",
+  "name": "EXO BRAIN — Admin CRM",
+  "short_name": "EXO BRAIN",
+  "description": "Exo Advance LLC internal CRM, Quotes, Invoices & Local Radar.",
+  "start_url": "/admin/leads",
+  "scope": "/admin/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A0F1A",
+  "theme_color": "#070B14",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "/admin/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/admin/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

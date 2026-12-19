@@ -16,6 +16,21 @@ export interface DocumentLineItem {
   unitPriceDollars: number;
 }
 
+export interface DocumentPayment {
+  id: string;
+  amountCents: number;
+  date: string;
+  method: string;
+  note?: string;
+}
+
+export interface DocumentPaymentInput {
+  amountDollars: number;
+  date?: string;
+  method?: string;
+  note?: string;
+}
+
 export interface CreateDocumentInput {
   docType: "quote" | "invoice";
   docNumber: string;
@@ -37,6 +52,21 @@ export interface CreateDocumentInput {
   notesHighlightTitle?: string | null;
   notesHighlightBody?: string | null;
   commercialTerms?: string[];
+  initialPayments?: DocumentPaymentInput[];
+}
+
+function normalizePayments(payments?: DocumentPaymentInput[]): DocumentPayment[] {
+  if (!Array.isArray(payments)) return [];
+  const today = new Date().toISOString().slice(0, 10);
+  return payments
+    .map((p, idx) => ({
+      id: `pay_${Date.now()}_${idx}_${Math.floor(Math.random() * 1000)}`,
+      amountCents: Math.max(0, Math.round((Number(p.amountDollars) || 0) * 100)),
+      date: (p.date || today).trim() || today,
+      method: (p.method || "Zelle").trim() || "Zelle",
+      note: (p.note || "").trim() || undefined,
+    }))
+    .filter((p) => p.amountCents > 0);
 }
 
 function normalizeItems(items: DocumentLineItem[]): DocumentLineItem[] {
@@ -115,6 +145,12 @@ export async function createDocument(
   );
   const taxCents = Math.max(0, Math.round((Number(input.taxDollars) || 0) * 100));
   const totalCents = subtotalCents + taxCents;
+  const cleanPayments = input.docType === "invoice" ? normalizePayments(input.initialPayments) : [];
+  const amountPaidCents = cleanPayments.reduce((sum, p) => sum + p.amountCents, 0);
+  const resolvedStatus =
+    input.docType === "invoice" && totalCents > 0 && amountPaidCents >= totalCents
+      ? "paid"
+      : input.status || "draft";
 
   try {
     const supabase = createAdminServiceClient();
@@ -123,7 +159,7 @@ export async function createDocument(
       .insert({
         doc_type: input.docType,
         doc_number: docNumber,
-        status: input.status || "draft",
+        status: resolvedStatus,
         issue_date: input.issueDate || new Date().toISOString().slice(0, 10),
         due_date: input.dueDate || null,
         validity_days: Math.max(1, Number(input.validityDays) || 15),
@@ -144,6 +180,8 @@ export async function createDocument(
         subtotal_cents: subtotalCents,
         tax_cents: taxCents,
         total_cents: totalCents,
+        payments: cleanPayments as unknown as NonNullable<Json>,
+        amount_paid_cents: amountPaidCents,
         recurring_note: input.recurringNote?.trim() || null,
         notes_highlight_title: input.notesHighlightTitle?.trim() || null,
         notes_highlight_body: input.notesHighlightBody?.trim() || null,
@@ -198,7 +236,8 @@ export async function updateDocumentStatus(
 }
 
 export async function convertQuoteToInvoice(
-  quoteId: string
+  quoteId: string,
+  initialPayments?: DocumentPaymentInput[]
 ): Promise<{ success: boolean; document?: BrainDocumentRow; error?: string }> {
   const isAuthed = await isServerAdminAuthenticated();
   if (!isAuthed) return { success: false, error: "Unauthorized." };
@@ -220,12 +259,17 @@ export async function convertQuoteToInvoice(
     const invoiceNumber = `INV #EXO-${year}-${rand}`;
     const today = new Date().toISOString().slice(0, 10);
 
+    const cleanPayments = normalizePayments(initialPayments);
+    const amountPaidCents = cleanPayments.reduce((sum, p) => sum + p.amountCents, 0);
+    const invoiceStatus =
+      quote.total_cents > 0 && amountPaidCents >= quote.total_cents ? "paid" : "sent";
+
     const { data: invoice, error: insertErr } = await supabase
       .from("brain_documents")
       .insert({
         doc_type: "invoice",
         doc_number: invoiceNumber,
-        status: "sent",
+        status: invoiceStatus,
         issue_date: today,
         due_date: today,
         validity_days: quote.validity_days,
@@ -239,11 +283,13 @@ export async function convertQuoteToInvoice(
         currency: quote.currency,
         banner_title: quote.banner_title,
         banner_subtitle: quote.banner_subtitle,
-        banner_badge: "Official Invoice",
+        banner_badge: invoiceStatus === "paid" ? "Paid in Full" : "Official Invoice",
         items: quote.items,
         subtotal_cents: quote.subtotal_cents,
         tax_cents: quote.tax_cents,
         total_cents: quote.total_cents,
+        payments: cleanPayments as unknown as NonNullable<Json>,
+        amount_paid_cents: amountPaidCents,
         recurring_note: quote.recurring_note,
         notes_highlight_title: quote.notes_highlight_title,
         notes_highlight_body: quote.notes_highlight_body,
@@ -270,6 +316,117 @@ export async function convertQuoteToInvoice(
     return {
       success: false,
       error: err instanceof Error ? err.message : "Failed to convert quote to invoice.",
+    };
+  }
+}
+
+export async function addDocumentPayment(
+  documentId: string,
+  payment: DocumentPaymentInput
+): Promise<{ success: boolean; document?: BrainDocumentRow; error?: string }> {
+  const isAuthed = await isServerAdminAuthenticated();
+  if (!isAuthed) return { success: false, error: "Unauthorized." };
+
+  const normalized = normalizePayments([payment]);
+  if (normalized.length === 0) {
+    return { success: false, error: "Ingresa un monto mayor a $0.00." };
+  }
+
+  try {
+    const supabase = createAdminServiceClient();
+    const { data: existing, error: fetchErr } = await supabase
+      .from("brain_documents")
+      .select("*")
+      .eq("id", documentId)
+      .single();
+
+    if (fetchErr || !existing) {
+      return { success: false, error: "Documento no encontrado." };
+    }
+
+    const currentPayments: DocumentPayment[] = Array.isArray(existing.payments)
+      ? (existing.payments as unknown as DocumentPayment[])
+      : [];
+    const nextPayments = [...currentPayments, normalized[0]];
+    const nextPaidCents = nextPayments.reduce((sum, p) => sum + (Number(p.amountCents) || 0), 0);
+    const nextStatus =
+      existing.total_cents > 0 && nextPaidCents >= existing.total_cents
+        ? "paid"
+        : existing.status === "paid"
+        ? "sent"
+        : existing.status;
+
+    const { data: updated, error: updateErr } = await supabase
+      .from("brain_documents")
+      .update({
+        payments: nextPayments as unknown as NonNullable<Json>,
+        amount_paid_cents: nextPaidCents,
+        status: nextStatus,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", documentId)
+      .select()
+      .single();
+
+    if (updateErr) return { success: false, error: updateErr.message };
+    return { success: true, document: updated as BrainDocumentRow };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to add partial payment.",
+    };
+  }
+}
+
+export async function removeDocumentPayment(
+  documentId: string,
+  paymentId: string
+): Promise<{ success: boolean; document?: BrainDocumentRow; error?: string }> {
+  const isAuthed = await isServerAdminAuthenticated();
+  if (!isAuthed) return { success: false, error: "Unauthorized." };
+
+  try {
+    const supabase = createAdminServiceClient();
+    const { data: existing, error: fetchErr } = await supabase
+      .from("brain_documents")
+      .select("*")
+      .eq("id", documentId)
+      .single();
+
+    if (fetchErr || !existing) {
+      return { success: false, error: "Documento no encontrado." };
+    }
+
+    const currentPayments: DocumentPayment[] = Array.isArray(existing.payments)
+      ? (existing.payments as unknown as DocumentPayment[])
+      : [];
+    const nextPayments = currentPayments.filter((p) => p.id !== paymentId);
+    const nextPaidCents = nextPayments.reduce((sum, p) => sum + (Number(p.amountCents) || 0), 0);
+    const nextStatus =
+      existing.total_cents > 0 && nextPaidCents >= existing.total_cents
+        ? "paid"
+        : existing.status === "paid"
+        ? "sent"
+        : existing.status;
+
+    const { data: updated, error: updateErr } = await supabase
+      .from("brain_documents")
+      .update({
+        payments: nextPayments as unknown as NonNullable<Json>,
+        amount_paid_cents: nextPaidCents,
+        status: nextStatus,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", documentId)
+      .select()
+      .single();
+
+    if (updateErr) return { success: false, error: updateErr.message };
+    return { success: true, document: updated as BrainDocumentRow };
+  } catch (err: unknown) {
+    return {
+      success: false,
+      error: err instanceof Error ? err.message : "Failed to remove payment.",
     };
   }
 }

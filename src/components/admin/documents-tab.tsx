@@ -9,6 +9,7 @@ import {
   deleteDocument,
   BrainDocumentRow,
   DocumentLineItem,
+  DocumentPaymentInput,
 } from "@/app/actions/documents";
 import { DocumentPdfPreview } from "./document-pdf-preview";
 import {
@@ -135,9 +136,14 @@ function formatUSD(cents: number): string {
 }
 
 export function DocumentsTab() {
-  const [view, setView] = useState<"list" | "create" | "preview">("list");
+  const [view, setView] = useState<"list" | "create" | "preview" | "invoice-convert">("list");
   const [documents, setDocuments] = useState<BrainDocumentRow[]>([]);
   const [activeDoc, setActiveDoc] = useState<BrainDocumentRow | null>(null);
+  const [quoteToInvoice, setQuoteToInvoice] = useState<BrainDocumentRow | null>(null);
+  const [convertPayments, setConvertPayments] = useState<
+    Array<{ amountDollars: string; date: string; method: string; note: string }>
+  >([]);
+  const [isConverting, setIsConverting] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [filterType, setFilterType] = useState<"all" | "quote" | "invoice">("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -315,18 +321,65 @@ export function DocumentsTab() {
     }
   };
 
-  const handleConvertToInvoice = async (quoteId: string) => {
-    const res = await convertQuoteToInvoice(quoteId);
+  const handleOpenConvertToInvoice = (quote: BrainDocumentRow) => {
+    setQuoteToInvoice(quote);
+    setConvertPayments([]);
+    setFeedback(null);
+    setView("invoice-convert");
+  };
+
+  const handleAddConvertPaymentRow = (presetAmount?: number, presetNote?: string) => {
+    const today = new Date().toISOString().slice(0, 10);
+    setConvertPayments((prev) => [
+      ...prev,
+      {
+        amountDollars: presetAmount !== undefined ? presetAmount.toFixed(2) : "",
+        date: today,
+        method: "Zelle",
+        note: presetNote || "",
+      },
+    ]);
+  };
+
+  const handleConfirmConvertToInvoice = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!quoteToInvoice) return;
+    setIsConverting(true);
+    setFeedback(null);
+
+    const parsedPayments: DocumentPaymentInput[] = convertPayments
+      .map((p) => ({
+        amountDollars: Number(p.amountDollars) || 0,
+        date: p.date,
+        method: p.method,
+        note: p.note,
+      }))
+      .filter((p) => p.amountDollars > 0);
+
+    const res = await convertQuoteToInvoice(quoteToInvoice.id, parsedPayments);
+    setIsConverting(false);
+
     if (res.success && res.document) {
       setDocuments((prev) => [
         res.document!,
-        ...prev.map((d) => (d.id === quoteId ? { ...d, status: "accepted" } : d)),
+        ...prev.map((d) => (d.id === quoteToInvoice.id ? { ...d, status: "accepted" } : d)),
       ]);
       setActiveDoc(res.document);
+      setQuoteToInvoice(null);
+      setConvertPayments([]);
       setView("preview");
+      setFeedback({
+        type: "success",
+        text: `Factura ${res.document.doc_number} generada con éxito.`,
+      });
     } else {
       setFeedback({ type: "error", text: res.error || "No se pudo convertir a factura." });
     }
+  };
+
+  const handleDocumentUpdated = (updated: BrainDocumentRow) => {
+    setActiveDoc(updated);
+    setDocuments((prev) => prev.map((d) => (d.id === updated.id ? updated : d)));
   };
 
   const handleDelete = async (id: string) => {
@@ -338,7 +391,268 @@ export function DocumentsTab() {
 
   // RENDER 1: PDF PREVIEW VIEW
   if (view === "preview" && activeDoc) {
-    return <DocumentPdfPreview doc={activeDoc} onBack={() => setView("list")} />;
+    return (
+      <DocumentPdfPreview
+        doc={activeDoc}
+        onBack={() => setView("list")}
+        onDocumentUpdated={handleDocumentUpdated}
+      />
+    );
+  }
+
+  // RENDER 1.5: FULL-PAGE CONVERT QUOTE TO INVOICE WITH PARTIAL PAYMENTS
+  if (view === "invoice-convert" && quoteToInvoice) {
+    const totalCents = quoteToInvoice.total_cents || 0;
+    const paidDraftCents = convertPayments.reduce(
+      (sum, p) => sum + Math.max(0, Math.round((Number(p.amountDollars) || 0) * 100)),
+      0
+    );
+    const balanceDraftCents = Math.max(0, totalCents - paidDraftCents);
+
+    return (
+      <div className="space-y-5 animate-in fade-in duration-200">
+        <div className="bg-[#070B14] border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setQuoteToInvoice(null);
+              setView("list");
+            }}
+            className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 inline-flex items-center gap-2 text-xs font-mono font-bold text-slate-200 hover:text-white cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#00E5FF]" />
+            <span>Volver a la lista</span>
+          </button>
+          <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+            Facturar Cotización &amp; Pagos Parciales
+          </span>
+        </div>
+
+        {feedback?.type === "error" && (
+          <div className="p-3.5 rounded-xl bg-red-950/40 border border-red-500/40 text-xs font-mono text-red-300 flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{feedback.text}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleConfirmConvertToInvoice} className="space-y-5">
+          {/* Quote Summary */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#070B14] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-[#00E5FF]">
+                Cotización Origen: {quoteToInvoice.doc_number}
+              </div>
+              <h3 className="text-xl font-black text-white">{quoteToInvoice.client_name}</h3>
+              <p className="text-xs font-mono text-slate-400">
+                {quoteToInvoice.project_title || "Exo Advance Services"}
+              </p>
+            </div>
+            <div className="sm:text-right">
+              <div className="text-[10px] font-mono uppercase text-slate-400">Total a Facturar</div>
+              <div className="text-3xl font-black text-[#00E5FF] font-mono">
+                {formatUSD(totalCents)}
+              </div>
+            </div>
+          </div>
+
+          {/* Partial Payments Builder */}
+          <div className="p-5 sm:p-6 rounded-2xl bg-[#070B14] border border-emerald-500/30 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 className="text-sm font-mono font-bold uppercase tracking-wider text-emerald-300">
+                  Pagos Parciales / Anticipos (Opcional)
+                </h4>
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Agrega uno o varios abonos si el cliente ya pagó una parte, o déjalo vacío para facturar el 100% pendiente.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleAddConvertPaymentRow(Math.round(totalCents / 2) / 100, "Anticipo 50%")
+                  }
+                  className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono text-slate-200 cursor-pointer"
+                >
+                  + 50% ({formatUSD(Math.round(totalCents / 2))})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAddConvertPaymentRow(totalCents / 100, "Pago Total 100%")}
+                  className="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-xs font-mono text-emerald-300 cursor-pointer"
+                >
+                  + 100% ({formatUSD(totalCents)})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAddConvertPaymentRow()}
+                  className="px-3 py-2 rounded-xl bg-[#1E3A8A] hover:bg-[#1E3A8A]/80 border border-[#00E5FF] text-xs font-mono font-bold text-white inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5 text-[#00E5FF]" />
+                  <span>Agregar Pago Parcial</span>
+                </button>
+              </div>
+            </div>
+
+            {convertPayments.length === 0 ? (
+              <div className="p-4 rounded-xl bg-[#0A0F1A] border border-dashed border-white/15 text-xs font-mono text-slate-400 text-center">
+                Sin pagos parciales registrados todavía. Se emitirá la factura por el monto completo ({formatUSD(totalCents)}).
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {convertPayments.map((row, idx) => (
+                  <div
+                    key={idx}
+                    className="p-3.5 rounded-xl bg-[#0A0F1A] border border-white/10 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
+                  >
+                    <div className="sm:col-span-3">
+                      <label className="block text-[10px] font-mono uppercase text-slate-400 mb-1">
+                        Monto Abonado ($)
+                      </label>
+                      <input
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        required
+                        value={row.amountDollars}
+                        onChange={(e) =>
+                          setConvertPayments((prev) =>
+                            prev.map((r, i) =>
+                              i === idx ? { ...r, amountDollars: e.target.value } : r
+                            )
+                          )
+                        }
+                        placeholder="0.00"
+                        className="w-full bg-[#070B14] border border-emerald-500/40 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-emerald-400"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-3">
+                      <label className="block text-[10px] font-mono uppercase text-slate-400 mb-1">
+                        Método de Pago
+                      </label>
+                      <select
+                        value={row.method}
+                        onChange={(e) =>
+                          setConvertPayments((prev) =>
+                            prev.map((r, i) => (i === idx ? { ...r, method: e.target.value } : r))
+                          )
+                        }
+                        className="w-full bg-[#070B14] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white font-mono focus:outline-none"
+                      >
+                        <option value="Zelle">Zelle</option>
+                        <option value="Cash">Cash / Efectivo</option>
+                        <option value="Card">Card / Tarjeta</option>
+                        <option value="Bank Transfer">Transferencia</option>
+                        <option value="Check">Check / Cheque</option>
+                      </select>
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-[10px] font-mono uppercase text-slate-400 mb-1">
+                        Fecha
+                      </label>
+                      <input
+                        type="date"
+                        value={row.date}
+                        onChange={(e) =>
+                          setConvertPayments((prev) =>
+                            prev.map((r, i) => (i === idx ? { ...r, date: e.target.value } : r))
+                          )
+                        }
+                        className="w-full bg-[#070B14] border border-white/15 rounded-lg px-2.5 py-2 text-xs text-white font-mono focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-3">
+                      <label className="block text-[10px] font-mono uppercase text-slate-400 mb-1">
+                        Nota / Concepto
+                      </label>
+                      <input
+                        type="text"
+                        value={row.note}
+                        onChange={(e) =>
+                          setConvertPayments((prev) =>
+                            prev.map((r, i) => (i === idx ? { ...r, note: e.target.value } : r))
+                          )
+                        }
+                        placeholder="Ej: Anticipo inicial"
+                        className="w-full bg-[#070B14] border border-white/15 rounded-lg px-3 py-2 text-xs text-white focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="sm:col-span-1 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConvertPayments((prev) => prev.filter((_, i) => i !== idx))
+                        }
+                        className="p-2 rounded-lg text-slate-500 hover:text-red-400 hover:bg-red-950/40 cursor-pointer"
+                        title="Quitar abono"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Live Balance Summary */}
+            <div className="pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="p-3.5 rounded-xl bg-[#0A0F1A] border border-white/10">
+                <span className="text-[10px] font-mono uppercase text-slate-400">Total Factura</span>
+                <div className="text-xl font-black text-white font-mono mt-0.5">
+                  {formatUSD(totalCents)}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
+                <span className="text-[10px] font-mono uppercase text-emerald-400">Total Abonado</span>
+                <div className="text-xl font-black text-emerald-300 font-mono mt-0.5">
+                  {formatUSD(paidDraftCents)}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-[#1E3A8A]/25 border border-[#00E5FF]/40">
+                <span className="text-[10px] font-mono uppercase text-[#00E5FF]">Saldo Pendiente</span>
+                <div className="text-xl font-black text-[#00E5FF] font-mono mt-0.5">
+                  {formatUSD(balanceDraftCents)}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setQuoteToInvoice(null);
+                  setView("list");
+                }}
+                className="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono font-bold text-slate-300 cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                type="submit"
+                disabled={isConverting}
+                className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#050811] text-xs font-mono font-black uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
+              >
+                {isConverting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Generando Factura...</span>
+                  </>
+                ) : (
+                  <>
+                    <Printer className="w-4 h-4" />
+                    <span>Emitir Factura y Ver PDF</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    );
   }
 
   // RENDER 2: FULL-PAGE CREATE FORM
@@ -796,9 +1110,12 @@ export function DocumentsTab() {
 
   const quotesCount = documents.filter((d) => d.doc_type === "quote").length;
   const invoicesCount = documents.filter((d) => d.doc_type === "invoice").length;
-  const paidTotalCents = documents
-    .filter((d) => d.status === "paid")
-    .reduce((sum, d) => sum + (d.total_cents || 0), 0);
+  const paidTotalCents = documents.reduce((sum, d) => {
+    if (d.doc_type !== "invoice") return sum;
+    if ((d.amount_paid_cents || 0) > 0) return sum + (d.amount_paid_cents || 0);
+    if (d.status === "paid") return sum + (d.total_cents || 0);
+    return sum;
+  }, 0);
 
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
@@ -926,6 +1243,16 @@ export function DocumentsTab() {
                   <p className="text-xs text-slate-400 font-mono">
                     {doc.project_title || "Exo Advance Services"} • Emisión: {doc.issue_date}
                   </p>
+                  {!isQuote && (doc.amount_paid_cents || 0) > 0 && (
+                    <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-mono">
+                      <span className="px-2 py-0.5 rounded-md bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">
+                        Abonado: {formatUSD(doc.amount_paid_cents || 0)}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-amber-950/50 border border-amber-500/40 text-amber-300">
+                        Saldo: {formatUSD(Math.max(0, (doc.total_cents || 0) - (doc.amount_paid_cents || 0)))}
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -961,9 +1288,9 @@ export function DocumentsTab() {
                   {isQuote && (
                     <button
                       type="button"
-                      onClick={() => handleConvertToInvoice(doc.id)}
+                      onClick={() => handleOpenConvertToInvoice(doc)}
                       className="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 text-xs font-mono font-bold inline-flex items-center gap-1 cursor-pointer"
-                      title="Convertir cotización a factura oficial"
+                      title="Convertir cotización a factura con opción de pagos parciales"
                     >
                       <ArrowRightLeft className="w-3.5 h-3.5" />
                       <span>Facturar</span>

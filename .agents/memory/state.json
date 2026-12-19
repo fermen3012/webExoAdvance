@@ -1,7 +1,7 @@
 {
   "project": "website-exoadvance",
   "domain": "Plataforma website exoadvance",
-  "updated_at": "2026-12-18T11:36:39.061Z",
+  "updated_at": "2026-12-19T02:13:00.000Z",
   "active_version": "1.2.0",
   "milestones": [
     {
@@ -129,6 +129,24 @@
       "description": "Sistema de Cotizaciones y Facturas (brain_documents) con Formulario Multi-Servicio, Conversión 1-Clic a Factura y Generador PDF Ejecutivo",
       "status": "COMPLETED",
       "verification": "Tabla brain_documents en ExoadvanceSite (EST #EXO-2026-016 precargada), Server Actions documents.ts, DocumentsTab + DocumentPdfPreview fieles al diseño de referencia en vista completa sin modales y QA Gate PASS"
+    },
+    {
+      "id": "M22",
+      "description": "Carga de Cotizaciones Históricas (La Paisita COT-014 y Kirin Auto Spa EST-015), Auto-Localización EN/ES en PDF y Menú Lateral Responsivo con Drawer Móvil en /admin",
+      "status": "COMPLETED",
+      "verification": "COT #EXO-2026-014 ($492.98) y EST #EXO-2026-015 ($444.00) insertadas en brain_documents (rkncnrtzoyagjshujory), DocumentPdfPreview bilingüe EN/ES automático, CRMDashboard con sidebar fijo desktop + drawer táctil móvil (min-h-48px, print:hidden) y QA Gate PASS"
+    },
+    {
+      "id": "M23",
+      "description": "Selector de Idioma EN/ES en Descarga de PDF y Sistema de Pagos Parciales (Abonos) al Facturar Cotizaciones y en Facturas Emitidas",
+      "status": "COMPLETED",
+      "verification": "Columnas payments (JSONB) y amount_paid_cents (INTEGER) añadidas a brain_documents en rkncnrtzoyagjshujory, Server Actions addDocumentPayment/removeDocumentPayment y convertQuoteToInvoice con abonos, vista completa de facturación con pagos parciales, toggle EN/ES en DocumentPdfPreview con desglose de abonos y saldo pendiente en PDF, y QA Gate PASS"
+    },
+    {
+      "id": "M24",
+      "description": "PWA Instalable Exclusiva para /admin/leads (Aislada del Sitio Público)",
+      "status": "COMPLETED",
+      "verification": "Manifest public/admin/manifest.webmanifest (start_url /admin/leads, scope /admin/), Service Worker public/admin/sw.js aislado a /admin/, iconos 192/512/180 en public/admin/, layout src/app/admin/layout.tsx sin tocar layout raíz, botón instalar en CRMDashboard y QA Gate PASS"
     }
   ],
   "in_progress": [],

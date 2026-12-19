@@ -132,6 +132,7 @@ export type Database = {
       }
       brain_documents: {
         Row: {
+          amount_paid_cents: number
           banner_badge: string | null
           banner_subtitle: string | null
           banner_title: string | null
@@ -152,6 +153,7 @@ export type Database = {
           lead_id: string | null
           notes_highlight_body: string | null
           notes_highlight_title: string | null
+          payments: NonNullable<Json>
           project_title: string | null
           recurring_note: string | null
           rep_email: string
@@ -167,6 +169,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          amount_paid_cents?: number
           banner_badge?: string | null
           banner_subtitle?: string | null
           banner_title?: string | null
@@ -187,6 +190,7 @@ export type Database = {
           lead_id?: string | null
           notes_highlight_body?: string | null
           notes_highlight_title?: string | null
+          payments?: NonNullable<Json>
           project_title?: string | null
           recurring_note?: string | null
           rep_email?: string
@@ -201,6 +205,7 @@ export type Database = {
           validity_days?: number
         }
         Update: {
+          amount_paid_cents?: number
           banner_badge?: string | null
           banner_subtitle?: string | null
           banner_title?: string | null
@@ -221,6 +226,7 @@ export type Database = {
           lead_id?: string | null
           notes_highlight_body?: string | null
           notes_highlight_title?: string | null
+          payments?: NonNullable<Json>
           project_title?: string | null
           recurring_note?: string | null
           rep_email?: string

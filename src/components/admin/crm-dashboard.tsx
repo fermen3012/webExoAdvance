@@ -8,8 +8,11 @@ import { OutboundProspectsTab } from "./outbound-prospects-tab";
 import { ExoBrainHubTab } from "./exo-brain-hub-tab";
 import { LocalRadarTab } from "./local-radar-tab";
 import { DocumentsTab } from "./documents-tab";
-import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain, Compass, FileText } from "lucide-react";
+import { AdminPwaInstall } from "./admin-pwa-install";
+import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain, Compass, FileText, Menu, X } from "lucide-react";
 import { useAdminAuth } from "./admin-auth-guard";
+
+type CrmTabId = "brain" | "leads" | "radar" | "documents" | "services" | "outbound";
 
 interface CRMDashboardProps {
   onLogout?: () => void;
@@ -19,13 +22,34 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
   const { onLogout: contextOnLogout } = useAdminAuth();
   const handleLogout = propOnLogout || contextOnLogout;
 
-  const [activeTab, setActiveTab] = useState<"brain" | "leads" | "radar" | "documents" | "services" | "outbound">("leads");
+  const [activeTab, setActiveTab] = useState<CrmTabId>("leads");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [leads, setLeads] = useState<LeadWithInteractions[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState("all");
   const [selectedLead, setSelectedLead] = useState<LeadWithInteractions | null>(null);
+
+  const handleSelectTab = (tab: CrmTabId) => {
+    setActiveTab(tab);
+    setSelectedLead(null);
+    setIsSidebarOpen(false);
+  };
+
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsSidebarOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isSidebarOpen]);
 
   const loadLeads = useCallback(async () => {
     setIsLoading(true);
@@ -71,133 +95,260 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
     .filter((s): s is number => s !== null && s !== undefined);
   const avgScore = scores.length > 0 ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : 0;
 
+  const navItems: Array<{
+    id: CrmTabId;
+    label: string;
+    subtitle: string;
+    icon: React.ComponentType<{ className?: string }>;
+    badge?: string;
+    badgeTone?: "amber" | "emerald" | "cyan";
+  }> = [
+    {
+      id: "brain",
+      label: "EXO BRAIN Hub",
+      subtitle: "Company OS & Finance",
+      icon: Brain,
+      badge: "OS",
+      badgeTone: "amber",
+    },
+    {
+      id: "leads",
+      label: "Lead Pipeline",
+      subtitle: "Inbound & Clients",
+      icon: Users,
+      badge: String(totalLeads),
+      badgeTone: "cyan",
+    },
+    {
+      id: "radar",
+      label: "Local Radar",
+      subtitle: "Nearby Prospect Finder",
+      icon: Compass,
+      badge: "LIVE",
+      badgeTone: "emerald",
+    },
+    {
+      id: "documents",
+      label: "Quotes & Invoices",
+      subtitle: "Estimates & Billing",
+      icon: FileText,
+      badge: "PDF",
+      badgeTone: "amber",
+    },
+    {
+      id: "services",
+      label: "Services Catalog",
+      subtitle: "Core Products",
+      icon: Briefcase,
+    },
+    {
+      id: "outbound",
+      label: "Outbound AI",
+      subtitle: "EXO SALE Engine",
+      icon: Sparkles,
+      badge: "HITL",
+      badgeTone: "cyan",
+    },
+  ];
+
+  const activeNavItem = navItems.find((item) => item.id === activeTab) || navItems[1];
+
+  const getBadgeClasses = (tone?: "amber" | "emerald" | "cyan") => {
+    if (tone === "amber") return "bg-amber-500/20 text-amber-300 border-amber-400/40";
+    if (tone === "emerald") return "bg-emerald-500/20 text-emerald-300 border-emerald-400/40";
+    return "bg-[#00E5FF]/15 text-[#00E5FF] border-[#00E5FF]/40";
+  };
+
+  const renderSidebarNav = () => (
+    <div className="flex flex-col h-full">
+      {/* Sidebar Brand Header */}
+      <div className="px-5 py-5 border-b border-white/10 flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 text-[#00E5FF] font-mono text-[10px] tracking-widest uppercase">
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">EXO BRAIN // OS</span>
+          </div>
+          <p className="text-base font-black text-white font-sans tracking-tight mt-0.5 truncate">
+            Exo Advance CRM
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setIsSidebarOpen(false)}
+          aria-label="Close navigation menu"
+          className="lg:hidden w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
+
+      {/* Navigation Links */}
+      <nav aria-label="CRM Navigation" className="flex-1 overflow-y-auto px-3 py-4 space-y-1.5">
+        <p className="px-2.5 pb-1 text-[10px] font-mono uppercase tracking-widest text-slate-500">
+          Command Modules
+        </p>
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleSelectTab(item.id)}
+              className={`w-full min-h-[48px] px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-left border transition-colors duration-150 cursor-pointer ${
+                isActive
+                  ? "bg-[#1E3A8A]/80 border-[#00E5FF]/70 text-white shadow-[0_0_18px_rgba(0,229,255,0.18)]"
+                  : "bg-transparent border-transparent text-slate-300 hover:bg-white/5 hover:border-white/10 hover:text-white"
+              }`}
+            >
+              <div
+                className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
+                  isActive
+                    ? "bg-[#00E5FF]/15 border-[#00E5FF]/40 text-[#00E5FF]"
+                    : "bg-white/5 border-white/10 text-slate-400"
+                }`}
+              >
+                <Icon className="w-4 h-4" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider truncate">
+                    {item.label}
+                  </span>
+                  {item.badge && (
+                    <span
+                      className={`text-[9px] font-mono font-bold border px-1.5 py-0.5 rounded uppercase shrink-0 ${getBadgeClasses(
+                        item.badgeTone
+                      )}`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-400 truncate mt-0.5">{item.subtitle}</p>
+              </div>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Sidebar Footer */}
+      <div className="p-3 border-t border-white/10 space-y-2">
+        <AdminPwaInstall />
+
+        <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+          <span className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            Cloud DB Online
+          </span>
+          <span className="text-slate-500">v2.4</span>
+        </div>
+
+        {handleLogout && (
+          <button
+            onClick={handleLogout}
+            type="button"
+            className="w-full min-h-[44px] bg-red-950/40 hover:bg-red-900/60 border border-red-500/40 hover:border-red-500 text-red-300 px-3.5 py-2.5 rounded-xl font-mono text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors duration-150 cursor-pointer"
+          >
+            <LogOut className="w-4 h-4 text-red-400" />
+            <span>Sign Out</span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+
   return (
-    <div className="min-h-screen bg-[#0A0F1A] text-white pt-6 sm:pt-8 pb-20 px-3 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
-        
-        {/* Top Title & Quick Refresh / Logout Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
-          <div>
-            <div className="flex items-center gap-2 text-[#00E5FF] font-mono text-[10px] sm:text-xs tracking-widest uppercase mb-1">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>EXO ADVANCE // ENTERPRISE AI CRM ENGINE</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white font-sans tracking-tight">
-              Client Leads & AI Agent Center
-            </h1>
-          </div>
+    <div className="min-h-screen bg-[#0A0F1A] text-white flex">
+      {/* Desktop Fixed Left Sidebar */}
+      <aside className="hidden lg:flex lg:flex-col lg:w-72 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen bg-[#070B14] border-r border-white/10 print:hidden">
+        {renderSidebarNav()}
+      </aside>
 
-          <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
-            {activeTab === "leads" && (
-              <button
-                onClick={loadLeads}
-                disabled={isLoading}
-                className="flex-1 sm:flex-none bg-[#1E3A8A] hover:bg-[#1E3A8A]/80 border border-[#00E5FF] text-white px-3.5 sm:px-4 py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_0_15px_rgba(0,229,255,0.2)] active:scale-95"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00E5FF] ${isLoading ? "animate-spin" : ""}`} />
-                <span>Refresh Leads</span>
-              </button>
-            )}
+      {/* Mobile Slide-Out Sidebar Drawer */}
+      <div
+        className={`fixed inset-0 z-50 lg:hidden print:hidden transition-opacity duration-200 ease-out ${
+          isSidebarOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        aria-hidden={!isSidebarOpen}
+      >
+        <div
+          className="absolute inset-0 bg-black/75 backdrop-blur-xs"
+          onClick={() => setIsSidebarOpen(false)}
+        />
+        <aside
+          className={`relative w-72 max-w-[85vw] h-full bg-[#070B14] border-r border-white/15 shadow-2xl transition-transform duration-200 ease-out ${
+            isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          {renderSidebarNav()}
+        </aside>
+      </div>
 
-            {handleLogout && (
+      {/* Main Content Workspace */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Sticky Top Header Bar */}
+        <header className="sticky top-0 z-30 bg-[#0A0F1A]/90 backdrop-blur-md border-b border-white/10 px-3 sm:px-6 lg:px-8 py-3.5 print:hidden">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <button
-                onClick={handleLogout}
                 type="button"
-                className="flex-1 sm:flex-none bg-red-950/40 hover:bg-red-900/60 border border-red-500/40 hover:border-red-500 text-red-300 px-3.5 sm:px-4 py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer shadow-[0_0_15px_rgba(239,68,68,0.15)] active:scale-95"
+                onClick={() => setIsSidebarOpen(true)}
+                aria-label="Open navigation menu"
+                className="lg:hidden w-11 h-11 rounded-xl bg-[#1E3A8A]/40 hover:bg-[#1E3A8A]/70 border border-[#00E5FF]/40 flex items-center justify-center text-[#00E5FF] transition-colors cursor-pointer shrink-0 active:scale-95"
               >
-                <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-red-400" />
-                <span>Sign Out</span>
+                <Menu className="w-5 h-5" />
               </button>
-            )}
+
+              <div className="min-w-0">
+                <div className="hidden sm:flex items-center gap-2 text-[#00E5FF] font-mono text-[10px] tracking-widest uppercase">
+                  <span>EXO ADVANCE // ENTERPRISE AI CRM ENGINE</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <h1 className="text-lg sm:text-2xl font-black text-white font-sans tracking-tight truncate">
+                    {activeNavItem.label}
+                  </h1>
+                  {activeNavItem.badge && (
+                    <span
+                      className={`text-[10px] font-mono font-bold border px-2 py-0.5 rounded uppercase shrink-0 ${getBadgeClasses(
+                        activeNavItem.badgeTone
+                      )}`}
+                    >
+                      {activeNavItem.badge}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {activeTab === "leads" && (
+                <button
+                  onClick={loadLeads}
+                  disabled={isLoading}
+                  className="bg-[#1E3A8A] hover:bg-[#1E3A8A]/80 border border-[#00E5FF] text-white px-3 sm:px-4 py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-[0_0_15px_rgba(0,229,255,0.2)] active:scale-95"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00E5FF] ${isLoading ? "animate-spin" : ""}`} />
+                  <span className="hidden sm:inline">Refresh Leads</span>
+                </button>
+              )}
+
+              {activeTab !== "documents" && (
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab("documents")}
+                  className="bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 px-3 sm:px-3.5 py-2.5 rounded-xl font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer active:scale-95"
+                >
+                  <FileText className="w-3.5 h-3.5 text-amber-300" />
+                  <span className="hidden sm:inline">Quotes</span>
+                </button>
+              )}
+            </div>
           </div>
-        </div>
+        </header>
 
-        {/* CRM Main Navigation Tabs */}
-        <div className="flex items-center gap-2 border-b border-white/10 pb-2 overflow-x-auto">
-          <button
-            onClick={() => setActiveTab("brain")}
-            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border shrink-0 ${
-              activeTab === "brain"
-                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
-                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
-            }`}
-          >
-            <Brain className={`w-4 h-4 ${activeTab === "brain" ? "text-[#00E5FF]" : "text-slate-400"}`} />
-            <span>EXO BRAIN Hub</span>
-            <span className="text-[9px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded uppercase">
-              OS
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("leads")}
-            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border shrink-0 ${
-              activeTab === "leads"
-                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
-                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
-            }`}
-          >
-            <Users className={`w-4 h-4 ${activeTab === "leads" ? "text-[#00E5FF]" : "text-slate-400"}`} />
-            <span>Lead Pipeline ({totalLeads})</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("radar")}
-            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border shrink-0 ${
-              activeTab === "radar"
-                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
-                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
-            }`}
-          >
-            <Compass className={`w-4 h-4 ${activeTab === "radar" ? "text-[#00E5FF]" : "text-slate-400"}`} />
-            <span>Local Radar</span>
-            <span className="text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 px-1.5 py-0.5 rounded uppercase">
-              LIVE
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("documents")}
-            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border shrink-0 ${
-              activeTab === "documents"
-                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
-                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
-            }`}
-          >
-            <FileText className={`w-4 h-4 ${activeTab === "documents" ? "text-[#00E5FF]" : "text-slate-400"}`} />
-            <span>Quotes &amp; Invoices</span>
-            <span className="text-[9px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 px-1.5 py-0.5 rounded uppercase">
-              PDF
-            </span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("services")}
-            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border ${
-              activeTab === "services"
-                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
-                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
-            }`}
-          >
-            <Briefcase className={`w-4 h-4 ${activeTab === "services" ? "text-[#00E5FF]" : "text-slate-400"}`} />
-            <span>Services & Product Catalog</span>
-          </button>
-
-          <button
-            onClick={() => setActiveTab("outbound")}
-            className={`px-5 py-3 rounded-2xl font-mono text-xs font-bold uppercase tracking-wider flex items-center gap-2.5 transition-all cursor-pointer border ${
-              activeTab === "outbound"
-                ? "bg-[#1E3A8A] border-[#00E5FF] text-white shadow-[0_0_20px_rgba(0,229,255,0.25)]"
-                : "bg-[#0A0F1A]/80 border-white/10 text-slate-400 hover:text-white hover:border-white/20"
-            }`}
-          >
-            <Sparkles className={`w-4 h-4 ${activeTab === "outbound" ? "text-[#00E5FF]" : "text-slate-400"}`} />
-            <span>Outbound AI (EXO SALE)</span>
-            <span className="text-[9px] font-mono font-bold bg-[#00E5FF]/20 text-[#00E5FF] border border-[#00E5FF]/40 px-1.5 py-0.5 rounded uppercase">
-              HITL
-            </span>
-          </button>
-        </div>
+        <main className="flex-1 pt-5 sm:pt-7 pb-20 px-3 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto space-y-6 sm:space-y-8">
 
         {/* Tab 1: Leads View (Normal full view or inline Lead Detail view) */}
         {activeTab === "leads" && selectedLead ? (
@@ -538,6 +689,8 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
           <OutboundProspectsTab />
         )}
 
+          </div>
+        </main>
       </div>
     </div>
   );
