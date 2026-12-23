@@ -11,6 +11,7 @@ import {
 import {
   ArrowLeft,
   Printer,
+  Download,
   Check,
   Zap,
   Pin,
@@ -21,6 +22,7 @@ import {
   DollarSign,
   Loader2,
 } from "lucide-react";
+import { downloadDocumentPdf } from "@/lib/pdf/generate-document-pdf";
 
 interface DocumentPdfPreviewProps {
   doc: BrainDocumentRow;
@@ -63,6 +65,7 @@ export function DocumentPdfPreview({
 
   const [pdfLang, setPdfLang] = useState<"en" | "es">(detectedEs ? "es" : "en");
   const isEs = pdfLang === "es";
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState(false);
 
   // Partial payment inline panel state (invoices only)
   const [showPaymentForm, setShowPaymentForm] = useState(false);
@@ -90,6 +93,15 @@ export function DocumentPdfPreview({
       : doc.amount_paid_cents || 0;
   const balanceDueCents = Math.max(0, totalCents - amountPaidCents);
   const hasPartialPayments = !isQuote && (payments.length > 0 || amountPaidCents > 0);
+
+  const handleDownloadPdf = async () => {
+    setIsDownloadingPdf(true);
+    try {
+      await downloadDocumentPdf(doc, pdfLang);
+    } finally {
+      setIsDownloadingPdf(false);
+    }
+  };
 
   const handlePrintPdf = () => {
     window.print();
@@ -191,11 +203,30 @@ export function DocumentPdfPreview({
 
             <button
               type="button"
+              onClick={handleDownloadPdf}
+              disabled={isDownloadingPdf}
+              className="px-5 py-2.5 rounded-xl bg-[#00E5FF] hover:bg-[#00E5FF]/90 text-[#050811] text-xs font-mono font-black uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(0,229,255,0.3)] disabled:opacity-60"
+            >
+              {isDownloadingPdf ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Download className="w-4 h-4" />
+              )}
+              <span>
+                {isDownloadingPdf
+                  ? "Generando PDF..."
+                  : `Descargar PDF (${pdfLang.toUpperCase()})`}
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={handlePrintPdf}
-              className="px-5 py-2.5 rounded-xl bg-[#00E5FF] hover:bg-[#00E5FF]/90 text-[#050811] text-xs font-mono font-black uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-[0_0_20px_rgba(0,229,255,0.3)]"
+              className="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white text-xs font-mono font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+              title="Imprimir en impresora"
             >
               <Printer className="w-4 h-4" />
-              <span>Descargar PDF ({pdfLang.toUpperCase()})</span>
+              <span className="hidden sm:inline">Imprimir</span>
             </button>
           </div>
         </div>
