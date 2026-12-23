@@ -1,7 +1,7 @@
 {
   "project": "website-exoadvance",
   "domain": "Plataforma website exoadvance",
-  "updated_at": "2026-12-19T02:13:00.000Z",
+  "updated_at": "2026-12-23T14:28:40.000Z",
   "active_version": "1.2.0",
   "milestones": [
     {
@@ -147,6 +147,12 @@
       "description": "PWA Instalable Exclusiva para /admin/leads (Aislada del Sitio Público)",
       "status": "COMPLETED",
       "verification": "Manifest public/admin/manifest.webmanifest (start_url /admin/leads, scope /admin/), Service Worker public/admin/sw.js aislado a /admin/, iconos 192/512/180 en public/admin/, layout src/app/admin/layout.tsx sin tocar layout raíz, botón instalar en CRMDashboard y QA Gate PASS"
+    },
+    {
+      "id": "M25",
+      "description": "Optimización de Impresión PDF en 1 Página Carta y Diseño Ahorrador de Tinta (Sin Fondos Sólidos)",
+      "status": "COMPLETED",
+      "verification": "Eliminación de bloques oscuros sólidos en banner y footer, reemplazo por bordes limpios sobre fondo blanco, grid forzado a 2 y 12 columnas en @media print para impresión móvil en 1 sola hoja Letter y QA Gate PASS"
     }
   ],
   "in_progress": [],

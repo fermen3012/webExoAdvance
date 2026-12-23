@@ -343,9 +343,16 @@ export function DocumentPdfPreview({
         )}
       </div>
 
-      {/* Print CSS — isolates ONLY the white paper document on Letter sheet */}
+      {/* Print CSS — isolates ONLY the white paper document on 1 crisp Letter sheet */}
       <style>{`
         @media print {
+          html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            height: auto !important;
+            background: #FFFFFF !important;
+            overflow: visible !important;
+          }
           body * {
             visibility: hidden !important;
           }
@@ -354,18 +361,55 @@ export function DocumentPdfPreview({
             visibility: visible !important;
           }
           #exo-printable-document {
-            position: fixed !important;
+            position: absolute !important;
             left: 0 !important;
             top: 0 !important;
             width: 100% !important;
+            max-width: none !important;
             margin: 0 !important;
-            padding: 18px 24px !important;
+            padding: 8px 12px !important;
             box-shadow: none !important;
             border: none !important;
             border-radius: 0 !important;
             background: #FFFFFF !important;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
+          }
+          #exo-printable-document .exo-print-grid-2 {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+          }
+          #exo-printable-document .exo-print-grid-12 {
+            display: grid !important;
+            grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+          }
+          #exo-printable-document .exo-print-col-7 {
+            grid-column: span 7 / span 7 !important;
+          }
+          #exo-printable-document .exo-print-col-5 {
+            grid-column: span 5 / span 5 !important;
+          }
+          #exo-printable-document .exo-print-section {
+            margin-top: 10px !important;
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
+          }
+          #exo-printable-document .exo-print-compact-p {
+            padding: 10px 12px !important;
+          }
+          #exo-printable-document .exo-print-signatures {
+            margin-top: 18px !important;
+            padding-top: 4px !important;
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
+          }
+          #exo-printable-document .exo-print-footer {
+            margin-top: 12px !important;
+            padding-top: 8px !important;
+            break-inside: avoid !important;
+            page-break-inside: avoid !important;
           }
           @page {
             size: letter portrait;
@@ -374,26 +418,26 @@ export function DocumentPdfPreview({
         }
       `}</style>
 
-      {/* Executive Light-Theme Document Canvas (Matches Reference PDF) */}
+      {/* Executive Ink-Saving Document Canvas */}
       <div className="overflow-x-auto pb-4">
         <div
           id="exo-printable-document"
-          className="mx-auto w-full max-w-[850px] bg-white text-[#0F172A] rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.65)] border border-slate-200 p-7 sm:p-10 font-sans"
+          className="mx-auto w-full max-w-[850px] bg-white text-[#0F172A] rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.65)] border border-slate-200 p-6 sm:p-8 font-sans"
           style={{ WebkitPrintColorAdjust: "exact", printColorAdjust: "exact" }}
         >
           {/* 1. HEADER */}
-          <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
-            <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b-2 border-slate-900">
+            <div className="flex items-center gap-3.5">
               <img
                 src="/exo-logo-transparent.png"
                 alt="Exo Advance LLC"
-                className="w-14 h-14 object-contain shrink-0"
+                className="w-12 h-12 object-contain shrink-0"
               />
-              <div className="border-l-2 border-slate-200 pl-4">
-                <div className="text-2xl font-black tracking-tight text-[#0B162C] leading-none">
+              <div className="border-l-2 border-slate-200 pl-3.5">
+                <div className="text-xl sm:text-2xl font-black tracking-tight text-[#0B162C] leading-none">
                   EXO <span className="text-[#2563EB]">ADVANCE</span>
                 </div>
-                <div className="text-[10px] font-bold tracking-[0.14em] text-slate-500 uppercase mt-1.5">
+                <div className="text-[9px] font-bold tracking-[0.14em] text-slate-500 uppercase mt-1">
                   {isEs
                     ? "SOLUCIONES DIGITALES • WEB, CLOUD Y TECNOLOGÍA"
                     : "DIGITAL SOLUTIONS • WEB, CLOUD & RESTAURANT TECH"}
@@ -403,10 +447,10 @@ export function DocumentPdfPreview({
 
             <div className="text-right ml-auto">
               <span
-                className={`inline-block px-3.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border ${
+                className={`inline-block px-3 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-white border ${
                   isQuote
-                    ? "bg-blue-50 text-[#2563EB] border-blue-200"
-                    : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    ? "text-[#2563EB] border-[#2563EB]"
+                    : "text-emerald-700 border-emerald-600"
                 }`}
               >
                 {isQuote
@@ -417,69 +461,69 @@ export function DocumentPdfPreview({
                   ? "FACTURA OFICIAL"
                   : "OFFICIAL INVOICE"}
               </span>
-              <div className="text-2xl font-black text-[#0B162C] tracking-tight mt-2">
+              <div className="text-xl sm:text-2xl font-black text-[#0B162C] tracking-tight mt-1">
                 {doc.doc_number}
               </div>
-              <div className="text-xs text-slate-500 mt-0.5">
+              <div className="text-[11px] text-slate-600 mt-0.5">
                 {isEs ? "Fecha de Emisión:" : "Issue Date:"} {formatLongDate(doc.issue_date, isEs)}
               </div>
             </div>
           </div>
 
           {/* 2. ISSUED BY / PREPARED FOR */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5">
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+          <div className="exo-print-section exo-print-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4">
+            <div className="exo-print-compact-p rounded-xl border border-slate-300 bg-white p-3.5">
               <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#2563EB] mb-1">
                 {isEs ? "EMITIDO POR" : "ISSUED BY"}
               </div>
-              <div className="text-base font-extrabold text-[#0B162C]">
+              <div className="text-sm font-extrabold text-[#0B162C]">
                 Exo Advance LLC
               </div>
-              <div className="text-xs text-slate-600 mt-1.5 space-y-0.5 leading-relaxed">
+              <div className="text-[11px] text-slate-700 mt-1 space-y-0.5 leading-snug">
                 <p>
-                  <strong className="text-slate-800">{isEs ? "Representante:" : "Representative:"}</strong> {doc.rep_name}
+                  <strong className="text-slate-900">{isEs ? "Representante:" : "Representative:"}</strong> {doc.rep_name}
                 </p>
                 <p>
-                  <strong className="text-slate-800">{isEs ? "Teléfono / WhatsApp:" : "Phone / WhatsApp:"}</strong> {doc.rep_phone}
+                  <strong className="text-slate-900">{isEs ? "Teléfono / WhatsApp:" : "Phone / WhatsApp:"}</strong> {doc.rep_phone}
                 </p>
                 <p>
-                  <strong className="text-slate-800">Email:</strong> {doc.rep_email}
+                  <strong className="text-slate-900">Email:</strong> {doc.rep_email}
                 </p>
                 <p>
-                  <strong className="text-slate-800">{isEs ? "Ubicación:" : "Location:"}</strong> {doc.rep_location}
+                  <strong className="text-slate-900">{isEs ? "Ubicación:" : "Location:"}</strong> {doc.rep_location}
                 </p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div className="exo-print-compact-p rounded-xl border border-slate-300 bg-white p-3.5">
               <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#2563EB] mb-1">
                 {isQuote ? (isEs ? "PREPARADO PARA" : "PREPARED FOR") : isEs ? "FACTURADO A" : "BILLED TO"}
               </div>
-              <div className="text-base font-extrabold text-[#0B162C]">
+              <div className="text-sm font-extrabold text-[#0B162C]">
                 {doc.client_name}
               </div>
-              <div className="text-xs text-slate-600 mt-1.5 space-y-0.5 leading-relaxed">
+              <div className="text-[11px] text-slate-700 mt-1 space-y-0.5 leading-snug">
                 {doc.project_title && (
                   <p>
-                    <strong className="text-slate-800">{isEs ? "Proyecto:" : "Project:"}</strong> {doc.project_title}
+                    <strong className="text-slate-900">{isEs ? "Proyecto:" : "Project:"}</strong> {doc.project_title}
                   </p>
                 )}
                 {doc.client_email && (
                   <p>
-                    <strong className="text-slate-800">Email:</strong> {doc.client_email}
+                    <strong className="text-slate-900">Email:</strong> {doc.client_email}
                   </p>
                 )}
                 {doc.client_phone && (
                   <p>
-                    <strong className="text-slate-800">{isEs ? "Teléfono:" : "Phone:"}</strong> {doc.client_phone}
+                    <strong className="text-slate-900">{isEs ? "Teléfono:" : "Phone:"}</strong> {doc.client_phone}
                   </p>
                 )}
                 <p>
-                  <strong className="text-slate-800">{isEs ? "Modalidad:" : "Delivery Model:"}</strong>{" "}
+                  <strong className="text-slate-900">{isEs ? "Modalidad:" : "Delivery Model:"}</strong>{" "}
                   {doc.delivery_model || (isEs ? "Desarrollo Llave en Mano" : "Turnkey Implementation")}
                 </p>
                 <p>
-                  <strong className="text-slate-800">
+                  <strong className="text-slate-900">
                     {isQuote
                       ? isEs
                         ? "Vigencia de Cotización:"
@@ -495,48 +539,48 @@ export function DocumentPdfPreview({
                     : formatLongDate(doc.due_date || doc.issue_date, isEs)}
                 </p>
                 <p>
-                  <strong className="text-slate-800">{isEs ? "Moneda:" : "Currency:"}</strong>{" "}
+                  <strong className="text-slate-900">{isEs ? "Moneda:" : "Currency:"}</strong>{" "}
                   {isEs ? `Dólares Estadounidenses (${doc.currency})` : `United States Dollars (${doc.currency})`}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* 3. DARK NAVY PROPOSAL BANNER */}
-          <div className="mt-5 rounded-xl bg-[#0F172A] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          {/* 3. INK-SAVING PROPOSAL BANNER (Outline + Left Accent Bar, NO heavy solid fill) */}
+          <div className="exo-print-section exo-print-compact-p mt-4 rounded-xl bg-white border border-slate-300 border-l-4 border-l-[#2563EB] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
             <div className="max-w-lg">
-              <div className="text-sm font-extrabold text-white">
+              <div className="text-sm font-extrabold text-[#0B162C]">
                 {doc.banner_title || `${doc.project_title || "Services"} Proposal`}
               </div>
               {doc.banner_subtitle && (
-                <div className="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                <div className="text-[11px] text-slate-600 mt-0.5 leading-snug">
                   {doc.banner_subtitle}
                 </div>
               )}
             </div>
             {doc.banner_badge && (
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[11px] font-bold text-amber-300 bg-amber-500/10 border border-amber-400/50 shrink-0">
-                <Zap className="w-3.5 h-3.5 text-amber-300" />
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold text-[#0B162C] bg-white border border-slate-300 shrink-0">
+                <Zap className="w-3 h-3 text-[#2563EB]" />
                 {doc.banner_badge}
               </span>
             )}
           </div>
 
-          {/* 4. SERVICES TABLE */}
-          <div className="mt-5 rounded-xl border border-slate-200 overflow-hidden">
+          {/* 4. SERVICES TABLE (Ink-Saving White Header + Crisp Dividers) */}
+          <div className="exo-print-section mt-4 rounded-xl border border-slate-300 overflow-hidden bg-white">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-600">
-                  <th className="py-2.5 px-3 w-12 text-center">#</th>
-                  <th className="py-2.5 px-3">
+                <tr className="bg-white border-b-2 border-slate-300 text-[10px] font-extrabold uppercase tracking-wider text-slate-700">
+                  <th className="py-2 px-2.5 w-10 text-center">#</th>
+                  <th className="py-2 px-2.5">
                     {isEs ? "CONCEPTO Y ALCANCE DEL SERVICIO" : "SERVICE DESCRIPTION & SCOPE"}
                   </th>
-                  <th className="py-2.5 px-3 w-20 text-center">{isEs ? "CANT." : "QTY"}</th>
-                  <th className="py-2.5 px-3 w-28 text-right">{isEs ? "PRECIO UNIT." : "UNIT PRICE"}</th>
-                  <th className="py-2.5 px-3 w-28 text-right">SUBTOTAL</th>
+                  <th className="py-2 px-2.5 w-16 text-center">{isEs ? "CANT." : "QTY"}</th>
+                  <th className="py-2 px-2.5 w-24 text-right">{isEs ? "PRECIO UNIT." : "UNIT PRICE"}</th>
+                  <th className="py-2 px-2.5 w-24 text-right">SUBTOTAL</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-200">
                 {items.map((item, idx) => {
                   const num = String(idx + 1).padStart(2, "0");
                   const rowSubtotalCents =
@@ -544,32 +588,32 @@ export function DocumentPdfPreview({
                     (Number(item.qty) || 1);
                   return (
                     <tr key={idx} className="align-top">
-                      <td className="py-4 px-3 text-center">
-                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-blue-50 text-[#2563EB] font-extrabold text-[11px]">
+                      <td className="py-3 px-2.5 text-center">
+                        <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-white border border-blue-300 text-[#2563EB] font-extrabold text-[10px]">
                           {num}
                         </span>
                       </td>
-                      <td className="py-4 px-3">
-                        <div className="text-sm font-extrabold text-[#0B162C]">
+                      <td className="py-3 px-2.5">
+                        <div className="text-xs sm:text-sm font-extrabold text-[#0B162C]">
                           {item.title}
                         </div>
                         {item.description && (
-                          <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                          <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
                             {item.description}
                           </p>
                         )}
                         {item.highlightNote && (
-                          <div className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-bold">
-                            <Pin className="w-3 h-3 text-amber-600" />
+                          <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-400 text-amber-800 text-[10px] font-bold">
+                            <Pin className="w-2.5 h-2.5 text-amber-600" />
                             <span>{item.highlightNote}</span>
                           </div>
                         )}
                         {item.tags && item.tags.length > 0 && (
-                          <div className="mt-2 flex flex-wrap gap-1.5">
+                          <div className="mt-1.5 flex flex-wrap gap-1">
                             {item.tags.map((tag, ti) => (
                               <span
                                 key={ti}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-slate-300 text-slate-700 text-[9.5px] font-semibold"
                               >
                                 <Check className="w-2.5 h-2.5 text-[#2563EB]" />
                                 {tag}
@@ -578,23 +622,23 @@ export function DocumentPdfPreview({
                           </div>
                         )}
                       </td>
-                      <td className="py-4 px-3 text-center">
-                        <div className="text-sm font-bold text-[#0B162C]">{item.qty}</div>
+                      <td className="py-3 px-2.5 text-center">
+                        <div className="text-xs sm:text-sm font-bold text-[#0B162C]">{item.qty}</div>
                         {item.unitLabel && (
-                          <div className="text-[10px] text-slate-500">{item.unitLabel}</div>
+                          <div className="text-[9.5px] text-slate-500">{item.unitLabel}</div>
                         )}
                       </td>
-                      <td className="py-4 px-3 text-right">
-                        <div className="text-sm font-semibold text-slate-800">
+                      <td className="py-3 px-2.5 text-right">
+                        <div className="text-xs sm:text-sm font-semibold text-slate-800">
                           {formatUSD(Math.round((Number(item.unitPriceDollars) || 0) * 100))}
                         </div>
                         {item.unitLabel && (
-                          <div className="text-[10px] text-slate-500">
+                          <div className="text-[9.5px] text-slate-500">
                             {item.unitLabel.toLowerCase()}
                           </div>
                         )}
                       </td>
-                      <td className="py-4 px-3 text-right text-sm font-extrabold text-[#0B162C]">
+                      <td className="py-3 px-2.5 text-right text-xs sm:text-sm font-extrabold text-[#0B162C]">
                         {formatUSD(rowSubtotalCents)}
                       </td>
                     </tr>
@@ -604,19 +648,19 @@ export function DocumentPdfPreview({
             </table>
           </div>
 
-          {/* 5. NOTES + TOTAL SUMMARY */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-5">
+          {/* 5. NOTES + TOTAL SUMMARY (Forced 12-col side-by-side on print!) */}
+          <div className="exo-print-section exo-print-grid-12 grid grid-cols-1 md:grid-cols-12 gap-3.5 mt-4">
             {/* Left: Notes & Commercial Terms */}
-            <div className="md:col-span-7 rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-2.5">
-              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-800">
+            <div className="exo-print-col-7 exo-print-compact-p md:col-span-7 rounded-xl border border-slate-300 bg-white p-3.5 space-y-2">
+              <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-900">
                 {isEs ? "CONDICIONES COMERCIALES Y GARANTÍA EXO ADVANCE" : "IMPORTANT NOTES & COMMERCIAL TERMS"}
               </div>
 
               {doc.notes_highlight_body && (
-                <div className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-[11px] text-amber-900 leading-relaxed">
+                <div className="rounded-lg bg-white border border-amber-300 border-l-4 border-l-amber-500 p-2.5 text-[10.5px] text-slate-800 leading-snug">
                   {doc.notes_highlight_title && (
-                    <strong className="inline-flex items-center gap-1 mr-1 text-amber-950">
-                      <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
+                    <strong className="inline-flex items-center gap-1 mr-1 text-slate-950">
+                      <Star className="w-3 h-3 text-amber-500" />
                       {doc.notes_highlight_title}:
                     </strong>
                   )}
@@ -624,10 +668,10 @@ export function DocumentPdfPreview({
                 </div>
               )}
 
-              <ul className="space-y-1.5">
+              <ul className="space-y-1">
                 {terms.map((term, i) => (
-                  <li key={i} className="flex items-start gap-2 text-[11px] text-slate-600 leading-snug">
-                    <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                  <li key={i} className="flex items-start gap-1.5 text-[10.5px] text-slate-700 leading-snug">
+                    <Check className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" />
                     <span>{term}</span>
                   </li>
                 ))}
@@ -635,8 +679,8 @@ export function DocumentPdfPreview({
             </div>
 
             {/* Right: Totals Card */}
-            <div className="md:col-span-5 rounded-xl border border-slate-200 bg-white p-4 flex flex-col justify-between">
-              <div className="space-y-2 text-xs">
+            <div className="exo-print-col-5 exo-print-compact-p md:col-span-5 rounded-xl border border-slate-300 bg-white p-3.5 flex flex-col justify-between">
+              <div className="space-y-1.5 text-[11px]">
                 {items.map((item, idx) => {
                   const rowCents =
                     Math.round((Number(item.unitPriceDollars) || 0) * 100) *
@@ -653,7 +697,7 @@ export function DocumentPdfPreview({
                     </div>
                   );
                 })}
-                <div className="flex items-center justify-between gap-2 text-slate-600 pt-1">
+                <div className="flex items-center justify-between gap-2 text-slate-600 pt-0.5">
                   <span>{isEs ? "Impuestos / Cargos Adicionales" : "Taxes / Additional Fees"}</span>
                   <span className="font-semibold text-[#0B162C]">
                     {formatUSD(doc.tax_cents || 0)} {doc.currency}
@@ -661,9 +705,9 @@ export function DocumentPdfPreview({
                 </div>
               </div>
 
-              <div className="mt-5 pt-3.5 border-t-2 border-slate-900">
+              <div className="mt-3 pt-2.5 border-t-2 border-slate-900">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900">
+                  <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-900">
                     {isQuote
                       ? isEs
                         ? "TOTAL INVERSIÓN"
@@ -680,8 +724,8 @@ export function DocumentPdfPreview({
                     <span
                       className={`${
                         hasPartialPayments
-                          ? "text-lg font-extrabold text-[#0B162C]"
-                          : "text-2xl sm:text-3xl font-black text-[#2563EB]"
+                          ? "text-base font-extrabold text-[#0B162C]"
+                          : "text-xl sm:text-2xl font-black text-[#2563EB]"
                       } tracking-tight`}
                     >
                       {formatUSD(totalCents)}
@@ -693,13 +737,13 @@ export function DocumentPdfPreview({
                 </div>
 
                 {hasPartialPayments && (
-                  <div className="mt-3 pt-2.5 border-t border-slate-200 space-y-1.5 text-xs">
+                  <div className="mt-2 pt-2 border-t border-slate-200 space-y-1 text-[11px]">
                     {payments.map((p) => (
                       <div
                         key={p.id}
                         className="flex items-center justify-between gap-2 text-emerald-700"
                       >
-                        <span className="truncate text-[11px]">
+                        <span className="truncate text-[10px]">
                           {isEs ? "Abono" : "Payment"} ({p.method} · {p.date}
                           {p.note ? ` — ${p.note}` : ""})
                         </span>
@@ -708,14 +752,14 @@ export function DocumentPdfPreview({
                         </span>
                       </div>
                     ))}
-                    <div className="flex items-center justify-between gap-2 text-emerald-700 font-bold pt-1 border-t border-dashed border-slate-200">
+                    <div className="flex items-center justify-between gap-2 text-emerald-700 font-bold pt-1 border-t border-dashed border-slate-300">
                       <span>{isEs ? "Total Abonado" : "Total Paid"}</span>
                       <span>
                         -{formatUSD(amountPaidCents)} {doc.currency}
                       </span>
                     </div>
-                    <div className="flex items-baseline justify-between gap-2 pt-2 border-t-2 border-slate-900">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900">
+                    <div className="flex items-baseline justify-between gap-2 pt-1.5 border-t-2 border-slate-900">
+                      <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-900">
                         {balanceDueCents === 0
                           ? isEs
                             ? "SALDO PAGADO"
@@ -726,7 +770,7 @@ export function DocumentPdfPreview({
                       </span>
                       <div className="text-right">
                         <span
-                          className={`text-2xl sm:text-3xl font-black tracking-tight ${
+                          className={`text-xl sm:text-2xl font-black tracking-tight ${
                             balanceDueCents === 0 ? "text-emerald-600" : "text-[#2563EB]"
                           }`}
                         >
@@ -741,7 +785,7 @@ export function DocumentPdfPreview({
                 )}
 
                 {doc.recurring_note && (
-                  <p className="text-[10px] font-bold italic text-red-600 text-right mt-2">
+                  <p className="text-[9.5px] font-bold italic text-red-600 text-right mt-1.5">
                     {doc.recurring_note}
                   </p>
                 )}
@@ -750,21 +794,21 @@ export function DocumentPdfPreview({
           </div>
 
           {/* 6. SIGNATURES */}
-          <div className="grid grid-cols-2 gap-8 mt-8 pt-4">
+          <div className="exo-print-signatures grid grid-cols-2 gap-8 mt-6 pt-3">
             <div>
-              <div className="text-sm font-bold text-[#0B162C] pb-1.5 border-b border-slate-300">
+              <div className="text-xs sm:text-sm font-bold text-[#0B162C] pb-1 border-b border-slate-400">
                 {doc.rep_name} — Exo Advance
               </div>
-              <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-wider text-slate-500 mt-1.5">
+              <div className="flex items-center justify-between text-[8.5px] font-bold uppercase tracking-wider text-slate-500 mt-1">
                 <span>{isEs ? "EMITIDO POR EXO ADVANCE" : "ISSUED BY EXO ADVANCE"}</span>
                 <span>{isEs ? "AUTORIZADO" : "AUTHORIZED"}</span>
               </div>
             </div>
             <div>
-              <div className="text-sm font-bold text-transparent select-none pb-1.5 border-b border-slate-300">
+              <div className="text-xs sm:text-sm font-bold text-transparent select-none pb-1 border-b border-slate-400">
                 _
               </div>
-              <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-wider text-slate-500 mt-1.5">
+              <div className="flex items-center justify-between text-[8.5px] font-bold uppercase tracking-wider text-slate-500 mt-1">
                 <span>
                   {isEs ? "ACEPTACIÓN DEL CLIENTE" : "CLIENT ACCEPTANCE"} ({doc.client_name.toUpperCase()})
                 </span>
@@ -773,29 +817,25 @@ export function DocumentPdfPreview({
             </div>
           </div>
 
-          {/* 7. DARK NAVY FOOTER */}
-          <div className="mt-6 rounded-xl bg-[#0F172A] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+          {/* 7. INK-SAVING CLEAN FOOTER (No solid dark fill) */}
+          <div className="exo-print-footer mt-5 pt-3 border-t-2 border-slate-900 bg-white text-[#0F172A] flex flex-wrap items-center justify-between gap-2.5">
             <div>
-              <div className="text-xs font-extrabold text-amber-400">
+              <div className="text-[11px] font-extrabold text-[#0B162C]">
                 {isEs
                   ? "Exo Advance — Tecnología Digital y Soluciones para Negocios"
                   : "Exo Advance — Digital Technology & Restaurant Solutions"}
               </div>
-              <div className="text-[10px] text-slate-300 mt-0.5">
+              <div className="text-[10px] text-slate-600 mt-0.5">
                 {isEs
                   ? "¿Listo para comenzar? Llámanos o escríbenos por WhatsApp para iniciar tu proyecto hoy."
                   : "Ready to get started? Call or message us directly on WhatsApp to launch your project today."}
               </div>
             </div>
             <div className="text-right">
-              <div className="text-xs font-extrabold text-white inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                {doc.rep_phone}
+              <div className="text-[11px] font-extrabold text-[#0B162C]">
+                {doc.rep_phone} • <span className="text-[#2563EB]">{doc.rep_email}</span>
               </div>
-              <div className="text-[10px] text-amber-300 font-semibold">
-                {doc.rep_email}
-              </div>
-              <div className="text-[9px] text-slate-400 uppercase tracking-wider mt-0.5">
+              <div className="text-[9px] text-slate-500 uppercase tracking-wider mt-0.5">
                 {isEs ? "CONTACTO DIRECTO:" : "DIRECT CONTACT:"} {doc.rep_name.toUpperCase()} • {doc.rep_location.toUpperCase()}
               </div>
             </div>
