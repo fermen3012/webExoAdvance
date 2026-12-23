@@ -546,8 +546,8 @@ export function DocumentPdfPreview({
             </div>
           </div>
 
-          {/* 3. INK-SAVING PROPOSAL BANNER (Outline + Left Accent Bar, NO heavy solid fill) */}
-          <div className="exo-print-section exo-print-compact-p mt-4 rounded-xl bg-white border border-slate-300 border-l-4 border-l-[#2563EB] px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+          {/* 3. INK-SAVING PROPOSAL BANNER (Clean full border, NO heavy solid fill) */}
+          <div className="exo-print-section exo-print-compact-p mt-4 rounded-xl bg-white border border-slate-300 px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
             <div className="max-w-lg">
               <div className="text-sm font-extrabold text-[#0B162C]">
                 {doc.banner_title || `${doc.project_title || "Services"} Proposal`}
@@ -657,7 +657,7 @@ export function DocumentPdfPreview({
               </div>
 
               {doc.notes_highlight_body && (
-                <div className="rounded-lg bg-white border border-amber-300 border-l-4 border-l-amber-500 p-2.5 text-[10.5px] text-slate-800 leading-snug">
+                <div className="rounded-lg bg-white border border-amber-300 p-2.5 text-[10.5px] text-slate-800 leading-snug">
                   {doc.notes_highlight_title && (
                     <strong className="inline-flex items-center gap-1 mr-1 text-slate-950">
                       <Star className="w-3 h-3 text-amber-500" />
