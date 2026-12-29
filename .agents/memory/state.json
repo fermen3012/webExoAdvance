@@ -1,7 +1,7 @@
 {
   "project": "website-exoadvance",
   "domain": "Plataforma website exoadvance",
-  "updated_at": "2026-12-23T15:07:30.000Z",
+  "updated_at": "2026-12-29T23:23:10.000Z",
   "active_version": "1.2.0",
   "milestones": [
     {
@@ -158,7 +158,13 @@
       "id": "M26",
       "description": "Descarga Directa de Archivo PDF Vectorial (1 Clic sin Diálogo de Impresión) con jsPDF",
       "status": "COMPLETED",
-      "verification": "Dependencia jspdf instalada, generador src/lib/pdf/generate-document-pdf.ts en formato Letter 1 página ahorrador de tinta con soporte EN/ES y pagos parciales, botón Descargar PDF directo separado de Imprimir en DocumentPdfPreview y QA Gate PASS"
+      "verification": "Dependencia jspdf instalada, generador src/lib/pdf/generate-document-pdf.ts blindado a 1 sola hoja Letter (firmas/footer anclados a pageH-19, sin addPage), ahorrador de tinta, soporte EN/ES y pagos parciales, QA Gate PASS y push a origin/main (commit 896eb51)"
+    },
+    {
+      "id": "M27",
+      "description": "Actualización de Pestaña /orderpoint: Reposicionamiento Real como Herramienta de Control, Kiosko, Comandas a Cocina e Integración API con Toast y Clover (No POS)",
+      "status": "COMPLETED",
+      "verification": "src/app/orderpoint/page.tsx y orderpoint-calculator/comparison/pricing actualizados eliminando toda mención falsa de POS/comisiones, destacando control operativo, envío de platos a cocina (KDS/impresora) e integración vía API con Toast y Clover, QA Gate PASS"
     }
   ],
   "in_progress": [],

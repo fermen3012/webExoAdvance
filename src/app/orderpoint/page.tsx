@@ -1,13 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
-  Utensils,
   Tablet,
   CheckCircle2,
   ShieldCheck,
-  TrendingUp,
-  Clock,
   Sparkles,
   ArrowRight,
   PhoneCall,
@@ -15,6 +11,8 @@ import {
   HelpCircle,
   Layers,
   Zap,
+  Plug,
+  ClipboardList,
 } from "lucide-react";
 import { ContactForm } from "@/components/sections/contact-form";
 import { OrderpointCalculator } from "@/components/sections/orderpoint-calculator";
@@ -22,27 +20,26 @@ import { OrderpointComparison } from "@/components/sections/orderpoint-compariso
 import { OrderpointPricing } from "@/components/sections/orderpoint-pricing";
 
 export const metadata: Metadata = {
-  title: "OrderPoint | Restaurant Cloud POS & Self-Service Kiosks Florida",
+  title: "OrderPoint | Self-Service Kiosk, Kitchen Routing & Restaurant Control Tool",
   description:
-    "OrderPoint Restaurant Cloud POS & 11\" Self-Service Kiosks. 0% transaction commission, no binding contracts, Samsung hardware, and live 10-minute on-site demos in Florida.",
+    "OrderPoint is a restaurant operations tool—not a POS. Self-service kiosks, waitstaff mobile ordering, direct kitchen routing (KDS), and API integration with Toast & Clover in Florida.",
   keywords: [
     "OrderPoint",
-    "OrderPoint Restaurant POS",
-    "Kiosko de autoservicio restaurante Florida",
-    "Toast POS alternative zero commission",
-    "Clover POS alternative",
-    "Restaurant Cloud POS",
-    "Self-service kiosk Tampa Miami",
+    "Restaurant self-service kiosk Florida",
+    "Waitstaff mobile ordering tool",
+    "Toast API kiosk integration",
+    "Clover API kiosk integration",
     "Kitchen Display System KDS",
+    "Restaurant operations control tool",
     "Exo Advance restaurant technology",
   ],
   alternates: {
     canonical: "https://www.exoadvancellc.com/orderpoint",
   },
   openGraph: {
-    title: "OrderPoint | Cloud POS & Self-Service Kiosk for Restaurants",
+    title: "OrderPoint | Self-Service Kiosk & Kitchen Control Tool (Toast & Clover API)",
     description:
-      "Boost average order value by +22% and eliminate order bottlenecks with OrderPoint. 0% commission, Samsung hardware, no long-term contracts.",
+      "Boost average order value by +22% and route dishes straight to your kitchen. Works alongside Toast or Clover via API—not a POS or payment processor.",
     url: "https://www.exoadvancellc.com/orderpoint",
     type: "website",
   },
@@ -50,28 +47,28 @@ export const metadata: Metadata = {
 
 const faqs = [
   {
-    q: "¿Tengo que cambiar mi procesador de pagos o banco actual?",
-    a: "No. En OrderPoint no te obligamos a procesar con un banco exclusivo ni cobramos comisiones extras por transacción. Puedes mantener tu procesador actual o elegir el que mejores tasas te ofrezca.",
+    q: "Is OrderPoint a Point of Sale (POS) or payment processor?",
+    a: "No. OrderPoint is NOT a POS and does not process credit cards or billing. It is an operational control and ordering tool built to take customer kiosk orders, empower waitstaff on mobile devices, send dishes straight to the kitchen, and keep full control of your daily service flow.",
   },
   {
-    q: "¿Existen contratos forzosos de permanencia a 2 o 3 años?",
-    a: "Cero ataduras. El servicio es mensual ($99 USD/mes) y puedes cancelar cuando desees sin penalizaciones. Creemos en retenerte por la calidad del software, no por un contrato legal.",
+    q: "Can OrderPoint work with my current Toast or Clover POS?",
+    a: "Yes. OrderPoint connects via API with Toast and Clover (and can also run standalone alongside any existing cashier). You keep your current POS and payment processor untouched while adding self-service kiosks and faster kitchen routing.",
   },
   {
-    q: "¿Qué sucede si se cae la conexión a internet en el restaurante?",
-    a: "OrderPoint cuenta con arquitectura resiliente con respaldo local activo: tus saloneros pueden seguir enviando comandas a la cocina y el kiosko almacena pedidos en cola para sincronizarse automáticamente apenas regrese la red.",
+    q: "Are there long-term 2- or 3-year contracts?",
+    a: "Zero lock-in contracts. Service is month-to-month ($99 USD/month) and you can cancel anytime with no penalties.",
   },
   {
-    q: "¿En qué consiste la demo presencial de 10 minutos en Florida?",
-    a: "Si tu restaurante está en Tampa Bay, San Petersburgo, Clearwater, Orlando o Florida Central, nuestro fundador Fernando Mendoza lleva el kiosko físico de 11 pulgadas a tu local. En solo 10 minutos verás cómo funciona en vivo, sin interrumpir tu servicio.",
+    q: "What happens if the restaurant internet drops?",
+    a: "OrderPoint uses a resilient architecture with local queue fallback so waitstaff and kiosks keep capturing orders and automatically sync as soon as connectivity returns.",
   },
   {
-    q: "¿Cuánto tiempo toma la instalación y digitalización del menú?",
-    a: "Tu sistema puede estar 100% operativo en 24 a 48 horas. Nuestro equipo técnico digitaliza todo tu menú con fotos, modificadores, extras, precios y diagrama de mesas.",
+    q: "How does the 10-minute live demo in Florida work?",
+    a: "If your restaurant is in Tampa Bay, New Port Richey, Clearwater, St. Petersburg, or Central Florida, our founder Fernando Mendoza brings the physical 11-inch kiosk to your location so you can test live kitchen ordering in 10 minutes without interrupting service.",
   },
   {
-    q: "¿Puedo usar mis propios teléfonos o tablets para los saloneros?",
-    a: "Sí. OrderPoint soporta el modelo BYOD (Bring Your Own Device). Cualquier teléfono iPhone o Android sirve como comandero de mano para tus saloneros sin costo adicional de hardware.",
+    q: "Can my waitstaff use their own phones or tablets?",
+    a: "Yes. OrderPoint supports BYOD (Bring Your Own Device). Any iPhone or Android phone works as a handheld waitstaff ordering device with zero extra hardware cost.",
   },
 ];
 
@@ -81,7 +78,7 @@ export default function OrderpointPage() {
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "OrderPoint Restaurant Cloud POS & Kiosk",
+        "name": "OrderPoint Restaurant Kiosk & Kitchen Control Tool",
         "operatingSystem": "Android, iOS, Web",
         "applicationCategory": "BusinessApplication",
         "offers": {
@@ -95,7 +92,8 @@ export default function OrderpointPage() {
             "unitText": "MONTH",
           },
         },
-        "description": "Operating system and self-service kiosks for modern restaurants. 0% extra commissions, BYOD support, KDS kitchen screens, and Samsung 11-inch hardware.",
+        "description":
+          "Restaurant operations control tool, self-service kiosk, waitstaff mobile ordering, and direct kitchen routing with Toast & Clover API support. Not a POS.",
       },
       {
         "@type": "LocalBusiness",
@@ -138,14 +136,14 @@ export default function OrderpointPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* HERO SECTION */}
           <div className="text-center max-w-4xl mx-auto mb-20">
-            {/* Florida Demo & Flagship Badge */}
+            {/* Flagship Badge */}
             <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#1E3A8A]/50 border border-[#00E5FF]/40 text-[#00E5FF] font-mono text-xs font-semibold mb-6 shadow-[0_0_20px_rgba(0,229,255,0.2)]">
               <span className="flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#00E5FF]" /> FLAGSHIP RESTAURANT CLOUD OS
+                <Sparkles className="w-4 h-4 text-[#00E5FF]" /> RESTAURANT CONTROL &amp; KIOSK TOOL
               </span>
               <span className="text-slate-500">•</span>
               <span className="flex items-center gap-1 text-white">
-                <MapPin className="w-3.5 h-3.5 text-[#00E5FF]" /> DEMO EN VIVO EN FLORIDA
+                <Plug className="w-3.5 h-3.5 text-[#00E5FF]" /> WORKS WITH TOAST &amp; CLOVER API
               </span>
             </div>
 
@@ -154,12 +152,20 @@ export default function OrderpointPage() {
             </h1>
 
             <p className="text-xl sm:text-3xl font-mono text-[#00E5FF] mt-3 font-bold">
-              Kioskos de Autoservicio & POS Cloud para Restaurantes
+              Self-Service Kiosk, Kitchen Routing &amp; Operations Control
             </p>
 
             <p className="text-base sm:text-lg text-slate-300 mt-6 max-w-3xl mx-auto leading-relaxed">
-              Aumenta tu ticket promedio <strong className="text-white font-bold">+22%</strong> con ventas sugeridas, elimina las filas en mostrador y ahorra miles de dólares al año: <strong className="text-[#00E5FF]">0% comisiones por transacción</strong>, sin contratos obligatorios y con hardware comercial Samsung®.
+              <strong className="text-white">OrderPoint is NOT a Point of Sale (POS).</strong> It is a smart operational tool that keeps your restaurant under control, sends every dish straight to the kitchen without mistakes, and lets guests order from a self-service kiosk—connecting seamlessly via <strong className="text-[#00E5FF]">API with Toast or Clover</strong> while you keep your current checkout.
             </p>
+
+            {/* Clear Product Truth Notice */}
+            <div className="mt-6 max-w-2xl mx-auto px-4 py-3 rounded-2xl bg-[#070B14] border border-[#00E5FF]/30 text-xs sm:text-sm text-slate-200 flex items-center justify-center gap-2.5">
+              <ClipboardList className="w-4 h-4 text-[#00E5FF] shrink-0" />
+              <span>
+                <strong className="text-[#00E5FF]">Operational Tool Only:</strong> Order capture, kitchen routing &amp; business control. Zero billing disruption—works alongside Toast, Clover, or any cashier.
+              </span>
+            </div>
 
             {/* CTAs */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -167,7 +173,7 @@ export default function OrderpointPage() {
                 href="#demo-form"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#00E5FF] hover:bg-[#00E5FF]/90 text-black font-black text-sm px-8 py-4 rounded-xl shadow-[0_0_25px_rgba(0,229,255,0.4)] hover:shadow-[0_0_35px_rgba(0,229,255,0.6)] transition-all group"
               >
-                <span>AGENDAR DEMO DE 10 MIN EN FLORIDA</span>
+                <span>BOOK 10-MIN LIVE DEMO IN FLORIDA</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
 
@@ -175,7 +181,7 @@ export default function OrderpointPage() {
                 href="#calculator"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1E3A8A]/50 hover:bg-[#1E3A8A] text-white border border-[#00E5FF]/40 px-6 py-4 rounded-xl text-sm font-mono font-semibold transition-all"
               >
-                <span>CALCULAR MI AHORRO VS TOAST</span>
+                <span>ESTIMATE KIOSK REVENUE BOOST</span>
               </a>
             </div>
 
@@ -183,11 +189,11 @@ export default function OrderpointPage() {
             <div className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-slate-300 max-w-3xl mx-auto">
               <div className="p-3 bg-[#070B14] rounded-xl border border-white/10 flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#00E5FF]" />
-                <span>0% Comisión</span>
+                <span>Toast &amp; Clover API</span>
               </div>
               <div className="p-3 bg-[#070B14] rounded-xl border border-white/10 flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#00E5FF]" />
-                <span>Sin Contratos</span>
+                <span>Direct to Kitchen</span>
               </div>
               <div className="p-3 bg-[#070B14] rounded-xl border border-white/10 flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#00E5FF]" />
@@ -195,22 +201,22 @@ export default function OrderpointPage() {
               </div>
               <div className="p-3 bg-[#070B14] rounded-xl border border-white/10 flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#00E5FF]" />
-                <span>Soporte Local</span>
+                <span>No Contracts</span>
               </div>
             </div>
           </div>
 
-          {/* HARDWARE BREAKDOWN SHOWCASE */}
+          {/* HARDWARE & OPERATIONAL BREAKDOWN */}
           <div className="glass-card p-8 sm:p-12 rounded-3xl border border-[#00E5FF]/30 mb-24">
             <div className="text-center max-w-2xl mx-auto mb-12">
               <span className="text-xs font-mono font-bold text-[#00E5FF] tracking-[0.2em] uppercase">
-                EQUIPAMIENTO DE ALTO RENDIMIENTO
+                BUILT FOR REAL RESTAURANT OPERATIONS
               </span>
               <h2 className="text-3xl font-black text-white mt-2 font-sans uppercase">
-                Kit Kiosko Pro 11&quot; &amp; Ecosistema Móvil
+                11&quot; Kiosk Kit, Kitchen Dispatch &amp; API Bridge
               </h2>
-              <p className="text-sm text-[#64748B] mt-2">
-                Diseñado para operar en ambientes de alto tráfico: cocinas exigentes y mostradores rápidos.
+              <p className="text-sm text-slate-400 mt-2">
+                Engineered for high-volume kitchens and busy counters—works smoothly with your existing Toast or Clover setup.
               </p>
             </div>
 
@@ -219,19 +225,9 @@ export default function OrderpointPage() {
                 <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/50 border border-[#00E5FF]/30 flex items-center justify-center text-[#00E5FF] mb-4">
                   <Tablet className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-white font-sans">Samsung Galaxy Tab A9+ 11&quot;</h3>
-                <p className="text-xs text-[#64748B] mt-2 leading-relaxed">
-                  Pantalla táctil ultra-brillante de 11 pulgadas. Fluidez total para que tus comensales armen sus combos en segundos.
-                </p>
-              </div>
-
-              <div className="bg-[#070B14] p-6 rounded-2xl border border-white/10 hover:border-[#00E5FF]/40 transition-all">
-                <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/50 border border-[#00E5FF]/30 flex items-center justify-center text-[#00E5FF] mb-4">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-lg font-bold text-white font-sans">Soporte Blindado con Llave</h3>
-                <p className="text-xs text-[#64748B] mt-2 leading-relaxed">
-                  Carcasa de acero sólido de grado comercial. Máxima protección antivandálica con cerradura física para tu mostrador.
+                <h3 className="text-lg font-bold text-white font-sans">Self-Service Kiosk 11&quot;</h3>
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                  Samsung Galaxy Tab A9+ touchscreen with steel security enclosure. Guests customize dishes and combos in seconds with zero counter bottlenecks.
                 </p>
               </div>
 
@@ -239,9 +235,19 @@ export default function OrderpointPage() {
                 <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/50 border border-[#00E5FF]/30 flex items-center justify-center text-[#00E5FF] mb-4">
                   <Zap className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-white font-sans">Impresora Térmica 80mm</h3>
-                <p className="text-xs text-[#64748B] mt-2 leading-relaxed">
-                  Disparo de tickets de pago y comandas de cocina a alta velocidad. Cero cartuchos de tinta requeridos.
+                <h3 className="text-lg font-bold text-white font-sans">Instant Kitchen Routing</h3>
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                  Every dish goes directly to your Kitchen Display Screen (KDS) or 80mm thermal kitchen printer with modifiers, allergies, and table numbers clearly formatted.
+                </p>
+              </div>
+
+              <div className="bg-[#070B14] p-6 rounded-2xl border border-white/10 hover:border-[#00E5FF]/40 transition-all">
+                <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/50 border border-[#00E5FF]/30 flex items-center justify-center text-[#00E5FF] mb-4">
+                  <Plug className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-bold text-white font-sans">Toast &amp; Clover API Ready</h3>
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                  Keep your existing POS for billing and card payments. OrderPoint syncs orders via API with Toast or Clover—or runs standalone beside your register.
                 </p>
               </div>
 
@@ -249,9 +255,9 @@ export default function OrderpointPage() {
                 <div className="w-12 h-12 rounded-xl bg-[#1E3A8A]/50 border border-[#00E5FF]/30 flex items-center justify-center text-[#00E5FF] mb-4">
                   <Layers className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-white font-sans">Comandero BYOD Móvil</h3>
-                <p className="text-xs text-[#64748B] mt-2 leading-relaxed">
-                  Tus saloneros toman la orden en cualquier teléfono iPhone o Android y viaja en menos de 50ms directo a la cocina.
+                <h3 className="text-lg font-bold text-white font-sans">Waitstaff BYOD &amp; Control</h3>
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                  Waitstaff take table orders on any iPhone or Android while managers monitor live dishes, prep times, and business control in one dashboard.
                 </p>
               </div>
             </div>
@@ -262,7 +268,7 @@ export default function OrderpointPage() {
             <OrderpointCalculator />
           </div>
 
-          {/* COMPARISON SECTION */}
+          {/* INTEGRATION & CAPABILITIES MATRIX */}
           <div className="mb-24">
             <OrderpointComparison />
           </div>
@@ -277,33 +283,33 @@ export default function OrderpointPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00E5FF]/10 border border-[#00E5FF]/40 text-[#00E5FF] font-mono text-xs font-semibold mb-4">
-                  <MapPin className="w-3.5 h-3.5" /> COBERTURA LOCAL DIRECTA EN FLORIDA
+                  <MapPin className="w-3.5 h-3.5" /> DIRECT ON-SITE COVERAGE IN FLORIDA
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-black text-white font-sans uppercase">
-                  Prueba el Kiosko Físico en tu Propio Local (10 Minutos)
+                  Test the Physical Kiosk at Your Restaurant (10 Minutes)
                 </h2>
                 <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
-                  ¿Tu restaurante está en Tampa Bay, San Petersburgo, Clearwater, Brandon o Florida Central? Llevamos el equipo de demostración hasta tu negocio. En 10 minutos verás la velocidad de comanda y el upselling automático sin interrumpir tus turnos de servicio.
+                  Located in Tampa Bay, New Port Richey, Clearwater, St. Petersburg, or Central Florida? We bring the live 11-inch kiosk to your restaurant so you can see kitchen dispatch speed and Toast/Clover API workflow firsthand—without interrupting your shift.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-300">
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00E5FF]" />
-                    <span>Sin costo ni compromiso</span>
+                    <span>Zero cost or obligation</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00E5FF]" />
-                    <span>Prueba con tus propios platillos</span>
+                    <span>Test with your own dishes</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-[#00E5FF]" />
-                    <span>Atención directa de fundadores</span>
+                    <span>Bilingual EN / ES founder support</span>
                   </div>
                 </div>
               </div>
 
               <div className="lg:col-span-4 flex flex-col items-center justify-center bg-[#070B14]/80 p-6 rounded-2xl border border-white/10 text-center">
                 <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-                  Contacto Directo en Florida
+                  Direct Contact in Florida
                 </span>
                 <span className="text-lg font-bold text-white mt-1">Fernando Mendoza</span>
                 <a
@@ -317,7 +323,7 @@ export default function OrderpointPage() {
                   href="#demo-form"
                   className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-[#00E5FF] hover:bg-[#00E5FF]/90 text-black text-xs font-mono font-black py-3 px-4 rounded-xl transition-all shadow-[0_0_15px_rgba(0,229,255,0.3)]"
                 >
-                  SOLICITAR VISITA LOCAL
+                  REQUEST ON-SITE DEMO
                 </a>
               </div>
             </div>
@@ -327,26 +333,26 @@ export default function OrderpointPage() {
           <div id="demo-form" className="mb-24 pt-8">
             <div className="text-center max-w-2xl mx-auto mb-10">
               <span className="text-xs font-mono font-bold text-[#00E5FF] tracking-[0.2em] uppercase">
-                EMPIEZA HOY MISMO
+                GET STARTED TODAY
               </span>
               <h2 className="text-3xl sm:text-4xl font-black text-white font-sans uppercase mt-2">
-                Solicita tu Demostración de OrderPoint
+                Request Your OrderPoint Live Demo
               </h2>
-              <p className="text-sm text-[#64748B] mt-2">
-                Déjanos los datos de tu restaurante. Nuestra especialista comercial Karen Mendoza te responderá de inmediato y coordinaremos tu demostración.
+              <p className="text-sm text-slate-400 mt-2">
+                Share your restaurant details below. Our team will respond immediately and coordinate your live demonstration.
               </p>
             </div>
-            <ContactForm defaultService="OrderPoint POS & Kiosk" />
+            <ContactForm defaultService="OrderPoint — Kiosk & Waitstaff Tool" />
           </div>
 
           {/* FAQS SECTION */}
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
               <span className="text-xs font-mono font-bold text-[#00E5FF] tracking-[0.2em] uppercase">
-                RESOLVEMOS TUS DUDAS
+                FREQUENTLY ASKED QUESTIONS
               </span>
               <h2 className="text-3xl font-black text-white font-sans uppercase mt-2">
-                Preguntas Frecuentes de Restauranteros
+                Questions Restaurant Owners Ask
               </h2>
             </div>
 

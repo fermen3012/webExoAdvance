@@ -6,18 +6,18 @@ export function OrderpointPricing() {
     <div id="pricing" className="w-full">
       <div className="text-center max-w-3xl mx-auto mb-16">
         <span className="text-xs font-mono font-bold text-[#00E5FF] tracking-[0.2em] uppercase">
-          PRECIOS TRANSPARENTES • SIN LETRA PEQUEÑA
+          TRANSPARENT PRICING • ZERO LONG-TERM CONTRACTS
         </span>
         <h2 className="text-3xl sm:text-5xl font-black text-white mt-2 font-sans uppercase">
-          Planes Diseñados para Multiplicar tu Rentabilidad
+          Simple Plans to Control Your Restaurant &amp; Kitchen
         </h2>
-        <p className="text-sm sm:text-base text-[#64748B] mt-4">
-          Sin comisiones abusivas por venta, sin contratos de permanencia a 3 años y con soporte directo en Florida.
+        <p className="text-sm sm:text-base text-slate-400 mt-4">
+          Operational ordering &amp; kitchen control software—works alongside Toast or Clover via API with local support in Florida.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
-        {/* Plan 1: Salón & Cocina */}
+        {/* Plan 1: Waitstaff & Kitchen Control */}
         <div className="glass-card p-8 sm:p-10 rounded-3xl border border-white/10 hover:border-[#00E5FF]/40 transition-all flex flex-col justify-between bg-[#070B14]/60">
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -25,47 +25,47 @@ export function OrderpointPricing() {
                 <UtensilsCrossed className="w-6 h-6" />
               </div>
               <span className="text-xs font-mono font-bold text-slate-400 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
-                MODALIDAD BYOD
+                BYOD MODE
               </span>
             </div>
 
             <h3 className="text-2xl font-black text-white font-sans uppercase">
-              Módulo Salón & Cocina
+              Dining Room &amp; Kitchen Tool
             </h3>
-            <p className="text-xs text-[#64748B] mt-2">
-              Ideal para restaurantes que buscan automatizar la comanda de mesas y acelerar la cocina usando sus propios dispositivos móviles.
+            <p className="text-xs text-slate-400 mt-2">
+              Ideal for restaurants that want waitstaff mobile ordering, direct kitchen dish routing, and business control using their own phones or tablets.
             </p>
 
             <div className="mt-6 pb-6 border-b border-white/10">
               <div className="flex items-baseline gap-2">
                 <span className="text-4xl sm:text-5xl font-black text-white font-mono">$450</span>
-                <span className="text-xs font-mono text-slate-400">Setup Único</span>
+                <span className="text-xs font-mono text-slate-400">One-Time Setup</span>
               </div>
               <div className="text-sm font-mono text-[#00E5FF] mt-1 font-semibold">
-                + $99 USD / mes de suscripción
+                + $99 USD / month subscription
               </div>
             </div>
 
             <ul className="mt-6 space-y-3.5 text-xs text-slate-300">
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>$0 en hardware forzado:</strong> Usa cualquier iPhone o Android para camareros.</span>
+                <span><strong>$0 forced hardware:</strong> Use any iPhone or Android for waitstaff ordering.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Pantalla de Cocina KDS:</strong> Monitor de comandas en tiempo real (&lt;50ms de latencia).</span>
+                <span><strong>Real-Time Kitchen Routing (KDS):</strong> Dishes arrive at the kitchen in &lt;50ms.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Digitalización Total:</strong> Cargamos tu menú completo, categorías y plano de mesas.</span>
+                <span><strong>Toast &amp; Clover API Ready:</strong> Works cleanly alongside your existing POS.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Capacitación en Vivo:</strong> Entrenamiento a tu equipo de meseros y cocina.</span>
+                <span><strong>Full Menu Setup:</strong> We digitize your dishes, modifiers, and table layout.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Cero Comisiones:</strong> No retenemos porcentaje de tus ventas.</span>
+                <span><strong>Live Staff Training:</strong> Hands-on onboarding for servers and kitchen crew.</span>
               </li>
             </ul>
           </div>
@@ -75,16 +75,16 @@ export function OrderpointPricing() {
               href="#demo-form"
               className="w-full inline-flex items-center justify-center gap-2 bg-[#1E3A8A]/50 hover:bg-[#1E3A8A] text-white border border-[#00E5FF]/40 hover:border-[#00E5FF] py-3.5 px-6 rounded-xl text-xs font-mono font-bold tracking-wider transition-all"
             >
-              <span>ELEGIR MÓDULO SALÓN</span>
+              <span>CHOOSE DINING &amp; KITCHEN</span>
               <ArrowRight className="w-4 h-4 text-[#00E5FF]" />
             </a>
           </div>
         </div>
 
-        {/* Plan 2: Kiosko de Autoservicio Pro 11" (RECOMENDADO) */}
+        {/* Plan 2: Self-Service Kiosk Pro 11" (RECOMMENDED) */}
         <div className="relative glass-card p-8 sm:p-10 rounded-3xl border-2 border-[#00E5FF] flex flex-col justify-between bg-gradient-to-b from-[#1E3A8A]/30 via-[#070B14] to-[#070B14] shadow-[0_0_40px_rgba(0,229,255,0.2)]">
           <div className="absolute -top-3.5 right-8 bg-[#00E5FF] text-black font-mono font-black text-[10px] px-3.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-[0_0_15px_#00E5FF]">
-            <Sparkles className="w-3 h-3" /> MÁS POPULAR • LLAVE EN MANO
+            <Sparkles className="w-3 h-3" /> MOST POPULAR • TURNKEY
           </div>
 
           <div>
@@ -93,48 +93,48 @@ export function OrderpointPricing() {
                 <Tablet className="w-6 h-6" />
               </div>
               <span className="text-xs font-mono font-bold text-[#00E5FF] bg-[#00E5FF]/10 border border-[#00E5FF]/30 px-3 py-1 rounded-full">
-                SAMSUNG® 11&quot; INCLUIDO
+                SAMSUNG® 11&quot; INCLUDED
               </span>
             </div>
 
             <h3 className="text-2xl font-black text-white font-sans uppercase">
-              Kiosko Autoservicio Pro 11&quot;
+              Self-Service Kiosk Pro 11&quot;
             </h3>
             <p className="text-xs text-slate-300 mt-2">
-              El kit de hardware blindado y software que elimina filas, agiliza la caja y aumenta el ticket promedio hasta +22% en automático.
+              Complete counter kiosk kit that eliminates lines, routes dishes straight to the kitchen, and connects with Toast or Clover via API.
             </p>
 
             <div className="mt-6 pb-6 border-b border-white/10">
               <div className="flex items-baseline gap-2">
                 <span className="text-4xl sm:text-5xl font-black text-[#00E5FF] font-mono">$799</span>
-                <span className="text-xs font-mono text-slate-300">Kit Completo (1 solo pago)</span>
+                <span className="text-xs font-mono text-slate-300">Complete Hardware Kit (One-Time)</span>
               </div>
-              <div className="text-sm font-mono text-white mt-1 font-semibold flex items-center gap-2">
-                <span>+ $99 USD / mes</span>
-                <span className="text-xs text-slate-400 font-normal">(o $150 setup si aportas tu propia tablet)</span>
+              <div className="text-sm font-mono text-white mt-1 font-semibold flex flex-wrap items-center gap-2">
+                <span>+ $99 USD / month</span>
+                <span className="text-xs text-slate-400 font-normal">(or $150 setup with your own tablet)</span>
               </div>
             </div>
 
             <ul className="mt-6 space-y-3.5 text-xs text-slate-200">
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Tablet Samsung Galaxy Tab A9+ de 11&quot;:</strong> Pantalla de alta nitidez táctil grado comercial.</span>
+                <span><strong>Samsung Galaxy Tab A9+ 11&quot;:</strong> Bright commercial-grade touchscreen display.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Soporte Blindado de Acero:</strong> Base para mostrador reforzada con llave de seguridad.</span>
+                <span><strong>Locking Steel Counter Stand:</strong> Heavy-duty anti-theft enclosure with physical key.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Impresora Térmica 80mm:</strong> Impresión ultrarrápida de tickets y comandas.</span>
+                <span><strong>80mm Thermal Kitchen Printer:</strong> High-speed kitchen tickets with zero ink cartridges.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Upselling Inteligente:</strong> Sugerencias automáticas de combos, bebidas y postres.</span>
+                <span><strong>Smart Visual Upselling + Toast/Clover API:</strong> Boosts combos while keeping your POS.</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <Check className="w-4 h-4 text-[#00E5FF] shrink-0 mt-0.5" />
-                <span><strong>Sin Contratos:</strong> Cancela en cualquier momento sin penalizaciones.</span>
+                <span><strong>No Binding Contracts:</strong> Month-to-month flexibility, cancel anytime.</span>
               </li>
             </ul>
           </div>
@@ -144,24 +144,24 @@ export function OrderpointPricing() {
               href="#demo-form"
               className="w-full inline-flex items-center justify-center gap-2 bg-[#00E5FF] hover:bg-[#00E5FF]/90 text-black py-4 px-6 rounded-xl text-xs font-mono font-black tracking-wider transition-all shadow-[0_0_20px_rgba(0,229,255,0.4)] hover:shadow-[0_0_30px_rgba(0,229,255,0.6)]"
             >
-              <span>SOLICITAR KIT KIOSKO PRO</span>
+              <span>REQUEST KIOSK PRO KIT</span>
               <ArrowRight className="w-4 h-4 text-black" />
             </a>
           </div>
         </div>
       </div>
 
-      {/* Pantallas adicionales & Nota de hardware */}
+      {/* Additional Screens & Local Install Note */}
       <div className="mt-12 max-w-4xl mx-auto bg-[#070B14]/80 p-6 rounded-2xl border border-white/10 text-center">
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-xs font-mono text-slate-300">
           <div className="flex items-center gap-2">
             <Monitor className="w-4 h-4 text-[#00E5FF]" />
-            <span><strong>Pantallas Adicionales:</strong> Solo costo de hardware + <strong>$10.99 USD / mes</strong></span>
+            <span><strong>Additional Screens:</strong> Hardware cost + <strong>$10.99 USD / month</strong></span>
           </div>
           <span className="hidden sm:inline text-slate-600">•</span>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-4 h-4 text-[#00E5FF]" />
-            <span><strong>Instalación Presencial:</strong> Disponible en Tampa, St. Petersburg, Orlando y Florida Central</span>
+            <span><strong>On-Site Setup:</strong> Available in Tampa Bay, New Port Richey, St. Pete &amp; Central Florida</span>
           </div>
         </div>
       </div>
