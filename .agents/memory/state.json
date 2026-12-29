@@ -1,7 +1,7 @@
 {
   "project": "website-exoadvance",
   "domain": "Plataforma website exoadvance",
-  "updated_at": "2026-12-29T23:23:10.000Z",
+  "updated_at": "2026-12-29T23:53:00.000Z",
   "active_version": "1.2.0",
   "milestones": [
     {
@@ -165,6 +165,12 @@
       "description": "Actualización de Pestaña /orderpoint: Reposicionamiento Real como Herramienta de Control, Kiosko, Comandas a Cocina e Integración API con Toast y Clover (No POS)",
       "status": "COMPLETED",
       "verification": "src/app/orderpoint/page.tsx y orderpoint-calculator/comparison/pricing actualizados eliminando toda mención falsa de POS/comisiones, destacando control operativo, envío de platos a cocina (KDS/impresora) e integración vía API con Toast y Clover, QA Gate PASS"
+    },
+    {
+      "id": "M28",
+      "description": "Verificación de Google Search Console y Limpieza de Sitemap (/orderpoint-vs-toast eliminado)",
+      "status": "COMPLETED",
+      "verification": "Meta tag google-site-verification (9177N1HTVAfHP_kcBQXQkneD1sl657wD7mKZEe3QQZ4) añadido en src/app/layout.tsx, /orderpoint-vs-toast eliminado de src/app/sitemap.ts y QA Gate PASS"
     }
   ],
   "in_progress": [],

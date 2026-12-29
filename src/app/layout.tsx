@@ -63,6 +63,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "9177N1HTVAfHP_kcBQXQkneD1sl657wD7mKZEe3QQZ4",
+  },
 };
 
 const jsonLd = {
