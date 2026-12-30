@@ -257,6 +257,58 @@ export type Database = {
           },
         ]
       }
+      brain_marketing_campaigns: {
+        Row: {
+          ad_copies: NonNullable<Json>
+          channel: string
+          created_at: string
+          followup_sequence: NonNullable<Json>
+          id: string
+          language: string
+          name: string
+          notes: string | null
+          reel_script: NonNullable<Json>
+          service_slug: string
+          status: string
+          target_city: string
+          updated_at: string
+          utm_url: string
+        }
+        ComputedFields: never
+        Insert: {
+          ad_copies?: NonNullable<Json>
+          channel?: string
+          created_at?: string
+          followup_sequence?: NonNullable<Json>
+          id?: string
+          language?: string
+          name: string
+          notes?: string | null
+          reel_script?: NonNullable<Json>
+          service_slug: string
+          status?: string
+          target_city?: string
+          updated_at?: string
+          utm_url: string
+        }
+        Update: {
+          ad_copies?: NonNullable<Json>
+          channel?: string
+          created_at?: string
+          followup_sequence?: NonNullable<Json>
+          id?: string
+          language?: string
+          name?: string
+          notes?: string | null
+          reel_script?: NonNullable<Json>
+          service_slug?: string
+          status?: string
+          target_city?: string
+          updated_at?: string
+          utm_url?: string
+        }
+        Relationships: []
+      }
       brain_email_logs: {
         Row: {
           campaign_id: string | null

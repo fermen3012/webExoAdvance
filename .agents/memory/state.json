@@ -1,7 +1,7 @@
 {
   "project": "website-exoadvance",
   "domain": "Plataforma website exoadvance",
-  "updated_at": "2026-12-30T04:25:30.000Z",
+  "updated_at": "2026-12-30T10:53:30.000Z",
   "active_version": "1.2.0",
   "milestones": [
     {
@@ -177,6 +177,12 @@
       "description": "Ingeniería SEO Completa: Optimización LCP, 4 Landing Pages de Servicios, Schema LocalBusiness, OpenGraph Image y Redirecciones 308",
       "status": "COMPLETED",
       "verification": "initial={false} sin blur en PageTransition para LCP instantáneo, 4 rutas dedicadas (/digital-menu-boards, /exokronos, /landing-pages, /florida-llc) con Schema Service+BreadcrumbList+FAQPage y palabras clave bilingües EN/ES, enlaces internos en HomePage y Footer, LocalBusiness+WebSite JSON-LD en layout.tsx, opengraph-image.tsx, redirecciones permanentes 308 en next.config.ts (/orderpoint-vs-toast y /restaurant-technology -> /orderpoint), sitemap actualizado, QA Gate PASS y next build 24/24 rutas OK"
+    },
+    {
+      "id": "M30",
+      "description": "Agente de Marketing (EXO GROWTH) Integrado en /admin/leads con Tabla brain_marketing_campaigns",
+      "status": "COMPLETED",
+      "verification": "Tabla public.brain_marketing_campaigns creada en ExoadvanceSite (rkncnrtzoyagjshujory), tipos en types.ts, Server Actions marketing.ts (IA + fallback con verdad de producto OrderPoint), componente MarketingAgentTab (Anuncios Ads, Guion Reel 30s, Seguimiento WhatsApp 3 toques con leads del CRM, Campañas y Links UTM), integrado en CRMDashboard sidebar y QA Gate PASS"
     }
   ],
   "in_progress": [],

@@ -8,11 +8,12 @@ import { OutboundProspectsTab } from "./outbound-prospects-tab";
 import { ExoBrainHubTab } from "./exo-brain-hub-tab";
 import { LocalRadarTab } from "./local-radar-tab";
 import { DocumentsTab } from "./documents-tab";
+import { MarketingAgentTab } from "./marketing-agent-tab";
 import { AdminPwaInstall } from "./admin-pwa-install";
-import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain, Compass, FileText, Menu, X } from "lucide-react";
+import { Search, RefreshCw, Users, Sparkles, CheckCircle2, TrendingUp, Filter, MessageSquare, ArrowUpRight, ShieldCheck, LogOut, ChevronRight, Mail, Phone, Calendar, Briefcase, Zap, Brain, Compass, FileText, Menu, X, Megaphone } from "lucide-react";
 import { useAdminAuth } from "./admin-auth-guard";
 
-type CrmTabId = "brain" | "leads" | "radar" | "documents" | "services" | "outbound";
+type CrmTabId = "brain" | "leads" | "radar" | "marketing" | "documents" | "services" | "outbound";
 
 interface CRMDashboardProps {
   onLogout?: () => void;
@@ -125,6 +126,14 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
       subtitle: "Nearby Prospect Finder",
       icon: Compass,
       badge: "LIVE",
+      badgeTone: "emerald",
+    },
+    {
+      id: "marketing",
+      label: "Marketing Agent",
+      subtitle: "Ads, Reels & UTM Growth",
+      icon: Megaphone,
+      badge: "GROWTH",
       badgeTone: "emerald",
     },
     {
@@ -672,6 +681,11 @@ export function CRMDashboard({ onLogout: propOnLogout }: CRMDashboardProps) {
         {/* Tab 1.5: Live Local Prospect Radar */}
         {activeTab === "radar" && (
           <LocalRadarTab onLeadSaved={loadLeads} />
+        )}
+
+        {/* Tab 1.6: Marketing Agent (EXO GROWTH) */}
+        {activeTab === "marketing" && (
+          <MarketingAgentTab leads={leads} />
         )}
 
         {/* Tab 1.8: Quotes & Invoices PDF Generator */}
