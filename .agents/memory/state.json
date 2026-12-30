@@ -1,7 +1,7 @@
 {
   "project": "website-exoadvance",
   "domain": "Plataforma website exoadvance",
-  "updated_at": "2026-12-29T23:53:00.000Z",
+  "updated_at": "2026-12-30T04:25:30.000Z",
   "active_version": "1.2.0",
   "milestones": [
     {
@@ -171,6 +171,12 @@
       "description": "Verificación de Google Search Console y Limpieza de Sitemap (/orderpoint-vs-toast eliminado)",
       "status": "COMPLETED",
       "verification": "Meta tag google-site-verification (9177N1HTVAfHP_kcBQXQkneD1sl657wD7mKZEe3QQZ4) añadido en src/app/layout.tsx, /orderpoint-vs-toast eliminado de src/app/sitemap.ts y QA Gate PASS"
+    },
+    {
+      "id": "M29",
+      "description": "Ingeniería SEO Completa: Optimización LCP, 4 Landing Pages de Servicios, Schema LocalBusiness, OpenGraph Image y Redirecciones 308",
+      "status": "COMPLETED",
+      "verification": "initial={false} sin blur en PageTransition para LCP instantáneo, 4 rutas dedicadas (/digital-menu-boards, /exokronos, /landing-pages, /florida-llc) con Schema Service+BreadcrumbList+FAQPage y palabras clave bilingües EN/ES, enlaces internos en HomePage y Footer, LocalBusiness+WebSite JSON-LD en layout.tsx, opengraph-image.tsx, redirecciones permanentes 308 en next.config.ts (/orderpoint-vs-toast y /restaurant-technology -> /orderpoint), sitemap actualizado, QA Gate PASS y next build 24/24 rutas OK"
     }
   ],
   "in_progress": [],

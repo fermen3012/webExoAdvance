@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/sections/contact-form";
 import {
@@ -58,6 +59,8 @@ const CORE_SERVICES = [
       "Auto-switch Breakfast, Lunch & Dinner menus",
       "Synced QR menu for customer phones",
     ],
+    detailHref: "/digital-menu-boards",
+    detailLabel: "See Menu Boards",
   },
   {
     id: "exokronos",
@@ -74,6 +77,8 @@ const CORE_SERVICES = [
       "Live attendance & overtime tracking",
       "Clean payroll-ready hours reports",
     ],
+    detailHref: "/exokronos",
+    detailLabel: "See ExoKronos",
   },
   {
     id: "landing-pages",
@@ -90,6 +95,8 @@ const CORE_SERVICES = [
       "Direct WhatsApp & lead capture form",
       "Bilingual EN / ES ready + Google SEO",
     ],
+    detailHref: "/landing-pages",
+    detailLabel: "See Landing Pages",
   },
   {
     id: "florida-llc",
@@ -106,8 +113,16 @@ const CORE_SERVICES = [
       "Step-by-step EIN & launch guidance",
       "Personal bilingual support in Florida",
     ],
+    detailHref: "/florida-llc",
+    detailLabel: "See Florida LLC",
   },
 ];
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://www.exoadvancellc.com",
+  },
+};
 
 export default function HomePage() {
   return (

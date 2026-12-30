@@ -72,19 +72,45 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
       "@id": "https://www.exoadvancellc.com/#organization",
       "name": "Exo Advance LLC",
       "url": "https://www.exoadvancellc.com",
       "logo": "https://www.exoadvancellc.com/logo.png",
+      "telephone": "+1-727-307-2089",
+      "email": "contact@exoadvancellc.com",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tampa Bay",
+        "addressRegion": "FL",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Tampa, FL" },
+        { "@type": "City", "name": "New Port Richey, FL" },
+        { "@type": "City", "name": "Clearwater, FL" },
+        { "@type": "City", "name": "St. Petersburg, FL" },
+        { "@type": "City", "name": "Orlando, FL" },
+        { "@type": "State", "name": "Florida" }
+      ],
       "description":
-        "Florida technology and business launch company offering OrderPoint self-service restaurant kiosks & waitstaff ordering tools, dynamic digital menu boards, ExoKronos employee time tracking, high-converting landing pages, and Florida LLC formation.",
+        "Florida technology and business launch company offering OrderPoint self-service restaurant kiosks & waitstaff ordering tools (works with Toast & Clover API), dynamic digital TV menu boards, ExoKronos employee time tracking, high-converting landing pages, and Florida LLC formation.",
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "Sales & WhatsApp",
         "telephone": "+1-727-307-2089",
-        "email": "contact@exoadvancellc.com"
+        "email": "contact@exoadvancellc.com",
+        "availableLanguage": ["English", "Spanish"]
       }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.exoadvancellc.com/#website",
+      "url": "https://www.exoadvancellc.com",
+      "name": "Exo Advance LLC",
+      "publisher": { "@id": "https://www.exoadvancellc.com/#organization" },
+      "inLanguage": ["en-US", "es-US"]
     }
   ]
 };

@@ -24,6 +24,20 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/orderpoint-vs-toast",
+        destination: "/orderpoint",
+        permanent: true,
+      },
+      {
+        source: "/restaurant-technology",
+        destination: "/orderpoint",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

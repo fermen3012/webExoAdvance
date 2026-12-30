@@ -32,22 +32,22 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00E5FF] transition-colors">
+                <Link href="/digital-menu-boards" className="hover:text-[#00E5FF] transition-colors">
                   2. Dynamic Digital Menu Boards (TV + App)
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00E5FF] transition-colors">
+                <Link href="/exokronos" className="hover:text-[#00E5FF] transition-colors">
                   3. ExoKronos — Employee Time Control
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00E5FF] transition-colors">
+                <Link href="/landing-pages" className="hover:text-[#00E5FF] transition-colors">
                   4. High-Converting Landing Pages
                 </Link>
               </li>
               <li>
-                <Link href="/#services" className="hover:text-[#00E5FF] transition-colors">
+                <Link href="/florida-llc" className="hover:text-[#00E5FF] transition-colors">
                   5. Florida LLC Formation
                 </Link>
               </li>
